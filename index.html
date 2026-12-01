@@ -259,6 +259,10 @@ a{color:var(--accent)}a:hover{color:var(--accent-2)}
 .sim-report .intent b{color:var(--bg)}
 .sim-report .bar-top em{font-style:normal;font-weight:500;font-size:12.5px;color:var(--ink-muted);margin-left:4px}
 .sim-report .rep-right{display:flex;flex-direction:column;gap:20px}
+.sim-report .lang{border:1px solid var(--cream-line);background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.sim-report .lang-h{width:100%;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-ink)}
+.sim-report .swap{font-size:13.5px;background:var(--cream);border-radius:999px;padding:4px 10px;color:#2E2E2C}
+.sim-report .swap s{color:#A3261B;text-decoration-thickness:1.5px}
 .sim-report .how{font-size:13.5px;color:var(--ink-muted);border-top:1px solid var(--cream-line);padding-top:14px}
 .sim-report .how summary{cursor:pointer;font-weight:600;color:var(--bg)}
 .sim-report .how p{margin-top:8px;line-height:1.6}
@@ -981,6 +985,59 @@ footer{border-top:1px solid var(--line);margin-top:112px}
   // emails accurately, and length, emoji and status do not bias perceived tone. So
   // brevity is not penalised as such, emoji only affect register (unless used
   // sarcastically), and hidden tone (politeness wrapped round a brush-off) is.
+  // ===== Slang lexicon =====
+  // Curated for workplace email. Meanings checked against Urban Dictionary and
+  // slang references. Each entry: [pattern, term shown, category, professional swap].
+  // Categories: text = text-speak, net = internet / Gen Z slang, uk = UK street slang,
+  // casual = mildly informal (small penalty), dismiss = brush-off, profane = swearing.
+  // Words that clash with finance usage (cap, mid, based, bare, long, safe) are matched
+  // only in their slang sense, or not at all.
+  var SLANG=[
+    // text-speak
+    [/(^|[\s,(])u([\s,.!?)]|$)/,'u','text','you'],[/\bur\b/,'ur','text','your / you’re'],[/(^|\s)r(\s)/,'r','text','are'],
+    [/\brn\b/,'rn','text','right now'],[/\bidk\b/,'idk','text','I’m not sure'],[/\bngl\b/,'ngl','text','to be honest'],
+    [/\bbrb\b/,'brb','text','back in a minute'],[/\bomw\b/,'omw','text','on my way'],[/\b(pls|plz|plez)\b/,'pls','text','please'],
+    [/\b(thx|thnx|thanx|tysm)\b/,'thx','text','thanks'],[/\bty\b/,'ty','text','thanks'],[/^(k|kk)\b/,'k','text','OK, will do'],
+    [/\b(ya|yh)\b/,'ya','text','yes'],[/\b(cuz|coz|cos)\b/,'cuz','text','because'],[/\bbc\b/,'bc','text','because'],
+    [/\babt\b/,'abt','text','about'],[/\b(tmrw|tmr|tmrrw|2moro|2mrw)\b/,'tmrw','text','tomorrow'],[/\b2day\b/,'2day','text','today'],
+    [/\bl8r\b/,'l8r','text','later'],[/\bb4\b/,'b4','text','before'],[/\bgr8\b/,'gr8','text','great'],[/\bppl\b/,'ppl','text','people'],
+    [/\bnp\b/,'np','text','no problem'],[/\bnvm\b/,'nvm','text','never mind'],[/\b(wbu|hbu)\b/,'wbu','text','how about you?'],
+    [/\bjk\b/,'jk','text',''],[/\bsmh\b/,'smh','text',''],[/\bomg\b/,'omg','text',''],[/\bistg\b/,'istg','text',''],
+    [/\b(lol|lmao|lmfao|rofl)\b/,'lol','text',''],[/\bobvs\b/,'obvs','text','obviously'],
+    [/(^|\s)w\/?(\s)(?!a\b)/,'w','text','with'],[/\bill (look|do|check|send|have|be|take|get|sort|help|try|come|ping)\b/,'ill','casual','I’ll'],
+    [/\bim\b/,'im','casual','I’m'],[/\b(dont|cant|wont|didnt|isnt|doesnt|youre|theyre|thats)\b/,'missing apostrophe','casual','e.g. don’t, can’t'],
+    // internet / Gen Z
+    [/^bet\b|(?<!(i|you|we) )\bbet[.!]*$/,'bet','net','sounds good'],[/\bno cap\b/,'no cap','net','honestly'],
+    [/\b(frfr|fr fr)\b|(^|\s)fr([.!?]|$)/,'fr','net','genuinely'],[/\blow ?key\b/,'lowkey','net','a bit / slightly'],
+    [/\bhigh ?key\b/,'highkey','net','really'],[/\bdeadass\b/,'deadass','net','seriously'],[/\bong\b/,'ong','net','honestly'],
+    [/\bsay less\b/,'say less','net','sounds good / on it'],[/\bit'?s giving\b/,'it’s giving','net',''],[/\bslay(ed)?\b/,'slay','net',''],
+    [/\bbussin'?g?\b/,'bussin','net',''],[/\bsus\b/,'sus','net','odd'],[/\bfinna\b/,'finna','net','about to'],
+    [/\b(ight|aight|ite)\b/,'aight','net','all right'],[/\bfam\b/,'fam','net',''],[/\b(bruh|bro|bruv|broski)\b/,'bro','net',''],
+    [/\bsis\b/,'sis','net',''],[/^(yo|sup|wassup|wsg)\b/,'yo','net','Hi'],[/\brizz\b/,'rizz','net',''],[/\bperiodt\b/,'periodt','net',''],
+    [/\bmy g\b/,'my g','net',''],[/\bvibes?\b/,'vibe','casual',''],
+    // UK street slang
+    [/\binnit\b/,'innit','uk',''],[/\bwag ?wan\b/,'wagwan','uk','Hi'],[/\bbare (busy|stressed|tired|long|work|swamped)\b/,'bare','uk','very'],
+    [/\bpeng\b/,'peng','uk',''],[/\bmandem\b/,'mandem','uk',''],[/\bting\b/,'ting','uk',''],[/\bgassed\b/,'gassed','uk','excited'],
+    [/\ballow (it|me)\b/,'allow it','uk',''],
+    // mildly casual (small penalty only)
+    [/\bmate\b/,'mate','casual',''],[/\b(yeah|yep|yup|yea)\b/,'yeah','casual','yes'],[/\bgonna\b/,'gonna','casual','going to'],
+    [/\bwanna\b/,'wanna','casual','want to'],[/\bgotta\b/,'gotta','casual','have to'],[/\btbh\b/,'tbh','casual','honestly'],
+    [/\bdude\b/,'dude','casual',''],[/\b(haha+|hehe+)\b/,'haha','casual',''],[/\b(probs|prob)\b/,'probs','casual','probably'],
+    [/\bdef\b/,'def','casual','definitely'],[/\bimo\b/,'imo','casual','in my view'],[/\bbtw\b/,'btw','casual','by the way'],
+    [/\b(knackered|shattered)\b/,'knackered','casual','tired'],
+    // brush-offs
+    [/\bwhatever\b/,'whatever','dismiss',''],[/\bmeh\b/,'meh','dismiss',''],[/\bidc\b/,'idc','dismiss',''],
+    [/\bcba\b/,'cba','dismiss',''],[/not my circus/,'not my circus','dismiss',''],[/sounds like a you problem|a you problem/,'a you problem','dismiss',''],
+    [/\bok boomer\b/,'ok boomer','dismiss',''],[/\btouch grass\b/,'touch grass','dismiss',''],
+    // swearing (abbreviations)
+    [/\b(ffs|wtf|stfu|idgaf|pmo|smd|kys)\b/,'swearing','profane',''],[/\b(af|asf)\b/,'af','crude',''],[/\btf\b/,'tf','crude',''],[/\bbs\b/,'bs','crude','']
+  ];
+  function scanSlang(t){
+    var hits=[], seen={};
+    SLANG.forEach(function(e){ if(!seen[e[1]]&&e[0].test(t)){seen[e[1]]=1;hits.push({term:e[1],cat:e[2],fix:e[3]})} });
+    return hits;
+  }
+
   function praxisEvaluate(raw, ctx){
     ctx=ctx||{};
     var senior=ctx.seniority==='senior'?1.4:1, urgent=ctx.urgent!==false;
@@ -1015,8 +1072,7 @@ footer{border-top:1px solid var(--line);margin-top:112px}
       question:/\?/.test(text)&&has(/(\bwhat\b|\bwhich\b|\bwhere\b|\bhow\b|\bwhen\b|\bwhy\b|is it|are you|is that|can you|could you|have you|did you|do you|does it|would .{0,30}work)/),
       altPerson:has(/(ask|try|ping|check with|speak to|talk to|grab) (james|someone|another|the team|one of)/),
       james:has(/\bjames\b|okafor/),
-      slangHeavy:count(/\b(nah|ya|ye|k|kk|lol|lmao|idk|rn|u|ur|bro|bruh|fam|omw|ngl|cba|sup|innit|thx|ty|pls|plz|wyd|smh)\b/g),
-      slangLight:count(/\b(yeah|yep|yup|yea|gonna|wanna|tbh|mate|dude|ok ok|haha)\b/g),
+      slang:scanSlang(t),
       overFormal:count(/(dear sam|kind regards|warm regards|best regards|yours (sincerely|faithfully)|hope this (email|message) finds you|please be advised|further to your|at your earliest convenience|i would be (delighted|most happy|honoured)|pursuant|herewith|do not hesitate|please find|i trust this|it would be my pleasure)/g),
       rude:has(/(not my (problem|job|issue)|figure it out|sort it (out )?yourself|deal with it|google it|just google|can'?t be bothered|\bcba\b|leave me alone|go away|stop (emailing|messaging|bothering)|do it yourself|not interested|why would i|your problem|learn (excel|to)|should'?ve|not again|again\?|seriously\?|whatever|thanks for nothing|ask someone who cares|stop asking)/),
       sarcasm:has(/(good luck with that|per my last|as i(?:'ve| have)? (already )?said|with all due respect|no offen[cs]e,? but|must be nice|well done|it'?s not (that hard|rocket)|obviously|clearly you|surely you|i'?m sure you'?ll (figure|manage)|wow,? (ok|okay)|nice one|great\.\.|fine\.|^k\.?$|thrilled|can'?t wait)/)||/[🙃🙄😒😑😤]/u.test(text),
@@ -1030,6 +1086,11 @@ footer{border-top:1px solid var(--line);margin-top:112px}
     S.notNow=has(/(can'?t|cannot|won'?t be able to|not able to|unable to)( help| do it| look| make it)?( right)? now|not (right )?now/);
     if(S.notNow){S.now=false;S.decline=true;}
     S.beforeLunch=has(/\b(before|by|ahead of) (lunch|lunchtime|lunch time|noon|midday|12( ?pm)?)\b|\bthis morning\b|within the hour/)&&!has(/(after|once|when) (my |the |i'?ve |i have )?(comps|finish|done|sent)/);
+    S.slangHeavy=S.slang.filter(function(h){return /text|net|uk|crude/.test(h.cat)}).length+(/\bnah\b/.test(t)?1:0);
+    S.slangLight=S.slang.filter(function(h){return h.cat==='casual'}).length;
+    if(S.slang.some(function(h){return h.cat==='dismiss'}))S.rude=true;
+    if(S.slang.some(function(h){return h.cat==='profane'}))S.profane=true;
+    S.crude=S.slang.some(function(h){return h.cat==='crude'});
     S.time=!!tm||timePhrase||S.beforeLunch;
     S.placeholder=/\[(time|insert[^\]]*|x|tbc|tbd|name|day|date)\]/i.test(text);
     S.affirm=/^(yes|yep|yeah|yea|sure|of course|absolutely|definitely|ok|okay|will do|on it|deal|sounds good|go on then|course)\b[\s.!,]*(i can|i will|i'?ll|happy to|no worries)?[\s.!]*$/.test(t);
@@ -1084,6 +1145,7 @@ footer{border-top:1px solid var(--line);margin-top:112px}
     // 2. Tone & courtesy (20%)
     var T=3.0;
     if(S.warmth){T+=Math.min(2,S.warmth)*.6;note('T',1,3,'Warm phrasing (“no worries”, “happy to”) makes Sam feel helped rather than a burden.')}
+    if(S.crude){T-=.8;note('T',-1,4,'Crude language (“af”, “tf”) at work reads as unprofessional, even when it isn’t aimed at anyone.')}
     if(S.empathy){T+=.5;note('T',1,2,'You acknowledged how annoying the problem is. Small, but it lands.')}
     if(S.sure&&!S.sarcastic&&!S.warmth)T+=.6;
     if(/!/.test(text)&&!S.exclaim&&!S.sarcasm&&!S.rude)T+=.15;
@@ -1100,8 +1162,9 @@ footer{border-top:1px solid var(--line);margin-top:112px}
 
     // 3. Register / formality (20%)
     var G=4.3;
-    if(S.slangHeavy){G-=Math.min(3.2,S.slangHeavy*1.0*senior);note('G',-1,4,'Text-speak or slang is too casual for a work email, even to a peer.')}
-    if(S.slangLight){G-=Math.min(1,S.slangLight*.3*senior)}
+    var shown=S.slang.filter(function(h){return h.cat!=='profane'&&h.cat!=='dismiss'}).slice(0,3).map(function(h){return '“'+h.term+'”'}).join(', ');
+    if(S.slangHeavy){G-=Math.min(3.2,S.slangHeavy*1.0*senior);note('G',-1,4,'Slang or text-speak ('+(shown||'“nah”')+') reads as low-effort in a work email, even to a peer.')}
+    if(S.slangLight){G-=Math.min(1,S.slangLight*.3*senior);if(!S.slangHeavy)note('G',-1,2,'A little casual ('+shown+'). Fine with friends, but tighten it up for work.')}
     if(S.overFormal){G-=Math.min(1.9,S.overFormal*.65/senior);note('G',-1,3,'Too stiff for a quick message to a peer. It reads like a letter to a client.')}
     if(S.lowerAll)G-=.35; if(S.exclaim)G-=Math.min(.6,S.exclaim*.25);
     if(emojis)G-=Math.min(.5,emojis*.25)*senior;
@@ -1430,6 +1493,7 @@ footer{border-top:1px solid var(--line);margin-top:112px}
     };
     var INTENT={accepts_with_time:'Accepted, with a time',accepts_vague:'Accepted, but vaguely',declines_with_alternative:'Declined, with an alternative',declines_flat:'Declined flatly',asks_clarification:'Asked for clarification',ignores_request:'Didn’t address the request'};
     var TIERCLS={Excellent:'t-ex',Good:'t-good',Acceptable:'t-ok',Poor:'t-poor',Unprofessional:'t-bad'};
+    function mineText(){return history.filter(function(h){return h.from==='you'}).map(function(h){return h.text}).join(' ')}
     function showReport(kind,ev){
       var bars=ev.dims.map(function(d){
         return '<div class="bar"><div class="bar-top"><span>'+d.name+' <em>'+Math.round(d.w*100)+'%</em></span><span>'+d.v.toFixed(1)+' / 5</span></div><div class="track"><div class="fill'+(d.v<2.5?' low':'')+'" style="--w:'+((d.v-1)/4*100).toFixed(1)+'%;width:0"></div></div></div>';
@@ -1439,7 +1503,7 @@ footer{border-top:1px solid var(--line);margin-top:112px}
         '<div class="rep-left"><p class="label">Praxis assessment'+(ev.source==='ai'?' · AI-scored':'')+'</p><p class="verdict">'+VERDICT[kind]+'</p>'+
         '<div class="rep-score"><b>'+ev.overall.toFixed(1)+'</b><span>/ 100</span><span class="tier '+TIERCLS[ev.tier]+'">'+ev.tier+'</span></div>'+
         '<p class="intent">Your reply: <b>'+INTENT[ev.intent]+'</b></p>'+
-        '<div class="notes"><p><b>What went well:</b> '+li(ev.notes.good,'Not much this time.')+'</p><p><b>What cost you:</b> '+li(ev.notes.bad,'Nothing significant.')+'</p><p><b>Try next time:</b> '+esc(ev.notes.next)+'</p></div></div>'+
+        (function(){var h=(ev.signals.slang||[]).filter(function(x){return x.cat!=='profane'});if(!h.length&&!/\bnah\b/i.test(mineText()))return '';var items=h.slice(0,6).map(function(x){return '<span class="swap"><s>'+esc(x.term)+'</s> '+(x.fix?'→ '+esc(x.fix):'→ leave it out')+'</span>'});return '<div class="lang"><p class="lang-h">Language check</p>'+items.join('')+'</div>'})()+'<div class="notes"><p><b>What went well:</b> '+li(ev.notes.good,'Not much this time.')+'</p><p><b>What cost you:</b> '+li(ev.notes.bad,'Nothing significant.')+'</p><p><b>Try next time:</b> '+esc(ev.notes.next)+'</p></div></div>'+
         '<div class="rep-right"><div class="bars">'+bars+'</div>'+
         '<details class="how"><summary>How we score</summary><p>Six weighted dimensions, each from 1.0 to 5.0, combined into a score out of 100. We read the reply as a whole: what Sam asked for, what you committed to, how Sam would feel reading it, and whether the register fits a peer at work. Research shows people read the tone of work emails accurately (Pollmann &amp; Roos, 2025), so tone is judged on what the message conveys, not on its length or emoji.</p></details>'+
         '<div class="actions"><button type="button" class="btn btn-line" id="sim-reset">Try a different reply</button><a class="btn btn-dark" href="#waitlist">Get early access <span class="arrow" aria-hidden="true">→</span></a></div></div>';
