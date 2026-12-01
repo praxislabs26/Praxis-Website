@@ -250,6 +250,18 @@ a{color:var(--accent)}a:hover{color:var(--accent-2)}
 .sim-report .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
 .btn-line{border:1px solid var(--bg);color:var(--bg);background:transparent}
 .btn-line:hover{background:var(--bg);color:var(--text)}
+.sim-report .rep-score{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.sim-report .rep-score b{font-family:var(--display);font-size:56px;line-height:1;letter-spacing:-.03em}
+.sim-report .rep-score span{font-size:15px;color:var(--ink-muted)}
+.sim-report .tier{font-size:12.5px!important;font-weight:600;padding:5px 11px;border-radius:999px;color:#fff!important;align-self:center;margin-left:6px}
+.t-ex{background:#2F7A3B}.t-good{background:#4E7F2E}.t-ok{background:#8A5300}.t-poor{background:#B4532E}.t-bad{background:#A3261B}
+.sim-report .intent{font-size:14.5px;color:var(--ink-muted);margin-bottom:18px}
+.sim-report .intent b{color:var(--bg)}
+.sim-report .bar-top em{font-style:normal;font-weight:500;font-size:12.5px;color:var(--ink-muted);margin-left:4px}
+.sim-report .rep-right{display:flex;flex-direction:column;gap:20px}
+.sim-report .how{font-size:13.5px;color:var(--ink-muted);border-top:1px solid var(--cream-line);padding-top:14px}
+.sim-report .how summary{cursor:pointer;font-weight:600;color:var(--bg)}
+.sim-report .how p{margin-top:8px;line-height:1.6}
 .demo-foot{margin-top:22px;font-size:14px;color:var(--subtle);text-align:center}
 @media (max-width:760px){
   .mailapp{grid-template-columns:1fr}
@@ -824,6 +836,204 @@ footer{border-top:1px solid var(--line);margin-top:112px}
     hero.addEventListener('mouseleave',function(){tilt.style.transform=''});
   }
 
+  // ===== Praxis reply evaluator =====
+  // Scores a reply on six weighted dimensions (1.0–5.0), converted to 0–100.
+  // Reads the reply as a whole: what was asked, what the reply commits to,
+  // how the sender would feel, and whether the register fits the relationship.
+  // Informed by Pollmann & Roos (2025), "I get u": receivers read the tone of work
+  // emails accurately, and length, emoji and status do not bias perceived tone. So
+  // brevity is not penalised as such, emoji only affect register (unless used
+  // sarcastically), and hidden tone (politeness wrapped round a brush-off) is.
+  function praxisEvaluate(raw, ctx){
+    ctx=ctx||{};
+    var senior=ctx.seniority==='senior'?1.4:1, urgent=ctx.urgent!==false;
+    var text=String(raw||'').trim();
+    var t=text.toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ');
+    var has=function(re){return re.test(t)}, count=function(re){var m=t.match(re);return m?m.length:0};
+    var words=t.split(' ').filter(Boolean).length;
+    var sentences=text.split(/[.!?]+(?:\s|$)|\n+/).filter(function(s){return s.trim()}).length||1;
+    var emojis=(text.match(/\p{Extended_Pictographic}/gu)||[]).length;
+
+    // --- What the reply does ---
+    var tm=text.match(/\b(?:at|around|about|by|from|for|until|till|after)\s+((?:1[0-2]|[1-9])(?:[:.]\d{2})?\s?(?:am|pm)?)\b/i)||text.match(/\b((?:1[0-2]|[1-9])[:.]\d{2}\s?(?:am|pm)?|(?:1[0-2]|[1-9])\s?(?:am|pm))\b/i);
+    var timePhrase=has(/(after lunch|over lunch|at lunch|lunchtime|this afternoon|after (my|the|i('ve| have)?) ?(comps|finish|done|sent|deadline)|once (i'?ve|i have|i'?m|my|the) |when i'?m (done|finished|free)|after (12|noon|midday)|in (an|1|one) hour|in half an hour|in (10|20|30|15|ten|twenty|thirty|fifteen) (mins?|minutes)|tomorrow (morning|at)|end of (the )?day|\beod\b|half (twelve|one|two)|free (at|from|after))/);
+    var S={
+      greet:/^(hi|hey|hello|morning|good morning|afternoon|hiya|dear|sam)\b/.test(t)||/^\w+,? sam\b/.test(t),
+      signoff:has(/(thanks|thank you|cheers|best|regards|speak soon|ta)[\s,!.]*([a-z]+)?[\s.!]*$/),
+      warmth:count(/\b(no worries|happy to|glad to|of course|sure thing|no problem|course i can|absolutely|definitely|don'?t worry|good luck|hope (that|this|it) helps|my pleasure|any ?time|gladly|got you|no stress|not a problem)\b/g),
+      sure:has(/^(sure|yes|yep|of course|absolutely|definitely)\b/)||has(/\b(sure|happy to help)\b/),
+      laugh:has(/\b(lol|lmao|haha+|hehe)\b/),
+      thanks:has(/\b(thanks|thank you|cheers|appreciate)\b/),
+      sorry:has(/\b(sorry|apologies|apologi[sz]e)\b/),
+      empathy:has(/(sorry (you'?re|you are|to hear)|sounds (painful|annoying|frustrating|rough|like a (pain|nightmare))|ref!? (errors? )?(is|are) (the worst|a nightmare|so annoying)|been there|nightmare|happens to (everyone|the best|all of us)|that'?s (annoying|frustrating|a pain|rough)|\bugh\b)/),
+      now:has(/(right now|\bnow\b|right away|straight away|immediately|on my way|\bomw\b|coming over|be right (there|over)|\basap\b|give me (a sec|a second|a minute|5|five|ten|10)\b)/),
+      vague:has(/\b(later|at some point|when i can|when i get (a )?(chance|sec|minute)|soon|in a bit|in a while|maybe|might|we'?ll see|if i (have|get) (time|a chance)|i'?ll try|try to|sometime|some time|eventually|earliest convenience|when i'?m free|at some stage)\b/),
+      deadlineAck:has(/(comps|deadline|\bmd\b|managing director|\bboss\b|\bdeck\b|client|before lunch|\blunch\b|\bnoon\b|midday|\b12\b|12pm)/),
+      flagMD:has(/((tell|let|warn|update|email|message|flag|ping|check with|ask|loop in) (my |the |our )?(md|managing director|boss|manager))|(md|boss|manager) know|push (back )?(the )?(deadline|comps)|extension/),
+      decline:has(/(can'?t|cannot|won'?t be able|unable|not able|don'?t have (the )?time|no time|too busy|swamped|slammed|snowed under|flat out|not today|no can do|\bnah\b|\bnope\b|^no\b)/),
+      willing:has(/(happy to|can do|i'?ll|i will|i can|free (at|from|after)|works for me|let'?s do|lets do|glad to|sure)/),
+      action:has(/(send (it|the file|me|over|it over|the model|a screenshot)|share (it|the (file|model|link))|i'?ll (have a |take a )?(look|check|dig|come|swing|call|ping|sort)|i will (have a |take a )?(look|check)|let me (have a |take a )?look|can you send|could you send|drop it in|stick it in|forward it)/),
+      askFile:has(/(send|share|forward|drop|stick|ping)\b.{0,25}\b(file|model|link|screenshot|over)\b|screenshot/),
+      tip:has(/(delet\w* (a |the |any )?(rows?|columns?|cols?|cells?|sheets?|tabs?)|trace (precedents|dependents)|\bf2\b|iferror|check (the|your) (links|references|inputs|ranges|formulas)|version history|\bundo\b|named range|broken link|circular|#?ref!? (usually|normally|often|tends|errors? usually)|formula auditing|evaluate formula|find (and|&) replace|moved (a )?(row|column|sheet))/),
+      question:/\?/.test(text)&&has(/(\bwhat\b|\bwhich\b|\bwhere\b|\bhow\b|\bwhen\b|\bwhy\b|is it|are you|is that|can you|could you|have you|did you|do you|does it|would .{0,30}work)/),
+      altPerson:has(/(ask|try|ping|check with) (james|someone|another|the team|one of)/),
+      slangHeavy:count(/\b(nah|ya|ye|k|kk|lol|lmao|idk|rn|u|ur|bro|bruh|fam|omw|ngl|cba|sup|innit|thx|ty|pls|plz|wyd|smh)\b/g),
+      slangLight:count(/\b(yeah|yep|yup|yea|gonna|wanna|tbh|mate|dude|ok ok|haha)\b/g),
+      overFormal:count(/(dear sam|kind regards|warm regards|best regards|yours (sincerely|faithfully)|hope this (email|message) finds you|please be advised|further to your|at your earliest convenience|i would be (delighted|most happy|honoured)|pursuant|herewith|do not hesitate|please find|i trust this|it would be my pleasure)/g),
+      rude:has(/(not my (problem|job|issue)|figure it out|sort it (out )?yourself|deal with it|google it|just google|can'?t be bothered|\bcba\b|leave me alone|go away|stop (emailing|messaging|bothering)|do it yourself|not interested|why would i|your problem|learn (excel|to)|should'?ve|not again|again\?|seriously\?|whatever|thanks for nothing|ask someone who cares|stop asking)/),
+      sarcasm:has(/(good luck with that|per my last|as i(?:'ve| have)? (already )?said|with all due respect|no offen[cs]e,? but|must be nice|well done|it'?s not (that hard|rocket)|obviously|clearly you|surely you|i'?m sure you'?ll (figure|manage)|wow,? (ok|okay)|nice one|great\.\.|fine\.|^k\.?$|thrilled|can'?t wait)/)||/[🙃🙄😒😑😤]/u.test(text),
+      profane:has(/\b(fuck\w*|f\*+k\w*|shit\w*|piss off|stfu|wtf|bollocks|crap|bullshit|twat|dick|prick|idiot\w*|stupid|dumb\w*|useless|moron)\b/),
+      overpromise:has(/(guarantee|100 ?%|(fix|sort|rebuild|redo) (it all|everything|the whole)|definitely (fix|sort)|no matter what|drop everything)/),
+      exclaim:count(/!{2,}|\?{2,}/g),
+      lowerAll:text===text.toLowerCase()&&/[a-z]/.test(text)&&words>3
+    };
+    S.notNow=has(/(can'?t|cannot|won'?t be able to|not able to|unable to)( help| do it| look| make it)?( right)? now|not (right )?now/);
+    if(S.notNow){S.now=false;S.decline=true;}
+    S.time=!!tm||timePhrase;
+    S.timeStr=tm?tm[1].replace('.',':').replace(/\s+/,''):(has(/after lunch|over lunch|lunchtime/)?'after lunch':has(/this afternoon/)?'this afternoon':has(/(once|after) .{0,20}comps/)?'once your comps are done':null);
+    if(tm){var hr=parseInt(tm[1],10);S.early=(hr===10||hr===11)&&!/pm/i.test(tm[1]);}
+    S.brushOff=words<=4&&!S.warmth&&!S.thanks&&!S.action&&!S.question&&!S.time&&has(/\b(nah|no|nope|later|busy|maybe|k|kk|meh|fine|whatever)\b/);
+    S.sarcastic=S.sarcasm&&(S.warmth>0||/\b(sure|great|fine|ok)\b/.test(t)||/[🙃🙄😒]/u.test(text));
+
+    // --- Intent ---
+    var intent;
+    if(/^(k|kk|ok|okay|fine|noted|seen)[.!]*$/.test(t)) intent='ignores_request';
+    else if(S.brushOff&&has(/\blater\b/)) intent='accepts_vague';
+    else if(S.brushOff) intent='declines_flat';
+    else if(S.question&&!S.time&&!S.now&&!S.decline) intent='asks_clarification';
+    else if(S.decline&&S.time) intent=(S.willing&&!/\b(can'?t|cannot|won'?t)\b.{0,40}\b(at|after|until|till)\b/.test(t))?'accepts_with_time':'declines_with_alternative';
+    else if(S.decline&&!S.now) intent=(S.altPerson||S.tip||S.question)?'declines_with_alternative':'declines_flat';
+    else if(S.time||S.now) intent='accepts_with_time';
+    else if(S.vague||S.action||has(/\b(sure|yes|yeah|yep|ok|okay|will do|on it|of course|happy to|delighted to|assist|help)\b/)) intent='accepts_vague';
+    else if(S.tip) intent='accepts_vague';
+    else intent=(S.rude||S.profane||S.sarcasm)?'declines_flat':'ignores_request';
+    if(S.sarcastic&&!S.time&&!S.askFile)intent='declines_flat';
+    var laterSlot=/\b(at|around|from|after|until|till)\s+(1[0-2]|[1-9])/.test(t)&&!S.early;
+    var helpsNow=intent==='accepts_with_time'&&(S.early||(S.now&&(S.flagMD||!laterSlot)&&!timePhrase));
+
+    // --- Scoring ---
+    var notes=[];
+    function note(dim,sign,w,txt){notes.push({dim:dim,sign:sign,w:w,txt:txt})}
+    function clamp(v){return Math.max(1,Math.min(5,v))}
+
+    // 1. Responsiveness (25%)
+    var R={accepts_with_time:4.35,declines_with_alternative:4.05,asks_clarification:3.55,accepts_vague:2.6,declines_flat:1.9,ignores_request:1.25}[intent];
+    if(S.deadlineAck&&intent!=='ignores_request'){R+=.35;note('R',1,2,'You acknowledged the time pressure, so Sam can see you understood the ask.')}
+    if(S.action&&intent!=='ignores_request')R+=.25;
+    if(intent==='accepts_with_time'&&S.timeStr&&!helpsNow)note('R',1,3,'You committed to a specific time ('+S.timeStr+'), so Sam knows exactly what to expect.');
+    if(intent==='accepts_with_time'&&helpsNow)note('R',1,2,'You responded straight away and said yes.');
+    if(intent==='accepts_vague'){R-=urgent?.3:0;note('R',-1,3,'“Later” isn’t a plan. Sam asked for help before lunch and still doesn’t know if or when you’ll help.')}
+    if(intent==='declines_flat')note('R',-1,3,'You turned the request down without offering anything else, so Sam is no further forward.');
+    if(intent==='ignores_request')note('R',-1,4,'The reply doesn’t engage with what Sam asked.');
+    if(S.brushOff)R=Math.min(R,1.6);
+    if(S.sarcastic)R=Math.min(R,1.8);
+    if(S.rude)R-=.8;
+    if(S.profane)R=Math.min(R,1.3);
+    R=clamp(R);
+
+    // 2. Tone & courtesy (20%)
+    var T=3.0;
+    if(S.warmth){T+=Math.min(2,S.warmth)*.6;note('T',1,3,'Warm phrasing (“no worries”, “happy to”) makes Sam feel helped rather than a burden.')}
+    if(S.empathy){T+=.5;note('T',1,2,'You acknowledged how annoying the problem is. Small, but it lands.')}
+    if(S.sure&&!S.sarcastic&&!S.warmth)T+=.6;
+    if(/!/.test(text)&&!S.exclaim&&!S.sarcasm&&!S.rude)T+=.15;
+    if(S.laugh&&!S.warmth)T-=.6;
+    if(S.greet)T+=.25; if(S.thanks)T+=.2; if(S.sorry&&(S.decline||S.time))T+=.25;
+    if(S.rude){T-=1.7;note('T',-1,5,'It reads as a brush-off. Sam would feel like a nuisance for asking.')}
+    if(S.sarcasm){T-=1.4;note('T',-1,5,'There’s an edge to this (sarcasm or passive aggression). Polite words don’t hide it, and readers pick up tone accurately.')}
+    if(S.sarcastic)T=Math.min(T,1.6);
+    if(S.brushOff){T=Math.min(T,1.7);note('T',-1,4,'So short and offhand that it comes across as dismissive.')}
+    if((S.rude||S.sarcasm)&&S.warmth)T=Math.min(T,2.0);
+    if(S.profane){T=1.0;note('T',-1,6,'Swearing at a colleague is unprofessional, whatever the pressure.')}
+    if(!S.warmth&&!S.sure&&!S.empathy&&!S.greet&&!S.thanks&&!S.rude&&!S.sarcasm&&!S.brushOff&&!S.profane)note('T',-1,1,'Functional but a little flat. One warm line would change how it lands.');
+    T=clamp(T);
+
+    // 3. Register / formality (20%)
+    var G=4.3;
+    if(S.slangHeavy){G-=Math.min(3.2,S.slangHeavy*1.0*senior);note('G',-1,4,'Text-speak or slang is too casual for a work email, even to a peer.')}
+    if(S.slangLight){G-=Math.min(1,S.slangLight*.3*senior)}
+    if(S.overFormal){G-=Math.min(1.9,S.overFormal*.65/senior);note('G',-1,3,'Too stiff for a quick message to a peer. It reads like a letter to a client.')}
+    if(S.lowerAll)G-=.35; if(S.exclaim)G-=Math.min(.6,S.exclaim*.25);
+    if(emojis)G-=Math.min(.5,emojis*.25)*senior;
+    if(S.greet&&(S.signoff||S.thanks)&&!S.overFormal&&!S.slangHeavy){G+=.35;note('G',1,2,'Natural workplace register: professional without being stiff.')}
+    if(words<=2)G-=.7;
+    if(words<=1)G=Math.min(G,1.4);
+    if(S.brushOff)G-=.8;
+    if(S.rude)G-=1.5; if(S.sarcastic)G-=1.0;
+    if(!S.slangHeavy&&!S.lowerAll&&!S.overFormal&&words>4&&/^[A-Z]/.test(text)&&/[.!?]$/.test(text))G+=.2;
+    if(S.profane)G=1.0;
+    G=clamp(G);
+
+    // 4. Clarity & concision (10%)
+    var C=4.0, avgLen=words/sentences;
+    if(words<=1){C=1.2;note('C',-1,3,'Too short to be useful. It isn’t clear what happens next.')}
+    else if(words<=2){C=1.6;note('C',-1,3,'Too short to be useful. It isn’t clear what happens next.')}
+    else if(words<=5&&!(S.time||S.action||S.now||S.question))C-=.9;
+    if((S.time||S.now||intent==='asks_clarification')&&!(S.vague&&!S.time)){C+=.6;note('C',1,2,'The next step is unambiguous.')}
+    else if(S.action&&!S.vague)C+=.2;
+    if(!(S.time||S.now||S.action||S.question||S.altPerson))C-=.5;
+    if(S.rude||S.profane)C-=1.0;
+    if(S.sarcastic){C-=1.0;note('C',-1,2,'Sarcasm makes it unclear what you actually mean, or whether you’ll help.')}
+    if(intent==='accepts_vague'&&!S.time&&!S.vague)C-=.4;
+    if(S.vague&&!S.time)C-=.6;
+    if(words>120){C-=words>200?1.1:.5;note('C',-1,3,'Long for a quick internal ask. Trim it so the key point lands.')}
+    if(avgLen>32)C-=.4;
+    C=clamp(C);
+
+    // 5. Helpfulness / initiative (15%)
+    var H=2.6;
+    if(S.tip){H+=1.1;note('H',1,5,'Suggesting a likely cause (#REF! usually means a deleted row or column) is exactly the initiative seniors notice.')}
+    if(S.askFile){H+=1.0;note('H',1,3,'Asking for the file moves things forward.')}
+    if(S.time&&(intent==='declines_with_alternative'||intent==='accepts_with_time'))H+=.8;
+    else if(S.now)H+=.4;
+    if(S.question&&intent!=='ignores_request')H+=.5;
+    if(S.altPerson){H+=.4;note('H',1,2,'Pointing Sam to someone else who can help is useful.')}
+    if(S.brushOff||intent==='ignores_request')H=Math.min(H,1.3);
+    if(intent==='declines_flat'&&!S.altPerson&&!S.tip)H=Math.min(H,1.8);
+    if(S.sarcastic)H=Math.min(H,1.4);
+    if(S.rude||S.profane)H=1.0;
+    if(H<=2.6)note('H',-1,2,'It does the minimum: no suggestion, no request for the file, no next step.');
+    H=clamp(H);
+
+    // 6. Professional judgement (10%)
+    var J;
+    if(intent==='accepts_with_time'&&!helpsNow){J=4.3+(S.deadlineAck?.4:0);note('J',1,4,'You protected your MD’s deadline and still made time for Sam. Good prioritisation.')}
+    else if(helpsNow&&S.flagMD){J=4.2;note('J',1,4,'Flagging the clash to your MD before switching tasks is mature judgement.')}
+    else if(helpsNow){J=2.2;note('J',-1,4,'Dropping your MD’s noon deadline for a peer’s request, without telling anyone, is a risky call.')}
+    else if(intent==='declines_with_alternative'){J=4.3;note('J',1,3,'Saying no while offering an alternative protects your deadline and the relationship.')}
+    else if(intent==='declines_flat'){J=S.sorry?2.1:1.7;note('J',-1,3,'A flat no with no alternative leaves Sam stuck.')}
+    else if(intent==='accepts_vague')J=2.8;
+    else if(intent==='asks_clarification')J=3.6;
+    else J=1.6;
+    if(S.overpromise){J-=.8;note('J',-1,3,'Careful not to overpromise when you already have a deadline.')}
+    if(S.brushOff)J=Math.min(J,1.6);
+    if(S.rude)J-=1.0; if(S.sarcasm)J-=.6; if(S.profane)J=1.0;
+    J=clamp(J);
+
+    var dims=[
+      {key:'R',name:'Responsiveness',w:.25,v:R},{key:'T',name:'Tone & courtesy',w:.20,v:T},
+      {key:'G',name:'Register',w:.20,v:G},{key:'C',name:'Clarity',w:.10,v:C},
+      {key:'H',name:'Helpfulness',w:.15,v:H},{key:'J',name:'Judgement',w:.10,v:J}];
+    dims.forEach(function(d){d.v=Math.round(d.v*10)/10});
+    var weighted=dims.reduce(function(a,d){return a+d.v*d.w},0);
+    var overall=Math.round((weighted-1)/4*1000)/10;
+    var tier=overall>=85?'Excellent':overall>=70?'Good':overall>=50?'Acceptable':overall>=30?'Poor':'Unprofessional';
+
+    var NEXT={
+      R:'Answer the actual ask: say whether you can help and when, ideally with a time.',
+      T:'Add one line of warmth. “No worries” or “happy to help” changes how the whole email lands.',
+      G:'Keep it professional but natural. Drop the slang (or the stiff formalities) for a quick internal email.',
+      C:'Make the next step obvious: who does what, and when.',
+      H:'Go one step further: ask for the file, or suggest a likely cause (#REF! usually means a deleted row or column).',
+      J:'Protect the deadline you already own. If you can’t help now, offer a specific time after it.'};
+    var weakest=dims.slice().sort(function(a,b){return (a.v-b.v)||(b.w-a.w)})[0];
+    var good=notes.filter(function(n){return n.sign>0}).sort(function(a,b){return b.w-a.w}).slice(0,2).map(function(n){return n.txt});
+    var bad=notes.filter(function(n){return n.sign<0}).sort(function(a,b){return b.w-a.w}).slice(0,2).map(function(n){return n.txt});
+
+    return {intent:intent,dims:dims,overall:overall,tier:tier,signals:S,helpsNow:helpsNow,words:words,
+      notes:{good:good,bad:bad,next:weakest.v>=4.5?'Nothing major. This is how a strong analyst replies.':NEXT[weakest.key]}};
+  }
+
   // ===== Live inbox sandbox =====
   (function(){
     var thread=document.getElementById('thread'), form=document.getElementById('composer'),
@@ -833,7 +1043,7 @@ footer{border-top:1px solid var(--line);margin-top:112px}
     if(!thread)return;
     var isMac=/Mac|iPhone|iPad/.test(navigator.platform||'');
     document.getElementById('send-hint').textContent=(isMac?'⌘':'Ctrl')+' + Enter to send';
-    var turn=0, busy=false, engaged=false, lastF=null, inbox=1, userName=null;
+    var turn=0, busy=false, inbox=1, userName=null;
 
     var SAM={name:'Sam Patel',av:'SP',cls:'b'}, MD={name:'Managing Director',av:'MD',cls:''},
         JAMES={name:'James Okafor',av:'JO',cls:'b'};
@@ -870,38 +1080,65 @@ footer{border-top:1px solid var(--line);margin-top:112px}
       opts=opts||{}; opts.incoming=!opts.alert; return msg(who,time,body,opts);
     }
 
-    // ---- Reading the reply ----
-    function analyse(raw){
-      var t=raw.toLowerCase().replace(/[’‘]/g,"'"), has=function(re){return re.test(t)};
-      var words=t.split(/\s+/).filter(Boolean).length;
-      var f={
-        words:words,
-        profane:has(/\b(fuck\w*|f\*+k|shit\w*|piss off|stfu|wtf|bollocks|crap|idiot\w*|stupid|dumb|useless)\b/),
-        rude:has(/(not my (problem|job|issue)|figure it out|sort it (out )?yourself|deal with it|google it|can'?t be bothered|leave me alone|go away|stop (emailing|messaging|bothering)|do it yourself|not interested|^\s*no\b|\bnope\b|^\s*busy\.?\s*$|why would i|your problem)/),
-        polite:has(/(please|thanks|thank you|\bcheers\b|sorry|apolog|happy to|glad to|no worries|of course|no problem|\bsure\b|hope|good luck|\bhey\b|\bhi\b|hello|\bdear\b|course i can|absolutely|definitely)/),
-        now:has(/(right now|\bnow\b|right away|straight away|immediately|on my way|coming over|be right there|send (it|the file|me the (file|model|link)|it over)|share (it|the (file|model|link))|let me (have a |take a )?look|i'?ll (have a |take a )?look|give me (a sec|a minute|5|five|ten|10)|\basap\b)/),
-        later:has(/(\b(at|around|about|by|from|for)\s+(1[0-2]|[1-9])([:.]\d{2})?\s?(am|pm)?\b|\b(1[0-2]|[1-9])[:.]\d{2}\b|\b(1[0-2]|[1-9])\s?pm\b|after lunch|over lunch|at lunch|lunchtime|this afternoon|\blater\b|after (my|the|i('ve| have)?) ?(comps|finish|done|sent|deadline)|once (i'?ve|i have|i'?m|my|the)|when i'?m (done|finished|free)|after (12|noon|midday)|in an hour|tomorrow|end of (the )?day|\beod\b|half (twelve|one)|free (at|from|after))/),
-        decline:has(/(can'?t|cannot|won'?t be able|unable|not able|don'?t have (the )?time|no time|too busy|swamped|slammed|snowed under|flat out)/),
-        deadline:has(/(comps|deadline|\bmd\b|managing director|\bboss\b|\bdeck\b|client|\bnoon\b|midday|\b12\b)/),
-        flagMD:has(/((tell|let|warn|update|email|message|flag|ping|check with|ask) (my |the |our )?(md|managing director|boss|manager))|(md|boss|manager) know|push (back )?the (deadline|comps)|extension/),
-        tip:has(/(#?ref\b|ref error|reference|deleted (a )?(row|column|cell|sheet|tab)|formula|circular|trace (precedents|dependents)|\bf2\b|iferror|check (the|your) (links|references|inputs|ranges)|\bundo\b|version history|named range)/),
-        question:/\?/.test(raw)&&has(/(what|which|where|how|when|why|is it|are you|can you send|could you send|have you tried)/)
-      };
-      var m=raw.match(/\b(?:at|around|about|by|from|for)\s+((?:1[0-2]|[1-9])(?:[:.]\d{2})?\s?(?:am|pm)?)\b/i)||raw.match(/\b((?:1[0-2]|[1-9])[:.]\d{2}\s?(?:am|pm)?|(?:1[0-2]|[1-9])\s?pm)\b/i);
-      f.time=m?m[1].replace('.',':').replace(/\s+/,''):(has(/after lunch|over lunch|lunchtime/)?'after lunch':has(/this afternoon/)?'this afternoon':has(/tomorrow/)?'tomorrow':null);
-      if(m){var h=parseInt(m[1],10);f.early=(h===10||h===11)&&!/pm/i.test(m[1]);}
-      var lines=raw.trim().split(/\n+/), last=lines[lines.length-1].trim().replace(/^[-–—]\s*/,'');
-      if(lines.length>1&&/^[A-Z][a-z]{1,14}$/.test(last)&&!/^(Sam|Thanks|Cheers|Best|Regards|Thx|Ok|Okay|Sure|Yes|No|Hi|Hey)$/.test(last))f.name=last;
-      return f;
+    // ---- Scoring: optional AI endpoint, otherwise the in-browser evaluator ----
+    // Set EVAL_ENDPOINT to the URL of the Cloudflare Worker in /worker to have a
+    // language model score each reply against the same rubric. Left blank, the
+    // reply is scored in the browser by praxisEvaluate().
+    var EVAL_ENDPOINT='';
+    var CTX={seniority:'peer',urgent:true};
+    var history=[];
+    var DIM_KEYS={responsiveness:'R',tone:'T',register:'G',clarity:'C',helpfulness:'H',judgement:'J'};
+    function finish(ev){
+      var w=ev.dims.reduce(function(a,d){return a+d.v*d.w},0);
+      ev.overall=Math.round((w-1)/4*1000)/10;
+      ev.tier=ev.overall>=85?'Excellent':ev.overall>=70?'Good':ev.overall>=50?'Acceptable':ev.overall>=30?'Poor':'Unprofessional';
+      return ev;
     }
-    function classify(f){
-      if(f.profane)return 'hostile';
-      if(f.rude&&!f.polite)return 'dismissive';
-      if(f.later&&!f.early)return 'defer';
-      if(f.now||f.early)return f.flagMD?'nowFlagged':'now';
-      if(f.decline)return 'decline';
-      if(f.tip||f.question)return 'engage';
-      return 'unclear';
+    function mergeRemote(local,j){
+      var ev=JSON.parse(JSON.stringify(local)); ev.source='ai';
+      ev.dims.forEach(function(d){for(var k in DIM_KEYS){if(DIM_KEYS[k]===d.key&&typeof j.scores[k]==='number')d.v=Math.round(Math.max(1,Math.min(5,j.scores[k]))*10)/10}});
+      if(j.intent)ev.intent=j.intent;
+      var fl=j.flags||{};
+      if('helps_now' in fl)ev.helpsNow=!!fl.helps_now;
+      if('flags_md' in fl)ev.signals.flagMD=!!fl.flags_md;
+      if('hostile' in fl)ev.signals.profane=!!fl.hostile;
+      if('dismissive' in fl){ev.signals.rude=!!fl.dismissive;ev.signals.sarcastic=false;ev.signals.brushOff=false;}
+      if(j.time_offered!==undefined)ev.signals.timeStr=j.time_offered||null;
+      var arr=function(x){return Array.isArray(x)?x:x?[x]:[]};
+      if(j.went_well||j.cost_you||j.try_next)ev.notes={good:arr(j.went_well).slice(0,2),bad:arr(j.cost_you).slice(0,2),next:j.try_next||ev.notes.next};
+      finish(ev);
+      if(typeof j.overall==='number')ev.overall=Math.round(j.overall*10)/10;
+      return ev;
+    }
+    async function evaluate(raw){
+      var local=praxisEvaluate(raw,CTX);
+      if(!EVAL_ENDPOINT)return local;
+      try{
+        var ctl=new AbortController(), timer=setTimeout(function(){ctl.abort()},9000);
+        var r=await fetch(EVAL_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({reply:raw,history:history}),signal:ctl.signal});
+        clearTimeout(timer); var j=await r.json();
+        if(!r.ok||!j||!j.scores)throw new Error('bad response');
+        return mergeRemote(local,j);
+      }catch(e){return local}
+    }
+    function signName(raw){
+      var lines=raw.trim().split(/\n+/), last=lines[lines.length-1].trim().replace(/^[-–—]\s*/,'').replace(/^(thanks|cheers|best|regards|thx),?\s*/i,'');
+      if(lines.length>1&&/^[A-Z][a-z]{1,14}$/.test(last)&&!/^(Sam|Thanks|Cheers|Best|Regards|Thx|Ok|Okay|Sure|Yes|No|Hi|Hey)$/.test(last))return last;
+      return null;
+    }
+    // Map the evaluation to how the week plays out
+    function story(ev){
+      var S=ev.signals, tone=ev.dims[1].v;
+      if(S.profane)return 'hostile';
+      if(S.rude||S.sarcastic||S.brushOff||tone<=1.8)return 'dismissive';
+      switch(ev.intent){
+        case 'accepts_with_time':return ev.helpsNow?(S.flagMD?'nowFlagged':'now'):'defer';
+        case 'declines_with_alternative':return S.time?'defer':'decline';
+        case 'declines_flat':return 'decline';
+        case 'accepts_vague':return S.tip?'engage':'vague';
+        case 'asks_clarification':return 'engage';
+        default:return 'unclear';
+      }
     }
     function tm(off){return 'Mon 10:'+String(Math.min(59,31+turn*2+(off||0))).padStart(2,'0')}
     function hi(){return userName?'Hey '+userName+',':'Hey,'}
@@ -911,7 +1148,7 @@ footer{border-top:1px solid var(--line);margin-top:112px}
     // ---- Outcomes ----
     async function play(kind,f){
       if(kind==='defer'){
-        await incoming(SAM,tm(1),pick([hi()+'\n\n'+(f.time?cap(f.time)+' is perfect':'That works')+", thank you! I'll keep poking at it in the meantime. I think it's a broken link to the debt schedule.\n\nGood luck with the comps.\n\nSam", hi()+'\n\n'+"Amazing, "+(f.time?f.time:'later')+" works. Honestly no rush, get the comps done first. I'll have a coffee and stare at it a bit more.\n\nSam", "Perfect, "+(f.time?f.time+' it is':'speak later')+". Thank you, seriously. I'll send you the file so it's ready when you're free.\n\nSam"]));
+        await incoming(SAM,tm(1),pick([hi()+'\n\n'+(f.timeStr?cap(f.timeStr)+' is perfect':'That works')+", thank you! I'll keep poking at it in the meantime. I think it's a broken link to the debt schedule.\n\nGood luck with the comps.\n\nSam", hi()+'\n\n'+"Amazing, "+(f.timeStr?f.timeStr:'that')+" works. Honestly no rush, get the comps done first. I'll have a coffee and stare at it a bit more.\n\nSam", "Perfect, "+(f.timeStr?f.timeStr+' it is':'speak later')+". Thank you, seriously. I'll send you the file so it's ready when you're free.\n\nSam"]));
         await wait(1100); setClock('Mon 11:56'); setDeadline('Comps delivered ✓','ok');
         await wait(1200); skip('Two days later · Wed 16:45');
         await incoming(SAM,'Wed 16:45',pick(["Saw you're swamped with the client pack. I've been through the numbers in your model for tomorrow: two small fixes, both flagged in yellow.\n\nLeast I could do after Monday.\n\nSam", "Heard the MD's piled the client pack on you. I've checked your numbers for tomorrow, all good apart from one hardcode in the revenue build (flagged).\n\nI owe you one for Monday anyway.\n\nSam"]),{subj:'Returning the favour'});
@@ -945,34 +1182,29 @@ footer{border-top:1px solid var(--line);margin-top:112px}
       }
     }
 
-    function scores(kind,f){
-      var s={
-        defer:[9,9,8,9], now:[3,9,5,7], nowFlagged:[7,9,9,9], decline:[8,5,7,8],
-        dismissive:[8,2,3,3], hostile:[6,1,1,1], drift:[7,4,4,6]
-      }[kind].slice();
-      // [prioritisation, teamwork, communication, professionalism]
-      if(f.polite){s[2]++;s[3]++;} else if(kind!=='hostile'&&kind!=='dismissive'){s[2]--;s[3]--;}
-      if(f.deadline&&kind!=='hostile')s[2]++;
-      if(f.words<5)s[2]-=2; if(f.words>150)s[2]-=1;
-      if(engaged)s[1]++;
-      return s.map(function(v){return Math.max(1,Math.min(10,v))});
-    }
-    var COPY={
-      defer:{v:'You protected the deadline and kept the relationship.',good:'You gave Sam a specific time instead of a vague “later”, so they could plan around you.',cost:'Not much. Sam had to wait, but you were clear about why.',next:'In the full simulation, a stretched deadline or a surprise request from your MD would test whether you can hold that line.'},
-      now:{v:'Great teammate. Missed deadline.',good:'You helped a colleague straight away, and Sam won’t forget it.',cost:'You dropped your MD’s noon deadline for a peer’s request, without telling anyone.',next:'When a new request clashes with a deadline, flag it to your manager before you switch tasks.'},
-      nowFlagged:{v:'You helped Sam and managed up. Strong.',good:'Flagging the clash early turned a missed deadline into an agreed new one.',cost:'You still pushed your MD’s work back. That works once; make it a habit and it gets noticed.',next:'Next time, see if a fixed slot later on would have worked for both of you.'},
-      decline:{v:'Deadline safe. Relationship neutral.',good:'You were honest about your workload and stayed polite.',cost:'Sam had to find help elsewhere, and you missed a chance to build goodwill.',next:'Offering a specific time later (“12:30 work?”) keeps the deadline and the relationship.'},
-      dismissive:{v:'Comps on time. Trust gone.',good:'You protected your deadline.',cost:'Your tone shut Sam down, and it came back to bite you later in the week.',next:'You can say no and still be kind. One line of warmth would have changed Wednesday.'},
-      hostile:{v:'That one went to your MD.',good:'Honestly, not a lot. Your comps probably still landed.',cost:'Unprofessional language at work gets escalated, in the simulation and in real life.',next:'Even under pressure, keep it neutral. “Swamped until 12, can we do 12:30?” does the job.'},
-      drift:{v:'The conversation fizzled out.',good:'You engaged with Sam’s problem.',cost:'You never committed to helping or not, so Sam gave up and went elsewhere.',next:'Close the loop: a clear yes, no or “at 12:30” is kinder than an open thread.'}
+    var VERDICT={
+      defer:'You protected the deadline and kept the relationship.',
+      now:'Great teammate. Missed deadline.',
+      nowFlagged:'You helped Sam and managed up.',
+      decline:'Deadline safe. Relationship neutral.',
+      dismissive:'Comps on time. Trust gone.',
+      hostile:'That one went to your MD.',
+      drift:'The conversation fizzled out.'
     };
-    function showReport(kind,f){
-      var s=scores(kind,f), names=['Prioritisation','Teamwork','Communication','Professionalism'],
-          lab=function(v){return v>=8?'Strong':v>=6?'Good':v>=4?'Mixed':'Needs work'},
-          overall=(s.reduce(function(a,b){return a+b},0)/4).toFixed(1), c=COPY[kind];
-      var bars=s.map(function(v,i){return '<div class="bar"><div class="bar-top"><span>'+names[i]+'</span><span>'+v+' · '+lab(v)+'</span></div><div class="track"><div class="fill'+(v<4?' low':'')+'" style="--w:'+(v*10)+'%;width:0"></div></div></div>'}).join('');
-      report.innerHTML='<div><p class="label">Praxis assessment</p><p class="verdict">'+c.v+'</p><div class="score" style="border:0;padding:0;margin-bottom:18px"><b>'+overall+'</b><span>/ 10 for this moment</span></div><div class="bars">'+bars+'</div></div>'+
-        '<div class="notes"><p><b>What went well:</b> '+c.good+'</p><p><b>What cost you:</b> '+c.cost+'</p><p><b>Try next time:</b> '+c.next+'</p>'+
+    var INTENT={accepts_with_time:'Accepted, with a time',accepts_vague:'Accepted, but vaguely',declines_with_alternative:'Declined, with an alternative',declines_flat:'Declined flatly',asks_clarification:'Asked for clarification',ignores_request:'Didn’t address the request'};
+    var TIERCLS={Excellent:'t-ex',Good:'t-good',Acceptable:'t-ok',Poor:'t-poor',Unprofessional:'t-bad'};
+    function showReport(kind,ev){
+      var bars=ev.dims.map(function(d){
+        return '<div class="bar"><div class="bar-top"><span>'+d.name+' <em>'+Math.round(d.w*100)+'%</em></span><span>'+d.v.toFixed(1)+' / 5</span></div><div class="track"><div class="fill'+(d.v<2.5?' low':'')+'" style="--w:'+((d.v-1)/4*100).toFixed(1)+'%;width:0"></div></div></div>';
+      }).join('');
+      var li=function(a,fallback){return a.length?a.map(esc).join(' '):fallback};
+      report.innerHTML=
+        '<div class="rep-left"><p class="label">Praxis assessment'+(ev.source==='ai'?' · AI-scored':'')+'</p><p class="verdict">'+VERDICT[kind]+'</p>'+
+        '<div class="rep-score"><b>'+ev.overall.toFixed(1)+'</b><span>/ 100</span><span class="tier '+TIERCLS[ev.tier]+'">'+ev.tier+'</span></div>'+
+        '<p class="intent">Your reply: <b>'+INTENT[ev.intent]+'</b></p>'+
+        '<div class="notes"><p><b>What went well:</b> '+li(ev.notes.good,'Not much this time.')+'</p><p><b>What cost you:</b> '+li(ev.notes.bad,'Nothing significant.')+'</p><p><b>Try next time:</b> '+esc(ev.notes.next)+'</p></div></div>'+
+        '<div class="rep-right"><div class="bars">'+bars+'</div>'+
+        '<details class="how"><summary>How we score</summary><p>Six weighted dimensions, each from 1.0 to 5.0, combined into a score out of 100. We read the reply as a whole: what Sam asked for, what you committed to, how Sam would feel reading it, and whether the register fits a peer at work. Research shows people read the tone of work emails accurately (Pollmann &amp; Roos, 2025), so tone is judged on what the message conveys, not on its length or emoji.</p></details>'+
         '<div class="actions"><button type="button" class="btn btn-line" id="sim-reset">Try a different reply</button><a class="btn btn-dark" href="#waitlist">Get early access <span class="arrow" aria-hidden="true">→</span></a></div></div>';
       report.hidden=false;
       requestAnimationFrame(function(){requestAnimationFrame(function(){report.querySelectorAll('.fill').forEach(function(el){el.style.width=''})})});
@@ -981,40 +1213,45 @@ footer{border-top:1px solid var(--line);margin-top:112px}
     }
 
     function reset(){
-      turn=0;busy=false;engaged=false;inbox=1;userName=null;lastF=null;
+      turn=0;busy=false;inbox=1;userName=null;best=null;history=[];
       badge.textContent='1';report.hidden=true;report.innerHTML='';
       setClock('Mon 10:31');setDeadline('Comps due 12:00');
       thread.innerHTML='';
       msg(SAM,'Mon 10:31',"Hey,\n\nSorry to bother you. My LBO model keeps throwing #REF! errors on the returns tab and I can't work out why.\n\nCould you take a look before lunch? I'm completely stuck.\n\nSam",{incoming:true});
-      form.classList.remove('locked');ta.value='';send.disabled=true;
+      form.classList.remove('locked');ta.value='';ta.placeholder='Write your reply to Sam…';send.disabled=true;
     }
 
-    ta.addEventListener('input',function(){send.disabled=busy||ta.value.trim().split(/\s+/).filter(Boolean).length<2});
+    ta.addEventListener('input',function(){send.disabled=busy||ta.value.trim().length<1});
     ta.addEventListener('keydown',function(e){if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();if(!send.disabled)form.requestSubmit?form.requestSubmit():form.dispatchEvent(new Event('submit',{cancelable:true}))}});
+    var best=null;
     form.addEventListener('submit',async function(e){
-      e.preventDefault(); var raw=ta.value.trim(); if(busy||raw.split(/\s+/).length<2)return;
+      e.preventDefault(); var raw=ta.value.trim(); if(busy||!raw)return;
       busy=true; send.disabled=true; turn++;
-      var f=analyse(raw); if(f.name)userName=f.name;
-      if(lastF){f.polite=f.polite||lastF.polite;f.deadline=f.deadline||lastF.deadline;}
-      lastF=f;
+      var nm=signName(raw); if(nm)userName=nm;
       form.classList.add('locked');
       var mine=msg(null,tm(0),raw,{me:true});
+      var evP=evaluate(raw);
       await wait(700); var st=mine.querySelector('.status'); st.textContent='Sent ✓'; st.classList.add('sent');
       setClock(tm(0));
-      await wait(600);
-      var kind=classify(f);
-      if(kind==='engage'||kind==='unclear'){
-        if(turn>=3){await play('drift',f);await wait(700);showReport('drift',f);busy=false;return}
-        engaged=engaged||kind==='engage';
-        var body;
-        if(f.tip) body=hi()+"\n\nOoh, good shout. I did delete a column in the assumptions tab this morning, so that's probably it. I'm still not sure how to fix the links though.\n\nAny chance you could take a proper look at some point? Even a quick one.\n\nSam";
+      var ev=await evP; await wait(500);
+      history.push({from:'you',text:raw});
+      // Initiative shown in earlier replies still counts
+      if(best){var h=ev.dims[4];h.v=Math.max(h.v,best.dims[4].v);if(best.signals.tip)ev.signals.tip=true;finish(ev);}
+      best=ev;
+      var kind=story(ev);
+      if(kind==='engage'||kind==='vague'||kind==='unclear'){
+        if(turn>=3){await play('drift',ev.signals);await wait(700);showReport('drift',ev);busy=false;return}
+        var S=ev.signals, body;
+        if(kind==='vague'&&S.askFile) body=pick([hi()+"\n\nAmazing, sending it now! When do you think you'll get to it? Ideally before lunch, the MD wants it this afternoon.\n\nSam","Thanks! File's in the team folder (Atlas_LBO_v7). Roughly when do you think you could look? Just so I can plan.\n\nSam"]);
+        else if(kind==='vague') body=pick([hi()+"\n\nThanks! Roughly when, do you think? I need it sorted before lunch if I can.\n\nSam","Ok, thank you. Any idea when? Just trying to work out if I'll make it before lunch.\n\nSam"]);
+        else if(S.tip) body=hi()+"\n\nOoh, good shout. I did delete a column in the assumptions tab this morning, so that's probably it. I'm still not sure how to fix the links though.\n\nAny chance you could take a proper look at some point? Even a quick one.\n\nSam";
         else if(kind==='engage') body=hi()+"\n\nIt's the LBO for Project Atlas. Since I restructured the assumptions, the whole returns tab is #REF!. I think it's the links to the debt schedule.\n\nWould you be able to look at it before lunch?\n\nSam";
-        else body=pick([hi()+"\n\nSorry, not quite sure what you mean! Are you able to take a look before lunch, or is today a bad day?\n\nSam", "Haha sorry, I'm a bit frazzled. So is that a yes or a no for before lunch?\n\nSam"]);
-        await incoming(SAM,tm(1),body);
+        else body=pick([hi()+"\n\nSorry, not quite sure what you mean! Are you able to take a look before lunch, or is today a bad day?\n\nSam","Haha sorry, I'm a bit frazzled. So is that a yes or a no for before lunch?\n\nSam"]);
+        await incoming(SAM,tm(1),body); history.push({from:'sam',text:body});
         busy=false; form.classList.remove('locked'); ta.value=''; ta.placeholder='Reply to Sam…'; send.disabled=true; ta.focus({preventScroll:true});
         return;
       }
-      await play(kind,f); await wait(800); showReport(kind,f); busy=false;
+      await play(kind,ev.signals); await wait(800); showReport(kind,ev); busy=false;
     });
     reset();
   })();
