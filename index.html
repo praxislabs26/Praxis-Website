@@ -151,6 +151,11 @@ a{color:var(--accent)}a:hover{color:var(--accent-2)}
 @keyframes bob{0%,100%{transform:translate3d(0,0,40px)}50%{transform:translate3d(0,-6px,40px)}}
 @media (max-width:560px){.window-title{display:none}.hero-visual{padding-bottom:0}.toast{position:relative;right:auto;bottom:auto;width:auto;margin:4px 10px 10px}}
 
+/* Character avatars */
+.avatar[data-p]{background-size:cover;background-position:center;background-repeat:no-repeat;color:transparent!important;font-size:0!important;overflow:hidden}
+.avatar[data-p="md"]{background-image:url(assets/avatars/md.svg)}
+.avatar[data-p="sam"]{background-image:url(assets/avatars/sam.svg)}
+.avatar[data-p="james"]{background-image:url(assets/avatars/james.svg)}
 /* Strip */
 .strip{border-block:1px solid var(--line);background:var(--surface)}
 .strip .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 32px;padding-block:22px;font-size:14px;color:var(--subtle)}
@@ -577,20 +582,20 @@ footer{border-top:1px solid var(--line);margin-top:112px}
         </div>
         <div class="inbox">
           <div class="mail m1 unread">
-            <div class="avatar">MD</div>
+            <div class="avatar" data-p="md">MD</div>
             <div><div class="mail-top"><b>Managing Director</b><span>Mon 09:02</span></div>
             <p class="mail-subj">Need comps for the client deck by 12</p>
             <p class="mail-body">Five comparable companies. Keep it tight.</p></div>
           </div>
           <div class="mail m2">
-            <div class="avatar b">SA</div>
+            <div class="avatar b" data-p="sam">SA</div>
             <div><div class="mail-top"><b>Sam, Analyst</b><span>Mon 10:31</span></div>
             <p class="mail-subj">Quick favour? My model keeps breaking</p>
             <p class="mail-body">Could you take a look before lunch?</p></div>
           </div>
-          <div class="typing" aria-hidden="true"><div class="avatar b">SA</div><span class="dotty"><i></i><i></i><i></i></span>Sam is typing…</div>
+          <div class="typing" aria-hidden="true"><div class="avatar b" data-p="sam">SA</div><span class="dotty"><i></i><i></i><i></i></span>Sam is typing…</div>
           <div class="mail m3 new">
-            <div class="avatar b">SA</div>
+            <div class="avatar b" data-p="sam">SA</div>
             <div><div class="mail-top"><b>Sam, Analyst</b><span>Wed 16:45</span></div>
             <p class="mail-subj">Returning the favour</p>
             <p class="mail-body">Saw you’re swamped. I’ve checked your numbers for tomorrow.</p></div>
@@ -690,18 +695,18 @@ footer{border-top:1px solid var(--line);margin-top:112px}
             <div class="task-bar"><i id="task-fill"></i></div>
           </div>
           <p class="side-label">Your team</p>
-          <ul class="people"><li><span class="avatar sm">MD</span><span>Managing Director<small>Your boss</small></span></li><li><span class="avatar sm b">SP</span><span>Sam Patel<small>Analyst</small></span></li><li><span class="avatar sm b">JO</span><span>James Okafor<small>Associate · LBO specialist</small></span></li></ul>
+          <ul class="people"><li><span class="avatar sm" data-p="md">MD</span><span>Managing Director<small>Your boss</small></span></li><li><span class="avatar sm b" data-p="sam">SP</span><span>Sam Patel<small>Analyst</small></span></li><li><span class="avatar sm b" data-p="james">JO</span><span>James Okafor<small>Associate · LBO specialist</small></span></li></ul>
         </aside>
         <div class="mail-main">
           <div class="thread-head"><h3>Quick favour? My model keeps breaking</h3><span class="folder">Inbox</span></div>
           <div class="thread" id="thread" aria-live="polite"></div>
           <form class="composer" id="composer">
-            <div class="comp-row"><span>To</span><span class="to-pill"><span class="avatar sm b">SP</span>Sam Patel</span></div>
+            <div class="comp-row"><span>To</span><span class="to-pill"><span class="avatar sm b" data-p="sam">SP</span>Sam Patel</span></div>
             <div class="comp-row cc-row"><span>Cc</span><span id="cc-list" class="cc-list"></span>
               <div class="cc-wrap"><button type="button" class="cc-add" id="cc-add" aria-haspopup="true" aria-expanded="false">+ Cc</button>
                 <div class="cc-menu" id="cc-menu" hidden>
-                  <button type="button" data-cc="james"><span class="avatar sm b">JO</span><span>James Okafor<small>Associate · LBO specialist</small></span></button>
-                  <button type="button" data-cc="md"><span class="avatar sm">MD</span><span>Managing Director<small>Your boss</small></span></button>
+                  <button type="button" data-cc="james"><span class="avatar sm b" data-p="james">JO</span><span>James Okafor<small>Associate · LBO specialist</small></span></button>
+                  <button type="button" data-cc="md"><span class="avatar sm" data-p="md">MD</span><span>Managing Director<small>Your boss</small></span></button>
                 </div>
               </div>
             </div>
@@ -1264,8 +1269,8 @@ footer{border-top:1px solid var(--line);margin-top:112px}
     document.getElementById('send-hint').textContent=(isMac?'⌘':'Ctrl')+' + Enter to send';
     var turn=0, busy=false, inbox=1, userName=null;
 
-    var SAM={name:'Sam Patel',av:'SP',cls:'b'}, MD={name:'Managing Director',av:'MD',cls:''},
-        JAMES={name:'James Okafor',av:'JO',cls:'b'};
+    var SAM={name:'Sam Patel',av:'SP',cls:'b',p:'sam'}, MD={name:'Managing Director',av:'MD',cls:'',p:'md'},
+        JAMES={name:'James Okafor',av:'JO',cls:'b',p:'james'};
 
     function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
     function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
@@ -1294,7 +1299,7 @@ footer{border-top:1px solid var(--line);margin-top:112px}
     var CCNAME={james:'James Okafor',md:'Managing Director'}, CCAV={james:['JO','b'],md:['MD','']};
     function ccNames(){return ccSet.map(function(k){return CCNAME[k]})}
     function renderCc(){
-      ccList.innerHTML=ccSet.map(function(k){return '<span class="cc-chip"><span class="avatar sm '+CCAV[k][1]+'">'+CCAV[k][0]+'</span>'+CCNAME[k]+'<button type="button" data-rm="'+k+'" aria-label="Remove '+CCNAME[k]+'">×</button></span>'}).join('');
+      ccList.innerHTML=ccSet.map(function(k){return '<span class="cc-chip"><span class="avatar sm '+CCAV[k][1]+'" data-p="'+k+'">'+CCAV[k][0]+'</span>'+CCNAME[k]+'<button type="button" data-rm="'+k+'" aria-label="Remove '+CCNAME[k]+'">×</button></span>'}).join('');
       ccMenu.querySelectorAll('[data-cc]').forEach(function(b){b.disabled=ccSet.indexOf(b.dataset.cc)>=0});
       ccAdd.hidden=ccSet.length>=2;
     }
@@ -1310,7 +1315,7 @@ footer{border-top:1px solid var(--line);margin-top:112px}
       var el=document.createElement('article');
       el.className='msg'+(opts.me?' me':'')+(opts.incoming?' incoming':'')+(opts.alert?' alert':'');
       var av=opts.me?'<span class="avatar me">'+(userName?esc(userName.slice(0,2).toUpperCase()):'YOU').slice(0,3)+'</span>'
-                    :'<span class="avatar '+from.cls+'">'+from.av+'</span>';
+                    :'<span class="avatar '+from.cls+'" data-p="'+from.p+'">'+from.av+'</span>';
       el.innerHTML='<div class="msg-head">'+av+'<div><b>'+(opts.me?'You':from.name)+'</b><span class="to">'+(opts.me?'to Sam Patel'+(ccNames().length?', cc '+ccNames().join(', '):''):'to me'+(opts.cc?', '+opts.cc:''))+'</span></div><time>'+time+'</time></div>'+
         (opts.subj?'<p class="msg-subj">'+esc(opts.subj)+'</p>':'')+
         '<div class="msg-body">'+esc(body)+'</div>'+
@@ -1319,7 +1324,7 @@ footer{border-top:1px solid var(--line);margin-top:112px}
     }
     function typing(who){
       var el=document.createElement('div');el.className='typing-row';
-      el.innerHTML='<span class="avatar '+who.cls+' sm">'+who.av+'</span><span class="dotty"><i></i><i></i><i></i></span>'+who.name.split(' ')[0]+' is typing…';
+      el.innerHTML='<span class="avatar '+who.cls+' sm" data-p="'+who.p+'">'+who.av+'</span><span class="dotty"><i></i><i></i><i></i></span>'+who.name.split(' ')[0]+' is typing…';
       thread.appendChild(el);scroll(el);return el;
     }
     function skip(label){var el=document.createElement('div');el.className='skip-time';el.textContent=label;thread.appendChild(el);scroll(el)}

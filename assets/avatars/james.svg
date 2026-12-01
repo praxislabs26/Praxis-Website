@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="7 6 50 50">
+  <defs><clipPath id="c"><circle cx="32" cy="32" r="32"/></clipPath></defs>
+  <g clip-path="url(#c)">
+    <rect width="64" height="64" fill="#9DB89A"/>
+    <circle cx="52" cy="52" r="18" fill="#B8CDB5" opacity=".5"/>
+    <!-- white shirt + navy gilet -->
+    <path d="M8 64c1-12 9-18 24-18s23 6 24 18z" fill="#F5F3EE"/>
+    <path d="M8 64c1-11 7-16.5 16-17.8L30 64zM56 64c-1-11-7-16.5-16-17.8L34 64z" fill="#22314F"/>
+    <path d="M27 46.5l5 6 5-6" fill="none" stroke="#D5D2CA" stroke-width="1.4"/>
+    <!-- neck -->
+    <path d="M27.5 38h9v8c-1.5 2-7.5 2-9 0z" fill="#6B4024"/>
+    <!-- ears -->
+    <ellipse cx="21.6" cy="30.5" rx="2" ry="3" fill="#71462A"/><ellipse cx="42.4" cy="30.5" rx="2" ry="3" fill="#71462A"/>
+    <!-- face -->
+    <ellipse cx="32" cy="29.5" rx="10.2" ry="11.8" fill="#7A4B2A"/>
+    <!-- close-cropped hair -->
+    <path d="M21.8 26.5c0-8 4.5-13.5 10.2-13.5s10.2 5.5 10.2 13.5c-1.5-3.5-4-5.8-10.2-5.8s-8.7 2.3-10.2 5.8z" fill="#151210"/>
+    <!-- beard -->
+    <path d="M22.2 31.5c.4 6.5 4.6 10 9.8 10s9.4-3.5 9.8-10c-1.6 3.4-4 4.4-6 4.4-1.5-1.1-6.1-1.1-7.6 0-2 0-4.4-1-6-4.4z" fill="#1E1916"/>
+    <!-- eyes & smile -->
+    <circle cx="28" cy="29.5" r="1.3" fill="#151210"/><circle cx="36" cy="29.5" r="1.3" fill="#151210"/>
+    <path d="M26.2 26.6l3.4-.6M34.4 26l3.4.6" stroke="#151210" stroke-width="1.1" stroke-linecap="round"/>
+    <path d="M29 35.4c1.8 1.2 4.2 1.2 6 0" fill="none" stroke="#F5F3EE" stroke-width="1.2" stroke-linecap="round"/>
+  </g>
+</svg>
