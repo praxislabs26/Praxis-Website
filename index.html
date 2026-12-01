@@ -886,19 +886,20 @@ footer{border-top:1px solid var(--line);margin-top:112px}
     }
     function tm(off){return 'Mon 10:'+String(Math.min(59,31+turn*2+(off||0))).padStart(2,'0')}
     function hi(){return userName?'Hey '+userName+',':'Hey,'}
+    function pick(a){return a[Math.floor(Math.random()*a.length)]}
     function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
 
     // ---- Outcomes ----
     async function play(kind,f){
       if(kind==='defer'){
-        await incoming(SAM,tm(1),hi()+'\n\n'+(f.time?cap(f.time)+' is perfect':'That works')+", thank you! I'll keep poking at it in the meantime. I think it's a broken link to the debt schedule.\n\nGood luck with the comps.\n\nSam");
+        await incoming(SAM,tm(1),pick([hi()+'\n\n'+(f.time?cap(f.time)+' is perfect':'That works')+", thank you! I'll keep poking at it in the meantime. I think it's a broken link to the debt schedule.\n\nGood luck with the comps.\n\nSam", hi()+'\n\n'+"Amazing, "+(f.time?f.time:'later')+" works. Honestly no rush, get the comps done first. I'll have a coffee and stare at it a bit more.\n\nSam", "Perfect, "+(f.time?f.time+' it is':'speak later')+". Thank you, seriously. I'll send you the file so it's ready when you're free.\n\nSam"]));
         await wait(1100); setClock('Mon 11:56'); setDeadline('Comps delivered ✓','ok');
         await wait(1200); skip('Two days later · Wed 16:45');
-        await incoming(SAM,'Wed 16:45',"Saw you're swamped with the client pack. I've been through the numbers in your model for tomorrow: two small fixes, both flagged in yellow.\n\nLeast I could do after Monday.\n\nSam",{subj:'Returning the favour'});
+        await incoming(SAM,'Wed 16:45',pick(["Saw you're swamped with the client pack. I've been through the numbers in your model for tomorrow: two small fixes, both flagged in yellow.\n\nLeast I could do after Monday.\n\nSam", "Heard the MD's piled the client pack on you. I've checked your numbers for tomorrow, all good apart from one hardcode in the revenue build (flagged).\n\nI owe you one for Monday anyway.\n\nSam"]),{subj:'Returning the favour'});
       } else if(kind==='now'){
-        await incoming(SAM,tm(1),"You're a lifesaver!! Sending the file over now.\n\nSam");
+        await incoming(SAM,tm(1),pick(["You're a lifesaver!! Sending the file over now.\n\nSam", "Honestly, thank you so much. File's in the team folder, it's called Atlas_LBO_v7.\n\nSam", "Legend. Coming over to your desk now with my laptop.\n\nSam"]));
         await wait(1200); skip('Monday · 11:40'); setDeadline('Comps overdue','late');
-        await incoming(MD,'Mon 11:40',"Where are the comps? The client meeting has moved to 11:30 and I've got nothing to show them.\n\nCall me.",{subj:'Comps?',alert:true});
+        await incoming(MD,'Mon 11:40',pick(["Where are the comps? The client meeting has moved to 11:30 and I've got nothing to show them.\n\nCall me.", "I asked for comps by 12. The client moved the call forward and I'm going in empty-handed.\n\nWhat happened?"]),{subj:'Comps?',alert:true});
       } else if(kind==='nowFlagged'){
         await incoming(SAM,tm(1),"You're a lifesaver! Sending the file now. Hope it doesn't get you in trouble with the comps.\n\nSam");
         await wait(900);
@@ -906,21 +907,21 @@ footer{border-top:1px solid var(--line);margin-top:112px}
         setDeadline('New deadline 12:30');
         await wait(1000); setClock('Mon 12:24'); setDeadline('Comps delivered ✓','ok');
       } else if(kind==='decline'){
-        await incoming(SAM,tm(1),"No worries at all, I know you've got the comps on. I'll see if James is free.\n\nSam");
+        await incoming(SAM,tm(1),pick(["No worries at all, I know you've got the comps on. I'll see if James is free.\n\nSam", "All good, totally get it. I'll keep digging, and shout if you free up later.\n\nSam"]));
         await wait(1100); setClock('Mon 11:56'); setDeadline('Comps delivered ✓','ok');
         await wait(1200); skip('Two days later · Wed 16:45');
         await incoming(JAMES,'Wed 16:45',"Hey, Sam and I are grabbing a coffee and going through Friday's model together. You're welcome to join if you're around.\n\nJames",{subj:'Coffee + model review'});
       } else if(kind==='dismissive'){
-        await incoming(SAM,tm(1),"Ok. Sorry to bother you.");
+        await incoming(SAM,tm(1),pick(["Ok. Sorry to bother you.", "Right. Noted.", "Ok, I'll sort it myself."]));
         await wait(1100); setClock('Mon 11:56'); setDeadline('Comps delivered ✓','ok');
         await wait(1200); skip('Two days later · Wed 16:45');
         await incoming(MD,'Wed 16:45',"Your numbers for tomorrow have two errors in the debt schedule. Sam spotted them in the team folder yesterday but didn't feel it was his place to say anything.\n\nFix them before 9am.",{subj:'Tomorrow’s numbers',alert:true});
       } else if(kind==='hostile'){
-        await incoming(SAM,tm(1),"Wow. Ok.");
+        await incoming(SAM,tm(1),pick(["Wow. Ok.", "Not sure that was necessary.", "…ok then."]));
         await wait(1200); skip('Monday · 11:02');
         await incoming(MD,'Mon 11:02',"Sam has raised a concern about a message you sent him this morning. Come and find me at 2pm.",{subj:'A quick word',alert:true});
       } else if(kind==='drift'){
-        await incoming(SAM,tm(1),"Don't worry about it, I'll ask James. Thanks anyway.\n\nSam");
+        await incoming(SAM,tm(1),pick(["Don't worry about it, I'll ask James. Thanks anyway.\n\nSam", "I think I'll just ask James, he's free. Thanks though!\n\nSam"]));
         await wait(1100); setClock('Mon 11:58'); setDeadline('Comps delivered ✓','ok');
       }
     }
@@ -989,7 +990,7 @@ footer{border-top:1px solid var(--line);margin-top:112px}
         var body;
         if(f.tip) body=hi()+"\n\nOoh, good shout. I did delete a column in the assumptions tab this morning, so that's probably it. I'm still not sure how to fix the links though.\n\nAny chance you could take a proper look at some point? Even a quick one.\n\nSam";
         else if(kind==='engage') body=hi()+"\n\nIt's the LBO for Project Atlas. Since I restructured the assumptions, the whole returns tab is #REF!. I think it's the links to the debt schedule.\n\nWould you be able to look at it before lunch?\n\nSam";
-        else body=hi()+"\n\nSorry, not quite sure what you mean! Are you able to take a look before lunch, or is today a bad day?\n\nSam";
+        else body=pick([hi()+"\n\nSorry, not quite sure what you mean! Are you able to take a look before lunch, or is today a bad day?\n\nSam", "Haha sorry, I'm a bit frazzled. So is that a yes or a no for before lunch?\n\nSam"]);
         await incoming(SAM,tm(1),body);
         busy=false; form.classList.remove('locked'); ta.value=''; ta.placeholder='Reply to Sam…'; send.disabled=true; ta.focus({preventScroll:true});
         return;
