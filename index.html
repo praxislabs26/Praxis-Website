@@ -261,6 +261,7 @@ a{color:var(--accent)}a:hover{color:var(--accent-2)}
 .sim-report .rep-right{display:flex;flex-direction:column;gap:20px}
 .sim-report .lang{border:1px solid var(--cream-line);background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
 .sim-report .lang-h{width:100%;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-ink)}
+.sim-report .lang .clean{font-size:14px;color:#2F7A3B;font-weight:600}
 .sim-report .swap{font-size:13.5px;background:var(--cream);border-radius:999px;padding:4px 10px;color:#2E2E2C}
 .sim-report .swap s{color:#A3261B;text-decoration-thickness:1.5px}
 .sim-report .how{font-size:13.5px;color:var(--ink-muted);border-top:1px solid var(--cream-line);padding-top:14px}
@@ -995,7 +996,7 @@ footer{border-top:1px solid var(--line);margin-top:112px}
   var SLANG=[
     // text-speak
     [/(^|[\s,(])u([\s,.!?)]|$)/,'u','text','you'],[/\bur\b/,'ur','text','your / you’re'],[/(^|\s)r(\s)/,'r','text','are'],
-    [/\brn\b/,'rn','text','right now'],[/\bidk\b/,'idk','text','I’m not sure'],[/\bngl\b/,'ngl','text','to be honest'],
+    [/\bnah\b/,'nah','text','no / not right now'],[/\brn\b/,'rn','text','right now'],[/\bidk\b/,'idk','text','I’m not sure'],[/\bngl\b/,'ngl','text','to be honest'],
     [/\bbrb\b/,'brb','text','back in a minute'],[/\bomw\b/,'omw','text','on my way'],[/\b(pls|plz|plez)\b/,'pls','text','please'],
     [/\b(thx|thnx|thanx|tysm)\b/,'thx','text','thanks'],[/\bty\b/,'ty','text','thanks'],[/^(k|kk)\b/,'k','text','OK, will do'],
     [/\b(ya|yh)\b/,'ya','text','yes'],[/\b(cuz|coz|cos)\b/,'cuz','text','because'],[/\bbc\b/,'bc','text','because'],
@@ -1086,7 +1087,7 @@ footer{border-top:1px solid var(--line);margin-top:112px}
     S.notNow=has(/(can'?t|cannot|won'?t be able to|not able to|unable to)( help| do it| look| make it)?( right)? now|not (right )?now/);
     if(S.notNow){S.now=false;S.decline=true;}
     S.beforeLunch=has(/\b(before|by|ahead of) (lunch|lunchtime|lunch time|noon|midday|12( ?pm)?)\b|\bthis morning\b|within the hour/)&&!has(/(after|once|when) (my |the |i'?ve |i have )?(comps|finish|done|sent)/);
-    S.slangHeavy=S.slang.filter(function(h){return /text|net|uk|crude/.test(h.cat)}).length+(/\bnah\b/.test(t)?1:0);
+    S.slangHeavy=S.slang.filter(function(h){return /text|net|uk|crude/.test(h.cat)}).length;
     S.slangLight=S.slang.filter(function(h){return h.cat==='casual'}).length;
     if(S.slang.some(function(h){return h.cat==='dismiss'}))S.rude=true;
     if(S.slang.some(function(h){return h.cat==='profane'}))S.profane=true;
@@ -1503,7 +1504,7 @@ footer{border-top:1px solid var(--line);margin-top:112px}
         '<div class="rep-left"><p class="label">Praxis assessment'+(ev.source==='ai'?' · AI-scored':'')+'</p><p class="verdict">'+VERDICT[kind]+'</p>'+
         '<div class="rep-score"><b>'+ev.overall.toFixed(1)+'</b><span>/ 100</span><span class="tier '+TIERCLS[ev.tier]+'">'+ev.tier+'</span></div>'+
         '<p class="intent">Your reply: <b>'+INTENT[ev.intent]+'</b></p>'+
-        (function(){var h=(ev.signals.slang||[]).filter(function(x){return x.cat!=='profane'});if(!h.length&&!/\bnah\b/i.test(mineText()))return '';var items=h.slice(0,6).map(function(x){return '<span class="swap"><s>'+esc(x.term)+'</s> '+(x.fix?'→ '+esc(x.fix):'→ leave it out')+'</span>'});return '<div class="lang"><p class="lang-h">Language check</p>'+items.join('')+'</div>'})()+'<div class="notes"><p><b>What went well:</b> '+li(ev.notes.good,'Not much this time.')+'</p><p><b>What cost you:</b> '+li(ev.notes.bad,'Nothing significant.')+'</p><p><b>Try next time:</b> '+esc(ev.notes.next)+'</p></div></div>'+
+        (function(){var h=(ev.signals.slang||[]);if(!h.length)return '<div class="lang ok"><p class="lang-h">Language check</p><span class="clean">✓ No slang or text-speak. Professional register.</span></div>';var items=h.slice(0,6).map(function(x){return '<span class="swap"><s>'+esc(x.cat==='profane'?'swearing':x.term)+'</s> '+(x.fix?'→ '+esc(x.fix):'→ leave it out')+'</span>'});return '<div class="lang"><p class="lang-h">Language check</p>'+items.join('')+'</div>'})()+'<div class="notes"><p><b>What went well:</b> '+li(ev.notes.good,'Not much this time.')+'</p><p><b>What cost you:</b> '+li(ev.notes.bad,'Nothing significant.')+'</p><p><b>Try next time:</b> '+esc(ev.notes.next)+'</p></div></div>'+
         '<div class="rep-right"><div class="bars">'+bars+'</div>'+
         '<details class="how"><summary>How we score</summary><p>Six weighted dimensions, each from 1.0 to 5.0, combined into a score out of 100. We read the reply as a whole: what Sam asked for, what you committed to, how Sam would feel reading it, and whether the register fits a peer at work. Research shows people read the tone of work emails accurately (Pollmann &amp; Roos, 2025), so tone is judged on what the message conveys, not on its length or emoji.</p></details>'+
         '<div class="actions"><button type="button" class="btn btn-line" id="sim-reset">Try a different reply</button><a class="btn btn-dark" href="#waitlist">Get early access <span class="arrow" aria-hidden="true">→</span></a></div></div>';
