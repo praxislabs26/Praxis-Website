@@ -262,6 +262,43 @@ a{color:var(--accent)}a:hover{color:var(--accent-2)}
 .sim-report .how{font-size:13.5px;color:var(--ink-muted);border-top:1px solid var(--cream-line);padding-top:14px}
 .sim-report .how summary{cursor:pointer;font-weight:600;color:var(--bg)}
 .sim-report .how p{margin-top:8px;line-height:1.6}
+.beats{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.beats li{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.5;color:var(--muted)}
+.beats time{flex:none;font-family:var(--display);font-weight:600;color:var(--subtle);font-size:13px;padding-top:1px}
+.beats b{color:var(--text);font-weight:600}
+.beats li.now{border-color:rgba(224,164,58,.45);background:linear-gradient(90deg,rgba(224,164,58,.08),var(--bg))}
+.beats li.now time{color:var(--accent)}
+@media (max-width:820px){.beats{grid-template-columns:1fr}}
+.task{background:#1A1A1A;border:1px solid #262626;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:7px;margin:0 2px;transition:border-color .3s}
+.task.late{border-color:rgba(230,100,80,.5)}.task.done{border-color:rgba(89,193,115,.45)}
+.task-top{display:flex;gap:9px;align-items:center;font-size:13.5px;color:var(--text)}
+.task-check{width:15px;height:15px;border-radius:4px;border:1.5px solid var(--line-2);flex:none;display:grid;place-items:center;font-size:10px;color:var(--bg)}
+.task.done .task-check{background:#59C173;border-color:#59C173}
+.task.done .task-check::after{content:"✓"}
+.task-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--subtle)}
+.task.late #task-due{color:#F2A08C}
+.task-bar{height:5px;background:#262626;border-radius:99px;overflow:hidden}
+.task-bar i{display:block;height:100%;width:60%;background:var(--accent);border-radius:99px;transition:width .8s ease}
+.task.done .task-bar i{background:#59C173}.task.late .task-bar i{background:#E66450}
+.people li > span:last-child{display:flex;flex-direction:column;line-height:1.25}
+.people small,.cc-menu small{font-size:11.5px;color:var(--subtle);font-weight:400}
+.cc-list{display:flex;flex-wrap:wrap;gap:6px}
+.cc-list:empty{display:none}
+.cc-chip{display:inline-flex;align-items:center;gap:7px;background:#1F1F1F;border-radius:999px;padding:3px 6px 3px 3px;color:var(--text);font-size:13.5px}
+.cc-chip button{background:none;border:0;color:var(--subtle);cursor:pointer;font-size:15px;line-height:1;padding:0 4px}
+.cc-chip button:hover{color:var(--text)}
+.cc-wrap{position:relative}
+.cc-add{background:none;border:1px dashed var(--line-2);color:var(--muted);border-radius:999px;padding:4px 11px;font:inherit;font-size:13px;cursor:pointer}
+.cc-add:hover{border-color:var(--accent);color:var(--accent)}
+.cc-menu{position:absolute;top:calc(100% + 6px);left:0;z-index:5;background:#1C1C1C;border:1px solid #2E2E2E;border-radius:12px;padding:6px;min-width:250px;box-shadow:0 20px 40px -12px rgba(0,0,0,.8);display:flex;flex-direction:column}
+.cc-menu[hidden]{display:none}
+.cc-menu button{display:flex;align-items:center;gap:10px;background:none;border:0;color:var(--text);font:inherit;font-size:14px;text-align:left;padding:8px 10px;border-radius:8px;cursor:pointer}
+.cc-menu button span:last-child{display:flex;flex-direction:column;line-height:1.25}
+.cc-menu button:hover{background:#262626}
+.cc-menu button[disabled]{opacity:.4;cursor:default}
+.msg.pinned{background:transparent;border-style:dashed;padding:12px 16px;animation:none}
+.msg.pinned .msg-head{margin-bottom:6px}
+.pin-tag{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
 .demo-foot{margin-top:22px;font-size:14px;color:var(--subtle);text-align:center}
 @media (max-width:760px){
   .mailapp{grid-template-columns:1fr}
@@ -542,12 +579,17 @@ footer{border-top:1px solid var(--line);margin-top:112px}
     <div class="head center reveal">
       <p class="eyebrow">Try it</p>
       <h2 class="h2">Your inbox. Your call.</h2>
-      <p class="lede">It’s Monday, 10:31. Your MD needs comps by noon. Then a fellow analyst emails you for help. Write your reply and hit send. Sam will respond to what you actually say.</p>
+      <p class="lede">Monday morning, your first week on the deals team. You’re racing a noon deadline when a colleague asks for help. Write your reply, hit send, and see how the week plays out.</p>
     </div>
     <div class="sim reveal">
+      <ol class="beats">
+        <li><time>09:00</time><span>You start your first week as a junior analyst on the deals team.</span></li>
+        <li><time>09:02</time><span>Your MD asks for <b>five comparable companies for a client deck, by 12:00</b>.</span></li>
+        <li class="now"><time>10:31</time><span>You’re three companies in. Then Sam, another analyst, emails you…</span></li>
+      </ol>
       <div class="sim-status">
         <span class="clock" id="sim-clock">Mon 10:31</span>
-        <span class="deadline" id="sim-deadline">Comps due 12:00</span>
+        <span class="deadline" id="sim-deadline">Comps due 12:00 · 1h 29m left</span>
         <span class="sim-live"><i></i>Simulation running</span>
       </div>
       <div class="mailapp">
@@ -555,14 +597,28 @@ footer{border-top:1px solid var(--line);margin-top:112px}
           <div class="app-brand"><img src="assets/praxis-app-tile.png" alt="" width="28" height="28"><span>Praxis<small>Analyst desk</small></span></div>
           <div class="compose-fake">✎ New message</div>
           <ul><li class="active">Inbox <b id="inbox-count">1</b></li><li>Starred</li><li>Sent</li><li>Drafts</li></ul>
+          <p class="side-label">Today</p>
+          <div class="task" id="task">
+            <div class="task-top"><span class="task-check" id="task-check"></span><b>Comps for client deck</b></div>
+            <div class="task-meta"><span id="task-due">For the MD · due 12:00</span><span id="task-count">3/5</span></div>
+            <div class="task-bar"><i id="task-fill"></i></div>
+          </div>
           <p class="side-label">Your team</p>
-          <ul class="people"><li><span class="avatar sm">MD</span>Managing Director</li><li><span class="avatar sm b">SP</span>Sam Patel</li><li><span class="avatar sm b">JO</span>James Okafor</li></ul>
+          <ul class="people"><li><span class="avatar sm">MD</span><span>Managing Director<small>Your boss</small></span></li><li><span class="avatar sm b">SP</span><span>Sam Patel<small>Analyst</small></span></li><li><span class="avatar sm b">JO</span><span>James Okafor<small>Associate · LBO specialist</small></span></li></ul>
         </aside>
         <div class="mail-main">
           <div class="thread-head"><h3>Quick favour? My model keeps breaking</h3><span class="folder">Inbox</span></div>
           <div class="thread" id="thread" aria-live="polite"></div>
           <form class="composer" id="composer">
             <div class="comp-row"><span>To</span><span class="to-pill"><span class="avatar sm b">SP</span>Sam Patel</span></div>
+            <div class="comp-row cc-row"><span>Cc</span><span id="cc-list" class="cc-list"></span>
+              <div class="cc-wrap"><button type="button" class="cc-add" id="cc-add" aria-haspopup="true" aria-expanded="false">+ Cc</button>
+                <div class="cc-menu" id="cc-menu" hidden>
+                  <button type="button" data-cc="james"><span class="avatar sm b">JO</span><span>James Okafor<small>Associate · LBO specialist</small></span></button>
+                  <button type="button" data-cc="md"><span class="avatar sm">MD</span><span>Managing Director<small>Your boss</small></span></button>
+                </div>
+              </div>
+            </div>
             <div class="comp-row"><span>Subject</span><span>Re: Quick favour? My model keeps breaking</span></div>
             <label class="sr-only" for="reply">Your reply to Sam</label>
             <textarea id="reply" placeholder="Write your reply to Sam…" maxlength="1500"></textarea>
@@ -876,7 +932,8 @@ footer{border-top:1px solid var(--line);margin-top:112px}
       askFile:has(/(send|share|forward|drop|stick|ping)\b.{0,25}\b(file|model|link|screenshot|over)\b|screenshot/),
       tip:has(/(delet\w* (a |the |any )?(rows?|columns?|cols?|cells?|sheets?|tabs?)|trace (precedents|dependents)|\bf2\b|iferror|check (the|your) (links|references|inputs|ranges|formulas)|version history|\bundo\b|named range|broken link|circular|#?ref!? (usually|normally|often|tends|errors? usually)|formula auditing|evaluate formula|find (and|&) replace|moved (a )?(row|column|sheet))/),
       question:/\?/.test(text)&&has(/(\bwhat\b|\bwhich\b|\bwhere\b|\bhow\b|\bwhen\b|\bwhy\b|is it|are you|is that|can you|could you|have you|did you|do you|does it|would .{0,30}work)/),
-      altPerson:has(/(ask|try|ping|check with) (james|someone|another|the team|one of)/),
+      altPerson:has(/(ask|try|ping|check with|speak to|talk to|grab) (james|someone|another|the team|one of)/),
+      james:has(/\bjames\b|okafor/),
       slangHeavy:count(/\b(nah|ya|ye|k|kk|lol|lmao|idk|rn|u|ur|bro|bruh|fam|omw|ngl|cba|sup|innit|thx|ty|pls|plz|wyd|smh)\b/g),
       slangLight:count(/\b(yeah|yep|yup|yea|gonna|wanna|tbh|mate|dude|ok ok|haha)\b/g),
       overFormal:count(/(dear sam|kind regards|warm regards|best regards|yours (sincerely|faithfully)|hope this (email|message) finds you|please be advised|further to your|at your earliest convenience|i would be (delighted|most happy|honoured)|pursuant|herewith|do not hesitate|please find|i trust this|it would be my pleasure)/g),
@@ -887,6 +944,8 @@ footer{border-top:1px solid var(--line);margin-top:112px}
       exclaim:count(/!{2,}|\?{2,}/g),
       lowerAll:text===text.toLowerCase()&&/[a-z]/.test(text)&&words>3
     };
+    var cc=ctx.cc||[]; S.ccJames=cc.indexOf('james')>=0; S.ccMD=cc.indexOf('md')>=0; if(S.ccMD)S.flagMD=true;
+    if(S.james)S.altPerson=true;
     S.notNow=has(/(can'?t|cannot|won'?t be able to|not able to|unable to)( help| do it| look| make it)?( right)? now|not (right )?now/);
     if(S.notNow){S.now=false;S.decline=true;}
     S.time=!!tm||timePhrase;
@@ -908,6 +967,9 @@ footer{border-top:1px solid var(--line);margin-top:112px}
     else if(S.tip) intent='accepts_vague';
     else intent=(S.rude||S.profane||S.sarcasm)?'declines_flat':'ignores_request';
     if(S.sarcastic&&!S.time&&!S.askFile)intent='declines_flat';
+    var selfHelp=/\b(i'?ll|i can|i will|happy to|can do|i could|let me)\b[^.?!]{0,40}\b(look|help|check|dig|sort|at \d|after|from|later|come)/.test(t);
+    S.redirect=(S.james||S.ccJames)&&!selfHelp;
+    if(S.redirect&&!S.profane&&!S.rude&&!S.sarcastic)intent='declines_with_alternative';
     var laterSlot=/\b(at|around|from|after|until|till)\s+(1[0-2]|[1-9])/.test(t)&&!S.early;
     var helpsNow=intent==='accepts_with_time'&&(S.early||(S.now&&(S.flagMD||!laterSlot)&&!timePhrase));
 
@@ -987,7 +1049,9 @@ footer{border-top:1px solid var(--line);margin-top:112px}
     if(S.time&&(intent==='declines_with_alternative'||intent==='accepts_with_time'))H+=.8;
     else if(S.now)H+=.4;
     if(S.question&&intent!=='ignores_request')H+=.5;
-    if(S.altPerson){H+=.4;note('H',1,2,'Pointing Sam to someone else who can help is useful.')}
+    if(S.altPerson&&!S.redirect){H+=.4;note('H',1,2,'Pointing Sam to someone else who can help is useful.')}
+    if(S.redirect){H+=1.0;note('H',1,5,'Pointing Sam to James, the team’s LBO specialist, gets Sam better help without risking your deadline. Smart delegation.')}
+    if(S.redirect&&S.ccJames){H+=.5;note('H',1,4,'Copying James in turned it into a warm introduction, not a brush-off.')}
     if(S.brushOff||intent==='ignores_request')H=Math.min(H,1.3);
     if(intent==='declines_flat'&&!S.altPerson&&!S.tip)H=Math.min(H,1.8);
     if(S.sarcastic)H=Math.min(H,1.4);
@@ -1000,6 +1064,7 @@ footer{border-top:1px solid var(--line);margin-top:112px}
     if(intent==='accepts_with_time'&&!helpsNow){J=4.3+(S.deadlineAck?.4:0);note('J',1,4,'You protected your MD’s deadline and still made time for Sam. Good prioritisation.')}
     else if(helpsNow&&S.flagMD){J=4.2;note('J',1,4,'Flagging the clash to your MD before switching tasks is mature judgement.')}
     else if(helpsNow){J=2.2;note('J',-1,4,'Dropping your MD’s noon deadline for a peer’s request, without telling anyone, is a risky call.')}
+    else if(S.redirect&&intent==='declines_with_alternative'){J=4.6+(S.ccJames?.2:0);note('J',1,4,'You kept your MD’s deadline as the priority and still got Sam unstuck.')}
     else if(intent==='declines_with_alternative'){J=4.3;note('J',1,3,'Saying no while offering an alternative protects your deadline and the relationship.')}
     else if(intent==='declines_flat'){J=S.sorry?2.1:1.7;note('J',-1,3,'A flat no with no alternative leaves Sam stuck.')}
     else if(intent==='accepts_vague')J=2.8;
@@ -1031,7 +1096,7 @@ footer{border-top:1px solid var(--line);margin-top:112px}
     var bad=notes.filter(function(n){return n.sign<0}).sort(function(a,b){return b.w-a.w}).slice(0,2).map(function(n){return n.txt});
 
     return {intent:intent,dims:dims,overall:overall,tier:tier,signals:S,helpsNow:helpsNow,words:words,
-      notes:{good:good,bad:bad,next:weakest.v>=4.5?'Nothing major. This is how a strong analyst replies.':NEXT[weakest.key]}};
+      notes:{good:good,bad:bad,next:weakest.v>=4.0?'Nothing major. This is how a strong analyst replies.':NEXT[weakest.key]}};
   }
 
   // ===== Live inbox sandbox =====
@@ -1051,8 +1116,33 @@ footer{border-top:1px solid var(--line);margin-top:112px}
     function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
     function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
     function scroll(){thread.scrollTop=thread.scrollHeight}
-    function setClock(t){clock.textContent=t;clock.classList.add('tick');setTimeout(function(){clock.classList.remove('tick')},700)}
-    function setDeadline(txt,cls){dl.textContent=txt;dl.className='deadline'+(cls?' '+cls:'')}
+    var dlState='due', dlDue=720, taskEl=document.getElementById('task');
+    function mins(t){var m=/(\d{1,2}):(\d{2})/.exec(t);return m?(+m[1])*60+(+m[2]):0}
+    function left(t){var d=dlDue-mins(t);if(!/^Mon/.test(t)||d<=0)return '';var h=Math.floor(d/60),m=d%60;return ' · '+(h?h+'h ':'')+m+'m left'}
+    function setClock(t){clock.textContent=t;clock.classList.add('tick');setTimeout(function(){clock.classList.remove('tick')},700);
+      if(dlState==='due')dl.textContent='Comps due '+(dlDue===720?'12:00':'12:30')+left(t);}
+    function setTask(count,cls,due){document.getElementById('task-count').textContent=count+'/5';document.getElementById('task-fill').style.width=(count*20)+'%';taskEl.className='task'+(cls?' '+cls:'');if(due)document.getElementById('task-due').textContent=due;}
+    function setDeadline(txt,cls){
+      if(/^New deadline/.test(txt)){dlDue=750;dlState='due';dl.className='deadline';dl.textContent='Comps due 12:30'+left(clock.textContent);setTask(3,'','For the MD · due 12:30');return}
+      if(/^Comps due/.test(txt)){dlState='due';dlDue=720;dl.className='deadline';dl.textContent='Comps due 12:00'+left(clock.textContent);setTask(3,'','For the MD · due 12:00');return}
+      dlState=cls||'due';dl.textContent=txt;dl.className='deadline'+(cls?' '+cls:'');
+      if(cls==='ok')setTask(5,'done','Sent to the MD at '+clock.textContent.replace('Mon ',''));
+      if(cls==='late')setTask(3,'late','Overdue');
+    }
+    // Cc
+    var ccSet=[], ccList=document.getElementById('cc-list'), ccAdd=document.getElementById('cc-add'), ccMenu=document.getElementById('cc-menu');
+    var CCNAME={james:'James Okafor',md:'Managing Director'}, CCAV={james:['JO','b'],md:['MD','']};
+    function ccNames(){return ccSet.map(function(k){return CCNAME[k]})}
+    function renderCc(){
+      ccList.innerHTML=ccSet.map(function(k){return '<span class="cc-chip"><span class="avatar sm '+CCAV[k][1]+'">'+CCAV[k][0]+'</span>'+CCNAME[k]+'<button type="button" data-rm="'+k+'" aria-label="Remove '+CCNAME[k]+'">×</button></span>'}).join('');
+      ccMenu.querySelectorAll('[data-cc]').forEach(function(b){b.disabled=ccSet.indexOf(b.dataset.cc)>=0});
+      ccAdd.hidden=ccSet.length>=2;
+    }
+    ccAdd.addEventListener('click',function(e){e.stopPropagation();ccMenu.hidden=!ccMenu.hidden;ccAdd.setAttribute('aria-expanded',String(!ccMenu.hidden))});
+    ccMenu.addEventListener('click',function(e){var b=e.target.closest('[data-cc]');if(!b||b.disabled)return;ccSet.push(b.dataset.cc);ccMenu.hidden=true;renderCc();ta.focus({preventScroll:true})});
+    ccList.addEventListener('click',function(e){var b=e.target.closest('[data-rm]');if(!b)return;ccSet=ccSet.filter(function(k){return k!==b.dataset.rm});renderCc()});
+    document.addEventListener('click',function(e){if(!e.target.closest('.cc-wrap'))ccMenu.hidden=true});
+
     function bump(){inbox++;badge.textContent=inbox;badge.classList.add('bump');setTimeout(function(){badge.classList.remove('bump')},250)}
 
     function msg(from,time,body,opts){
@@ -1061,7 +1151,7 @@ footer{border-top:1px solid var(--line);margin-top:112px}
       el.className='msg'+(opts.me?' me':'')+(opts.incoming?' incoming':'')+(opts.alert?' alert':'');
       var av=opts.me?'<span class="avatar me">'+(userName?esc(userName.slice(0,2).toUpperCase()):'YOU').slice(0,3)+'</span>'
                     :'<span class="avatar '+from.cls+'">'+from.av+'</span>';
-      el.innerHTML='<div class="msg-head">'+av+'<div><b>'+(opts.me?'You':from.name)+'</b><span class="to">'+(opts.me?'to Sam Patel':'to me')+'</span></div><time>'+time+'</time></div>'+
+      el.innerHTML='<div class="msg-head">'+av+'<div><b>'+(opts.me?'You':from.name)+'</b><span class="to">'+(opts.me?'to Sam Patel'+(ccNames().length?', cc '+ccNames().join(', '):''):'to me'+(opts.cc?', '+opts.cc:''))+'</span></div><time>'+time+'</time></div>'+
         (opts.subj?'<p class="msg-subj">'+esc(opts.subj)+'</p>':'')+
         '<div class="msg-body">'+esc(body)+'</div>'+
         (opts.me?'<p class="status" style="margin-top:10px">Sending…</p>':'');
@@ -1111,11 +1201,11 @@ footer{border-top:1px solid var(--line);margin-top:112px}
       return ev;
     }
     async function evaluate(raw){
-      var local=praxisEvaluate(raw,CTX);
+      var local=praxisEvaluate(raw,{seniority:CTX.seniority,urgent:CTX.urgent,cc:ccSet.slice()});
       if(!EVAL_ENDPOINT)return local;
       try{
         var ctl=new AbortController(), timer=setTimeout(function(){ctl.abort()},9000);
-        var r=await fetch(EVAL_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({reply:raw,history:history}),signal:ctl.signal});
+        var r=await fetch(EVAL_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({reply:raw,history:history,cc:ccNames()}),signal:ctl.signal});
         clearTimeout(timer); var j=await r.json();
         if(!r.ok||!j||!j.scores)throw new Error('bad response');
         return mergeRemote(local,j);
@@ -1131,6 +1221,7 @@ footer{border-top:1px solid var(--line);margin-top:112px}
       var S=ev.signals, tone=ev.dims[1].v;
       if(S.profane)return 'hostile';
       if(S.rude||S.sarcastic||S.brushOff||tone<=1.8)return 'dismissive';
+      if(S.redirect)return 'redirect';
       switch(ev.intent){
         case 'accepts_with_time':return ev.helpsNow?(S.flagMD?'nowFlagged':'now'):'defer';
         case 'declines_with_alternative':return S.time?'defer':'decline';
@@ -1169,6 +1260,7 @@ footer{border-top:1px solid var(--line);margin-top:112px}
         await incoming(JAMES,'Wed 16:45',"Hey, Sam and I are grabbing a coffee and going through Friday's model together. You're welcome to join if you're around.\n\nJames",{subj:'Coffee + model review'});
       } else if(kind==='dismissive'){
         await incoming(SAM,tm(1),pick(["Ok. Sorry to bother you.", "Right. Noted.", "Ok, I'll sort it myself."]));
+        if(f.ccMD){await wait(800);await incoming(MD,tm(9),"Let’s keep it collegial, please. Everyone’s busy, and we help each other out here.",{subj:'Re: Quick favour?',alert:true});}
         await wait(1100); setClock('Mon 11:56'); setDeadline('Comps delivered ✓','ok');
         await wait(1200); skip('Two days later · Wed 16:45');
         await incoming(MD,'Wed 16:45',"Your numbers for tomorrow have two errors in the debt schedule. Sam spotted them in the team folder yesterday but didn't feel it was his place to say anything.\n\nFix them before 9am.",{subj:'Tomorrow’s numbers',alert:true});
@@ -1176,6 +1268,21 @@ footer{border-top:1px solid var(--line);margin-top:112px}
         await incoming(SAM,tm(1),pick(["Wow. Ok.", "Not sure that was necessary.", "…ok then."]));
         await wait(1200); skip('Monday · 11:02');
         await incoming(MD,'Mon 11:02',"Sam has raised a concern about a message you sent him this morning. Come and find me at 2pm.",{subj:'A quick word',alert:true});
+      } else if(kind==='redirect'){
+        if(f.ccJames){
+          await incoming(SAM,tm(1),pick(["Oh amazing, thanks for looping James in!\n\nSam","Ah perfect, didn't think to ask James. Thank you!\n\nSam"]),{cc:'James Okafor'});
+          await wait(700);
+          await incoming(JAMES,tm(6),pick(["Hey both, happy to help. Sam, grab me at 11:15 and bring the model. #REF! after a restructure is usually links pointing at a deleted column, so it should be a quick fix.\n\nJames","Morning! Sam, swing by my desk at 11. LBO links breaking after a restructure is a classic. We'll have it sorted in ten minutes.\n\nJames"]),{cc:'Sam Patel'});
+        } else {
+          await incoming(SAM,tm(1),pick([hi()+"\n\nGood shout, James will know. I'll grab him now. Good luck with the comps!\n\nSam","Ah, didn't think of James! Heading over to him now. Thank you.\n\nSam"]));
+        }
+        await wait(1100); setClock('Mon 11:52'); setDeadline('Comps delivered ✓','ok');
+        await wait(1200); skip('Two days later · Wed 16:45');
+        if(f.ccJames){
+          await incoming(JAMES,'Wed 16:45',"Good call pointing Sam my way on Monday. You clearly had your hands full.\n\nWe're doing the Atlas model review on Friday at 10. Want to sit in? It's a good way to see how the deal comes together.\n\nJames",{subj:'Friday model review'});
+        } else {
+          await incoming(SAM,'Wed 16:45',"James fixed the model in about ten minutes. Thanks for pointing me his way, I'd still be staring at #REF! otherwise.\n\nSam",{subj:'Sorted!'});
+        }
       } else if(kind==='drift'){
         await incoming(SAM,tm(1),pick(["Don't worry about it, I'll ask James. Thanks anyway.\n\nSam", "I think I'll just ask James, he's free. Thanks though!\n\nSam"]));
         await wait(1100); setClock('Mon 11:58'); setDeadline('Comps delivered ✓','ok');
@@ -1189,6 +1296,7 @@ footer{border-top:1px solid var(--line);margin-top:112px}
       decline:'Deadline safe. Relationship neutral.',
       dismissive:'Comps on time. Trust gone.',
       hostile:'That one went to your MD.',
+      redirect:'Smart delegation. Deadline safe, Sam sorted.',
       drift:'The conversation fizzled out.'
     };
     var INTENT={accepts_with_time:'Accepted, with a time',accepts_vague:'Accepted, but vaguely',declines_with_alternative:'Declined, with an alternative',declines_flat:'Declined flatly',asks_clarification:'Asked for clarification',ignores_request:'Didn’t address the request'};
@@ -1215,8 +1323,10 @@ footer{border-top:1px solid var(--line);margin-top:112px}
     function reset(){
       turn=0;busy=false;inbox=1;userName=null;best=null;history=[];
       badge.textContent='1';report.hidden=true;report.innerHTML='';
-      setClock('Mon 10:31');setDeadline('Comps due 12:00');
+      setClock('Mon 10:31');
       thread.innerHTML='';
+      ccSet=[];renderCc();dlDue=720;dlState='due';setDeadline('Comps due 12:00');
+      var pin=msg(MD,'Mon 09:02',"Need five comps for the client deck by 12. Keep it tight.",{subj:'Comps for client deck'});pin.classList.add('pinned');pin.insertAdjacentHTML('afterbegin','<p class="pin-tag">📌 Pinned · your task for this morning</p>');
       msg(SAM,'Mon 10:31',"Hey,\n\nSorry to bother you. My LBO model keeps throwing #REF! errors on the returns tab and I can't work out why.\n\nCould you take a look before lunch? I'm completely stuck.\n\nSam",{incoming:true});
       form.classList.remove('locked');ta.value='';ta.placeholder='Write your reply to Sam…';send.disabled=true;
     }
