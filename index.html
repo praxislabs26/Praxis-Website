@@ -1032,9 +1032,9 @@ footer{border-top:1px solid var(--line);margin-top:112px}
     // swearing (abbreviations)
     [/\b(ffs|wtf|stfu|idgaf|pmo|smd|kys)\b/,'swearing','profane',''],[/\b(af|asf)\b/,'af','crude',''],[/\btf\b/,'tf','crude',''],[/\bbs\b/,'bs','crude','']
   ];
-  function scanSlang(t){
+  function scanSlang(t,raw){
     var hits=[], seen={};
-    SLANG.forEach(function(e){ if(!seen[e[1]]&&e[0].test(t)){seen[e[1]]=1;hits.push({term:e[1],cat:e[2],fix:e[3]})} });
+    SLANG.forEach(function(e){ var src=(e[1]==='w'||e[1]==='u'||e[1]==='r')&&raw?raw:t; if(!seen[e[1]]&&e[0].test(src)){seen[e[1]]=1;hits.push({term:e[1],cat:e[2],fix:e[3]})} });
     return hits;
   }
 
@@ -1072,7 +1072,7 @@ footer{border-top:1px solid var(--line);margin-top:112px}
       question:/\?/.test(text)&&has(/(\bwhat\b|\bwhich\b|\bwhere\b|\bhow\b|\bwhen\b|\bwhy\b|is it|are you|is that|can you|could you|have you|did you|do you|does it|would .{0,30}work)/),
       altPerson:has(/(ask|try|ping|check with|speak to|talk to|grab) (james|someone|another|the team|one of)/),
       james:has(/\bjames\b|okafor/),
-      slang:scanSlang(t),
+      slang:scanSlang(t,text.replace(/[’‘]/g,"'")),
       overFormal:count(/(dear sam|kind regards|warm regards|best regards|yours (sincerely|faithfully)|hope this (email|message) finds you|please be advised|further to your|at your earliest convenience|i would be (delighted|most happy|honoured)|pursuant|herewith|do not hesitate|please find|i trust this|it would be my pleasure)/g),
       rude:has(/(not my (problem|job|issue)|figure it out|sort it (out )?yourself|deal with it|google it|just google|can'?t be bothered|\bcba\b|leave me alone|go away|stop (emailing|messaging|bothering)|do it yourself|not interested|why would i|your problem|learn (excel|to)|should'?ve|not again|again\?|seriously\?|whatever|thanks for nothing|ask someone who cares|stop asking)/),
       sarcasm:has(/(good luck with that|per my last|as i(?:'ve| have)? (already )?said|with all due respect|no offen[cs]e,? but|must be nice|well done|it'?s not (that hard|rocket)|obviously|clearly you|surely you|i'?m sure you'?ll (figure|manage)|wow,? (ok|okay)|nice one|great\.\.|fine\.|^k\.?$|thrilled|can'?t wait)/)||/[🙃🙄😒😑😤]/u.test(text),
