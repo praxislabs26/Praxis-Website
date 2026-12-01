@@ -9,7 +9,9 @@ Landing page for **Praxis**, a multi-day AI job simulation for finance internshi
 | File | What it is |
 |---|---|
 | `index.html` | The whole website: a single standalone page (HTML, CSS and JS in one file). |
-| `praxis-logo.png` | The Praxis logo (white on transparent), used by the site and as the browser icon. |
+| `assets/` | Logo files cut from the Praxis logo system: white lockup (header), white/black wordmark (footer), white icon, app tile and a 512px icon (profile pictures). |
+| `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png` | Browser tab and phone home-screen icons, from the app tile. |
+| `og-image.png` | The 1200×630 preview image shown when the link is shared on LinkedIn, WhatsApp, iMessage, etc. |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are, without processing. |
 
 ## Publishing on GitHub Pages
