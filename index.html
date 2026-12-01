@@ -94,7 +94,7 @@ a{color:var(--accent)}a:hover{color:var(--accent-2)}
 }
 
 /* Hero */
-.hero{position:relative;overflow:hidden;padding:88px 0 112px}
+.hero{position:relative;overflow:hidden;padding:88px 0 72px}
 .hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;opacity:.35;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 70% 30%,#000 10%,transparent 75%);mask-image:radial-gradient(ellipse 70% 60% at 70% 30%,#000 10%,transparent 75%);pointer-events:none}
 .hero::after{content:"";position:absolute;width:720px;height:720px;right:-160px;top:-220px;background:radial-gradient(circle,rgba(224,164,58,.18),transparent 65%);pointer-events:none}
 .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
@@ -121,12 +121,29 @@ a{color:var(--accent)}a:hover{color:var(--accent-2)}
 .mail-top b{color:var(--text);font-weight:600;font-size:13.5px}
 .mail-subj{font-weight:600;font-size:14.5px}
 .mail-body{font-size:13.5px;color:var(--muted);margin-top:2px}
-.float-card{position:absolute;left:-28px;bottom:-58px;background:var(--cream);color:var(--bg);border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 20px 40px -15px rgba(0,0,0,.7);max-width:270px}
-.float-card .tick{flex:none;width:30px;height:30px;border-radius:50%;background:var(--bg);color:var(--accent);display:grid;place-items:center;font-weight:700}
-.float-card p{font-size:13px;line-height:1.4}
-.float-card b{display:block;font-size:13.5px}
-.caption{font-size:13px;color:var(--subtle);margin-top:22px;text-align:right}
-@media (max-width:560px){.float-card{left:12px;right:12px;bottom:-64px;max-width:none}.window-title{display:none}.caption{margin-top:84px;text-align:left}}
+.hero-visual{perspective:1400px;padding-bottom:96px}
+.tilt{transform-style:preserve-3d;transition:transform .25s ease-out;will-change:transform}
+.hero .window{box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 1px rgba(224,164,58,.07),0 30px 120px -40px rgba(224,164,58,.28)}
+.chip{display:inline-flex;align-items:center;gap:7px}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(224,164,58,.6);animation:pulse 1.8s ease-out infinite}
+.mail.new{box-shadow:inset 3px 0 0 var(--accent);background:linear-gradient(90deg,rgba(224,164,58,.09),#1B1B1B 60%)}
+.typing{display:none;align-items:center;gap:14px;padding:14px;overflow:hidden;font-size:13px;color:var(--subtle)}
+.typing .dotty{display:inline-flex;gap:4px;padding:9px 12px;background:#1F1F1F;border-radius:999px}
+.typing .dotty i{width:6px;height:6px;border-radius:50%;background:var(--muted);display:block;animation:blink 1s infinite}
+.typing .dotty i:nth-child(2){animation-delay:.15s}.typing .dotty i:nth-child(3){animation-delay:.3s}
+.toast{position:absolute;right:-24px;bottom:-104px;width:300px;display:flex;gap:13px;align-items:flex-start;padding:15px 16px;border-radius:16px;background:rgba(22,22,22,.78);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);border:1px solid rgba(224,164,58,.35);box-shadow:0 24px 50px -20px rgba(0,0,0,.9),0 0 50px -12px rgba(224,164,58,.4);transform:translateZ(40px)}
+.toast .ic{flex:none;width:34px;height:34px;border-radius:10px;background:var(--accent);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:16px}
+.toast .t-top{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;font-weight:600}
+.toast .t-top span{font-weight:400;font-size:12px;color:var(--subtle)}
+.toast p{font-size:13px;line-height:1.45;color:var(--muted);margin-top:2px}
+.toast .plus{display:inline-block;margin-top:8px;font-size:11.5px;font-weight:600;color:var(--accent);background:rgba(224,164,58,.12);padding:3px 9px;border-radius:999px}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(224,164,58,.6)}100%{box-shadow:0 0 0 8px rgba(224,164,58,0)}}
+@keyframes blink{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-2px)}}
+@keyframes typingLife{0%{opacity:0;max-height:0;padding-block:0}12%{opacity:1;max-height:72px;padding-block:14px}85%{opacity:1;max-height:72px;padding-block:14px}100%{opacity:0;max-height:0;padding-block:0}}
+@keyframes mailIn{from{opacity:0;max-height:0;padding-block:0;transform:translateY(8px)}to{opacity:1;max-height:140px;padding-block:14px;transform:none}}
+@keyframes toastIn{from{opacity:0;transform:translate3d(36px,0,40px) scale(.95)}to{opacity:1;transform:translate3d(0,0,40px) scale(1)}}
+@keyframes bob{0%,100%{transform:translate3d(0,0,40px)}50%{transform:translate3d(0,-6px,40px)}}
+@media (max-width:560px){.window-title{display:none}.hero-visual{padding-bottom:0}.toast{position:relative;right:auto;bottom:auto;width:auto;margin:4px 10px 10px}}
 
 /* Strip */
 .strip{border-block:1px solid var(--line);background:var(--surface)}
@@ -301,10 +318,11 @@ footer{border-top:1px solid var(--line);margin-top:112px}
   .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
   .js .reveal.in{opacity:1;transform:none}
   .js .hero .mail{opacity:0;animation:rise .5s ease forwards}
-  .js .hero .mail:nth-child(1){animation-delay:.25s}
-  .js .hero .mail:nth-child(2){animation-delay:.55s}
-  .js .hero .mail:nth-child(3){animation-delay:.85s}
-  .js .hero .float-card{opacity:0;animation:rise .5s ease 1.3s forwards}
+  .js .hero .m1{animation-delay:.25s}
+  .js .hero .m2{animation-delay:.6s}
+  .js .hero .typing{display:flex;opacity:0;max-height:0;padding-block:0;animation:typingLife 1.7s ease 1.05s forwards}
+  .js .hero .m3{max-height:0;padding-block:0;overflow:hidden;animation:mailIn .6s cubic-bezier(.2,.8,.2,1) 2.7s forwards}
+  .js .hero .toast{opacity:0;animation:toastIn .65s cubic-bezier(.2,.8,.2,1) 3.3s forwards,bob 6s ease-in-out 4s infinite}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
@@ -343,7 +361,8 @@ footer{border-top:1px solid var(--line);margin-top:112px}
       <div class="meta-row"><span>Free for students</span><span>2–5 day simulations</span><span>Built for finance</span></div>
     </div>
 
-    <div>
+    <div class="hero-visual">
+      <div class="tilt" id="tilt">
       <div class="window" role="img" aria-label="Example of the Praxis simulated inbox: your MD asks for comps by noon, a colleague asks for help, and two days later that colleague returns the favour.">
         <div class="window-bar">
           <div class="dots"><i></i><i></i><i></i></div>
@@ -351,31 +370,35 @@ footer{border-top:1px solid var(--line);margin-top:112px}
           <span class="chip">Comps due 12:00</span>
         </div>
         <div class="inbox">
-          <div class="mail unread">
+          <div class="mail m1 unread">
             <div class="avatar">MD</div>
             <div><div class="mail-top"><b>Managing Director</b><span>Mon 09:02</span></div>
             <p class="mail-subj">Need comps for the client deck by 12</p>
             <p class="mail-body">Five comparable companies. Keep it tight.</p></div>
           </div>
-          <div class="mail">
+          <div class="mail m2">
             <div class="avatar b">SA</div>
             <div><div class="mail-top"><b>Sam, Analyst</b><span>Mon 10:31</span></div>
             <p class="mail-subj">Quick favour? My model keeps breaking</p>
             <p class="mail-body">Could you take a look before lunch?</p></div>
           </div>
-          <div class="mail unread">
+          <div class="typing" aria-hidden="true"><div class="avatar b">SA</div><span class="dotty"><i></i><i></i><i></i></span>Sam is typing…</div>
+          <div class="mail m3 new">
             <div class="avatar b">SA</div>
             <div><div class="mail-top"><b>Sam, Analyst</b><span>Wed 16:45</span></div>
             <p class="mail-subj">Returning the favour</p>
             <p class="mail-body">Saw you’re swamped. I’ve checked your numbers for tomorrow.</p></div>
           </div>
         </div>
-        <div class="float-card" aria-hidden="true">
-          <span class="tick">↑</span>
-          <p><b>Teamwork noted</b>Monday’s choice, Wednesday’s consequence.</p>
+        <div class="toast" aria-hidden="true">
+          <span class="ic">↑</span>
+          <div><div class="t-top">Sam remembered<span>just now</span></div>
+          <p>Monday’s choice, Wednesday’s consequence.</p>
+          <span class="plus">+ Teamwork</span></div>
         </div>
       </div>
-      <p class="caption">Every character remembers how you treated them.</p>
+      </div>
+    </div>
     </div>
   </div>
 </section>
@@ -701,6 +724,17 @@ footer{border-top:1px solid var(--line);margin-top:112px}
     })},{threshold:.15,rootMargin:'0px 0px -40px 0px'});
     targets.forEach(function(t){io.observe(t)});
   } else { targets.forEach(function(t){t.classList.add('in')}); }
+
+  // Hero tilt (mouse only)
+  var tilt=document.getElementById('tilt'), vis=tilt&&tilt.parentNode;
+  if(tilt&&!reduce&&window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+    var hero=document.querySelector('.hero');
+    hero.addEventListener('mousemove',function(e){
+      var r=vis.getBoundingClientRect(), x=(e.clientX-(r.left+r.width/2))/r.width, y=(e.clientY-(r.top+r.height/2))/r.height;
+      tilt.style.transform='rotateY('+(x*7).toFixed(2)+'deg) rotateX('+(-y*5).toFixed(2)+'deg)';
+    });
+    hero.addEventListener('mouseleave',function(){tilt.style.transform=''});
+  }
 
   // Interactive demo
   var choices={
