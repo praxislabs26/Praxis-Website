@@ -926,7 +926,7 @@ footer{border-top:1px solid var(--line);margin-top:112px}
       vague:has(/\b(later|at some point|when i can|when i get (a )?(chance|sec|minute)|soon|in a bit|in a while|maybe|might|we'?ll see|if i (have|get) (time|a chance)|i'?ll try|try to|sometime|some time|eventually|earliest convenience|when i'?m free|at some stage)\b/),
       deadlineAck:has(/(comps|deadline|\bmd\b|managing director|\bboss\b|\bdeck\b|client|before lunch|\blunch\b|\bnoon\b|midday|\b12\b|12pm)/),
       flagMD:has(/((tell|let|warn|update|email|message|flag|ping|check with|ask|loop in) (my |the |our )?(md|managing director|boss|manager))|(md|boss|manager) know|push (back )?(the )?(deadline|comps)|extension/),
-      decline:has(/(can'?t|cannot|won'?t be able|unable|not able|don'?t have (the )?time|no time|too busy|swamped|slammed|snowed under|flat out|not today|no can do|\bnah\b|\bnope\b|^no\b)/),
+      decline:has(/(can'?t|cannot|won'?t be able|unable|not able|don'?t have (the )?time|no time|too busy|swamped|slammed|snowed under|flat out|not today|no can do|\bnah\b|\bnope\b|^no\b(?![\s,]+(worries|problem|probs|prob|stress|bother|issue|rush|drama|sweat|trouble)))/),
       willing:has(/(happy to|can do|i'?ll|i will|i can|free (at|from|after)|works for me|let'?s do|lets do|glad to|sure)/),
       action:has(/(send (it|the file|me|over|it over|the model|a screenshot)|share (it|the (file|model|link))|i'?ll (have a |take a )?(look|check|dig|come|swing|call|ping|sort)|i will (have a |take a )?(look|check)|let me (have a |take a )?look|can you send|could you send|drop it in|stick it in|forward it)/),
       askFile:has(/(send|share|forward|drop|stick|ping)\b.{0,25}\b(file|model|link|screenshot|over)\b|screenshot/),
@@ -948,8 +948,9 @@ footer{border-top:1px solid var(--line);margin-top:112px}
     if(S.james)S.altPerson=true;
     S.notNow=has(/(can'?t|cannot|won'?t be able to|not able to|unable to)( help| do it| look| make it)?( right)? now|not (right )?now/);
     if(S.notNow){S.now=false;S.decline=true;}
-    S.time=!!tm||timePhrase;
-    S.timeStr=tm?tm[1].replace('.',':').replace(/\s+/,''):(has(/after lunch|over lunch|lunchtime/)?'after lunch':has(/this afternoon/)?'this afternoon':has(/(once|after) .{0,20}comps/)?'once your comps are done':null);
+    S.beforeLunch=has(/\b(before|by|ahead of) (lunch|lunchtime|lunch time|noon|midday|12( ?pm)?)\b|\bthis morning\b|within the hour/)&&!has(/(after|once|when) (my |the |i'?ve |i have )?(comps|finish|done|sent)/);
+    S.time=!!tm||timePhrase||S.beforeLunch;
+    S.timeStr=S.beforeLunch&&!tm?'before lunch':tm?tm[1].replace('.',':').replace(/\s+/,''):(has(/after lunch|over lunch|lunchtime/)?'after lunch':has(/this afternoon/)?'this afternoon':has(/(once|after) .{0,20}comps/)?'once your comps are done':null);
     if(tm){var hr=parseInt(tm[1],10);S.early=(hr===10||hr===11)&&!/pm/i.test(tm[1]);}
     S.brushOff=words<=4&&!S.warmth&&!S.thanks&&!S.action&&!S.question&&!S.time&&has(/\b(nah|no|nope|later|busy|maybe|k|kk|meh|fine|whatever)\b/);
     S.sarcastic=S.sarcasm&&(S.warmth>0||/\b(sure|great|fine|ok)\b/.test(t)||/[🙃🙄😒]/u.test(text));
@@ -1061,7 +1062,8 @@ footer{border-top:1px solid var(--line);margin-top:112px}
 
     // 6. Professional judgement (10%)
     var J;
-    if(intent==='accepts_with_time'&&!helpsNow){J=4.3+(S.deadlineAck?.4:0);note('J',1,4,'You protected your MD’s deadline and still made time for Sam. Good prioritisation.')}
+    if(intent==='accepts_with_time'&&S.beforeLunch&&!helpsNow&&!S.flagMD){J=3.0;note('J',-1,3,'Promising Sam “before lunch” when your MD’s comps are also due at 12 puts both deadlines at risk. Say which comes first, or give Sam a time after noon.')}
+    else if(intent==='accepts_with_time'&&!helpsNow){J=4.3+(S.deadlineAck?.4:0);note('J',1,4,'You protected your MD’s deadline and still made time for Sam. Good prioritisation.')}
     else if(helpsNow&&S.flagMD){J=4.2;note('J',1,4,'Flagging the clash to your MD before switching tasks is mature judgement.')}
     else if(helpsNow){J=2.2;note('J',-1,4,'Dropping your MD’s noon deadline for a peer’s request, without telling anyone, is a risky call.')}
     else if(S.redirect&&intent==='declines_with_alternative'){J=4.6+(S.ccJames?.2:0);note('J',1,4,'You kept your MD’s deadline as the priority and still got Sam unstuck.')}
@@ -1223,7 +1225,7 @@ footer{border-top:1px solid var(--line);margin-top:112px}
       if(S.rude||S.sarcastic||S.brushOff||tone<=1.8)return 'dismissive';
       if(S.redirect)return 'redirect';
       switch(ev.intent){
-        case 'accepts_with_time':return ev.helpsNow?(S.flagMD?'nowFlagged':'now'):'defer';
+        case 'accepts_with_time':if(S.beforeLunch&&!ev.helpsNow)return S.flagMD?'nowFlagged':'squeeze';return ev.helpsNow?(S.flagMD?'nowFlagged':'now'):'defer';
         case 'declines_with_alternative':return S.time?'defer':'decline';
         case 'declines_flat':return 'decline';
         case 'accepts_vague':return S.tip?'engage':'vague';
@@ -1268,6 +1270,12 @@ footer{border-top:1px solid var(--line);margin-top:112px}
         await incoming(SAM,tm(1),pick(["Wow. Ok.", "Not sure that was necessary.", "…ok then."]));
         await wait(1200); skip('Monday · 11:02');
         await incoming(MD,'Mon 11:02',"Sam has raised a concern about a message you sent him this morning. Come and find me at 2pm.",{subj:'A quick word',alert:true});
+      } else if(kind==='squeeze'){
+        await incoming(SAM,tm(1),pick([hi()+"\n\nYou're a star, thank you! I'll send the file over now.\n\nSam","Legend, thank you so much! File's in the team folder (Atlas_LBO_v7).\n\nSam"]));
+        await wait(1000); skip('Monday · 11:20');
+        await incoming(SAM,'Mon 11:20',"Fixed!! It was the deleted column in assumptions. Owe you a coffee.\n\nSam",{subj:'Re: Quick favour?'});
+        await wait(900); setClock('Mon 12:08'); setDeadline('Comps sent 8 min late','late'); setTask(5,'late','Sent to the MD at 12:08');
+        await incoming(MD,'Mon 12:09',pick(["Got them, but 8 minutes late. The client call is at 12:15, so that was tight.\n\nIf you're going to cut it fine, tell me in advance.","Thanks. They're 8 minutes late and I'm walking into the call with no time to read them.\n\nFlag it next time if you're stretched."]),{subj:'Re: Comps for client deck'});
       } else if(kind==='redirect'){
         if(f.ccJames){
           await incoming(SAM,tm(1),pick(["Oh amazing, thanks for looping James in!\n\nSam","Ah perfect, didn't think to ask James. Thank you!\n\nSam"]),{cc:'James Okafor'});
@@ -1297,6 +1305,7 @@ footer{border-top:1px solid var(--line);margin-top:112px}
       dismissive:'Comps on time. Trust gone.',
       hostile:'That one went to your MD.',
       redirect:'Smart delegation. Deadline safe, Sam sorted.',
+      squeeze:'You helped Sam, and only just made it.',
       drift:'The conversation fizzled out.'
     };
     var INTENT={accepts_with_time:'Accepted, with a time',accepts_vague:'Accepted, but vaguely',declines_with_alternative:'Declined, with an alternative',declines_flat:'Declined flatly',asks_clarification:'Asked for clarification',ignores_request:'Didn’t address the request'};
