@@ -2,33 +2,36 @@
 
 Landing page for **Praxis**, a multi-day AI job simulation for finance internships and insight days. *Hire on proof, not polish.*
 
+**Live site:** https://praxislabs26.github.io/Praxis-Website/
+
 ## What's in this repository
 
 | File | What it is |
 |---|---|
-| `index.html` | The website (version 2). A single standalone page: open it in any browser, or deploy it to any static host. |
+| `index.html` | The whole website: a single standalone page (HTML, CSS and JS in one file). |
 | `praxis-logo.png` | The Praxis logo (white on transparent), used by the site and as the browser icon. |
-| `design-source/landing-page-v2.dc.html` | Design source of version 2, from the Claude design canvas. |
-| `design-source/landing-page-v1.dc.html` | Design source of version 1 (the original landing page). |
-| `design-source/praxis-logo-original.png` | The original logo file (white on black). |
-| `design-source/praxis-logo-black.png` | The logo cropped with its black background. |
+| `.nojekyll` | Tells GitHub Pages to serve the files as they are, without processing. |
 
-The design-source files are for reference: they need the Claude design canvas to render. `index.html` is the version to publish.
+## Publishing on GitHub Pages
 
-## Publishing on Netlify (free)
+1. On GitHub, open this repository and go to **Settings › Pages**.
+2. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
+3. Choose branch **main** and folder **/ (root)**, then **Save**.
+4. After a minute or two the site is live at `https://praxislabs26.github.io/Praxis-Website/`.
 
-1. Sign in at netlify.com with GitHub.
-2. Choose **Add new site › Import an existing project**, and pick this repository.
-3. Leave the build settings empty and deploy. The site goes live on a `netlify.app` address, which you can later swap for your own domain.
+Every push to `main` redeploys the site automatically.
 
-## Waitlist emails
+To use your own domain later (e.g. `praxis.co.uk`), add it under **Settings › Pages › Custom domain** and follow GitHub's DNS instructions.
 
-The waitlist form uses **Netlify Forms**, so sign-ups are collected automatically once the site is on Netlify. To get an email for each sign-up:
+## Waitlist sign-ups
 
-1. In Netlify, open the site, then **Forms › waitlist**.
-2. Under **Form notifications**, add an email notification to `praxisldn26@gmail.com`.
+GitHub Pages only hosts static files, so the waitlist form sends each sign-up through [FormSubmit](https://formsubmit.co) to **praxisldn26@gmail.com**. You don't need an account.
 
-Each notification includes the email address and type (student, employer or university) that was submitted. The form also has a hidden spam trap.
+**One-time setup:** the very first sign-up triggers an activation email from FormSubmit to praxisldn26@gmail.com. Click the link in it, and every sign-up after that arrives as an email with the address and type (student, employer or university). Submit a test sign-up yourself straight after publishing, so no real sign-ups are lost before activation.
+
+Once it's activated, FormSubmit gives you a random alias for the address. If you swap it into `ENDPOINT` in `index.html`, the Gmail address no longer appears in the page source.
+
+If a submission fails, the form shows an error and offers the email address instead, so no sign-up is lost silently.
 
 ## Contact
 
