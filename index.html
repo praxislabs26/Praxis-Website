@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Praxis: the finance job simulation</title>
+<meta name="description" content="Praxis is a multi-day AI job simulation for finance internships and insight days. Hire on proof, not polish.">
+<link rel="icon" href="praxis-logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Inter:wght@400;600&display=swap">
+<style>
+body{margin:0;background:#0A0A0A}
+a{color:#E0A43A}a:hover{color:#F2C26A}
+h1,h2,h3,p{margin:0}
+html{scroll-behavior:smooth}
+.opt{text-align:left;font-family:Inter,Arial,sans-serif;font-size:16px;line-height:1.5;padding:20px 22px;border-radius:14px;cursor:pointer;min-height:44px;background:#0A0A0A;color:#F5F5F2;border:1px solid #3A3A38}
+.opt[aria-pressed="true"]{background:#E0A43A;color:#0A0A0A;border-color:#E0A43A;font-weight:600}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div style="background: #0A0A0A; color: #F5F5F2; font-family: 'Inter', Arial, sans-serif; min-height: 100vh">
+
+<header style="max-width: 1200px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
+<a href="#top" aria-label="Praxis home"><img src="praxis-logo.png" alt="Praxis" style="width: 168px; height: 35px; object-fit: contain; display: block"></a>
+<nav style="display: flex; flex-wrap: wrap; gap: 28px; align-items: center; font-size: 15px">
+<a href="#what" style="color: #C9C9C5; text-decoration: none">What is Praxis</a>
+<a href="#demo" style="color: #C9C9C5; text-decoration: none">Try it</a>
+<a href="#pricing" style="color: #C9C9C5; text-decoration: none">Pricing</a>
+<a href="#employers" style="color: #C9C9C5; text-decoration: none">For firms</a>
+<a href="#waitlist" style="background: #E0A43A; color: #0A0A0A; text-decoration: none; font-weight: 600; padding: 12px 20px; border-radius: 999px">Join the waitlist</a>
+</nav>
+</header>
+
+<section id="top" style="max-width: 1200px; margin: 0 auto; padding: 72px 24px 96px; display: flex; flex-wrap: wrap; gap: 64px; align-items: center">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<p style="font-size: 14px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: #E0A43A">AI job simulations for finance</p>
+<h1 style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: clamp(48px, 7vw, 88px); line-height: 1.0; letter-spacing: -2px; font-weight: 700">Hire on proof, not polish.</h1>
+<p style="font-size: 20px; line-height: 1.55; color: #B5B5B0; max-width: 560px">Praxis puts you inside a simulated finance job for up to five days. Your boss, colleagues and clients are AI, and they react to every decision you make. It’s the closest thing to the real job before you get it.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<a href="#demo" style="background: #E0A43A; color: #0A0A0A; text-decoration: none; font-weight: 600; font-size: 17px; padding: 16px 28px; border-radius: 999px">Try a moment from the simulation</a>
+<a href="#waitlist" style="color: #F5F5F2; text-decoration: none; font-weight: 600; font-size: 17px; padding: 15px 27px; border-radius: 999px; border: 1px solid #3A3A38">Join the waitlist</a>
+</div>
+<p style="font-size: 14px; color: #8E8E89">For students applying to finance internships and insight days. Free to start.</p>
+</div>
+<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 14px" aria-label="Example of a simulated inbox">
+<div style="background: #161616; border: 1px solid #2A2A2A; border-radius: 16px; padding: 20px 22px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: #8E8E89"><span>From: Managing Director</span><span>Mon 09:02</span></div>
+<p style="font-weight: 600; font-size: 16px">Need comps for the client deck by 12</p>
+<p style="font-size: 14px; line-height: 1.5; color: #B5B5B0">Five comparable companies. Keep it tight.</p>
+</div>
+<div style="background: #161616; border: 1px solid #2A2A2A; border-radius: 16px; padding: 20px 22px; display: flex; flex-direction: column; gap: 8px; margin-left: 32px">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: #8E8E89"><span>From: Sam, Analyst</span><span>Mon 10:31</span></div>
+<p style="font-weight: 600; font-size: 16px">Quick favour? My model keeps breaking</p>
+<p style="font-size: 14px; line-height: 1.5; color: #B5B5B0">Could you take a look before lunch?</p>
+</div>
+<div style="background: #161616; border: 1px solid #2A2A2A; border-radius: 16px; padding: 20px 22px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: #8E8E89"><span>From: Sam, Analyst</span><span>Wed 16:45</span></div>
+<p style="font-weight: 600; font-size: 16px">Returning the favour</p>
+<p style="font-size: 14px; line-height: 1.5; color: #B5B5B0">Saw you’re swamped. I’ve checked your numbers for tomorrow.</p>
+</div>
+<p style="font-size: 13px; color: #8E8E89; padding-left: 4px">Monday’s choice, Wednesday’s consequence.</p>
+</div>
+</section>
+
+<section style="background: #F5F3EE; color: #0A0A0A">
+<div style="max-width: 1200px; margin: 0 auto; padding: 80px 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<p style="font-size: 14px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: #8A5300">The problem</p>
+<h2 style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: clamp(32px, 4vw, 44px); line-height: 1.1; letter-spacing: -1px">AI has broken the student application.</h2>
+<p style="font-size: 17px; line-height: 1.6; color: #4A4A48">Students can write a perfect cover letter with AI in seconds. Firms are flooded with polished applications and can’t tell who can actually do the job. Students, meanwhile, have no real way to practise what the job is like.</p>
+</div>
+<div style="flex: 1 1 560px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 28px">
+<div style="border-top: 4px solid #0A0A0A; padding-top: 20px; display: flex; flex-direction: column; gap: 8px"><p style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: 52px; font-weight: 700; line-height: 1">101</p><p style="font-size: 15px; line-height: 1.5; color: #4A4A48">applications per UK internship vacancy, up 16% in a year</p></div>
+<div style="border-top: 4px solid #0A0A0A; padding-top: 20px; display: flex; flex-direction: column; gap: 8px"><p style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: 52px; font-weight: 700; line-height: 1">27%</p><p style="font-size: 15px; line-height: 1.5; color: #4A4A48">rise in applications for university-level internships in 2025–26</p></div>
+<div style="border-top: 4px solid #0A0A0A; padding-top: 20px; display: flex; flex-direction: column; gap: 8px"><p style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: 52px; font-weight: 700; line-height: 1">92%</p><p style="font-size: 15px; line-height: 1.5; color: #4A4A48">of employers suspected or confirmed students using AI in selection</p></div>
+<p style="font-size: 13px; color: #5A5A57; grid-column: 1 / -1">Sources: Institute of Student Employers, Student Recruitment Surveys 2025 and 2026.</p>
+</div>
+</div>
+</section>
+
+<section id="what" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 800px">
+<p style="font-size: 14px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: #E0A43A">What is Praxis</p>
+<h2 style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: clamp(34px, 4.5vw, 52px); line-height: 1.08; letter-spacing: -1px">A real finance job, simulated from start to finish.</h2>
+<p style="font-size: 18px; line-height: 1.6; color: #B5B5B0">Praxis is a working environment you log into for two to five days. Nothing is scripted in advance: the people around you respond to what you actually write and do, and the week unfolds differently for every candidate.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px">
+<div style="background: #161616; border: 1px solid #2A2A2A; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 14px"><p style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: 40px; font-weight: 700; color: #E0A43A; line-height: 1">01</p><h3 style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: 24px">You join a firm</h3><p style="font-size: 16px; line-height: 1.6; color: #B5B5B0">You start as a junior analyst at a fictional finance firm, with your own inbox, chat, files and spreadsheets: the same tools you’d use on day one of a real internship.</p></div>
+<div style="background: #161616; border: 1px solid #2A2A2A; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 14px"><p style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: 40px; font-weight: 700; color: #E0A43A; line-height: 1">02</p><h3 style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: 24px">Everyone around you is AI</h3><p style="font-size: 16px; line-height: 1.6; color: #B5B5B0">Your managing director, colleagues, clients and even IT support are AI characters, each with their own personality, priorities and memory of how you’ve treated them.</p></div>
+<div style="background: #161616; border: 1px solid #2A2A2A; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 14px"><p style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: 40px; font-weight: 700; color: #E0A43A; line-height: 1">03</p><h3 style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: 24px">You’re assessed like a real analyst</h3><p style="font-size: 16px; line-height: 1.6; color: #B5B5B0">We score the quality of your work, how you communicate, how you treat colleagues and how you prioritise, then give you a detailed report after every day.</p></div>
+</div>
+<div style="border: 1px solid #2A2A2A; border-radius: 16px; padding: 22px 28px; display: flex; flex-wrap: wrap; gap: 12px 32px; font-size: 15px; color: #C9C9C5">
+<span><b style="color: #F5F5F2">Locked sandbox:</b> nothing can be pasted in from outside, so the work is genuinely yours.</span>
+<span><b style="color: #F5F5F2">Fits around you:</b> short daily sessions, with new messages arriving between them.</span>
+</div>
+</section>
+
+<section id="demo" style="background: #161616; border-top: 1px solid #2A2A2A; border-bottom: 1px solid #2A2A2A">
+<div style="max-width: 1000px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 760px">
+<p style="font-size: 14px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: #E0A43A">Try it</p>
+<h2 style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: clamp(34px, 4.5vw, 52px); line-height: 1.08; letter-spacing: -1px">One moment from the simulation.</h2>
+<p style="font-size: 18px; line-height: 1.6; color: #B5B5B0">It’s Monday, 10:31. Your MD needs comps by noon. Then this arrives. What do you do?</p>
+</div>
+<div style="background: #0A0A0A; border: 1px solid #2A2A2A; border-radius: 16px; padding: 24px 26px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: #8E8E89"><span>From: Sam, Analyst</span><span>Mon 10:31</span></div>
+<p style="font-weight: 600; font-size: 17px">Quick favour? My model keeps breaking</p>
+<p style="font-size: 15px; line-height: 1.55; color: #B5B5B0">Sorry to bother you. Could you take a look before lunch? I’m completely stuck.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px">
+<button type="button" class="opt" data-id="help" aria-pressed="false">Help Sam now. The comps can wait an hour.</button>
+<button type="button" class="opt" data-id="later" aria-pressed="false">Reply to Sam: “I can help at 12:30 once my comps are done.”</button>
+<button type="button" class="opt" data-id="ignore" aria-pressed="false">Ignore it and focus on the comps.</button>
+</div>
+
+<div id="outcome" role="status" hidden style="background: #F5F3EE; color: #0A0A0A; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<p style="font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: #8A5300">What happens next</p>
+<p style="font-size: 17px; line-height: 1.6"><span id="outcome-text"></span></p>
+<p style="font-size: 15px; line-height: 1.6; color: #4A4A48; border-top: 1px solid #DDD8CC; padding-top: 14px"><b style="color: #0A0A0A">What Praxis notes:</b> <span id="note-text"></span></p>
+</div>
+
+<p style="font-size: 14px; color: #8E8E89">In the full simulation you write your own replies, and there’s no single right answer: the characters respond to exactly what you say.</p>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 800px">
+<p style="font-size: 14px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: #E0A43A">How a week unfolds</p>
+<h2 style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: clamp(34px, 4.5vw, 52px); line-height: 1.08; letter-spacing: -1px">Every day builds on the last.</h2>
+<p style="font-size: 18px; line-height: 1.6; color: #B5B5B0">The workload shifts, people remember, and small choices early in the week come back later, just like a real job.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px">
+<div style="border-top: 4px solid #E0A43A; padding-top: 20px; display: flex; flex-direction: column; gap: 10px"><p style="font-size: 14px; font-weight: 600; color: #E0A43A">Day 1</p><h3 style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: 20px">First impressions</h3><p style="font-size: 15px; line-height: 1.55; color: #B5B5B0">Meet the team, get your first task and set the tone with your MD.</p></div>
+<div style="border-top: 4px solid #3A3A38; padding-top: 20px; display: flex; flex-direction: column; gap: 10px"><p style="font-size: 14px; font-weight: 600; color: #E0A43A">Day 2</p><h3 style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: 20px">The client call</h3><p style="font-size: 15px; line-height: 1.55; color: #B5B5B0">Interview a client who says one thing and needs another.</p></div>
+<div style="border-top: 4px solid #3A3A38; padding-top: 20px; display: flex; flex-direction: column; gap: 10px"><p style="font-size: 14px; font-weight: 600; color: #E0A43A">Day 3</p><h3 style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: 20px">Consequences arrive</h3><p style="font-size: 15px; line-height: 1.55; color: #B5B5B0">The colleague you helped returns the favour. The deadline you missed is remembered.</p></div>
+<div style="border-top: 4px solid #3A3A38; padding-top: 20px; display: flex; flex-direction: column; gap: 10px"><p style="font-size: 14px; font-weight: 600; color: #E0A43A">Day 4</p><h3 style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: 20px">Under pressure</h3><p style="font-size: 15px; line-height: 1.55; color: #B5B5B0">Two urgent requests, one afternoon, and your laptop needs IT support.</p></div>
+<div style="border-top: 4px solid #3A3A38; padding-top: 20px; display: flex; flex-direction: column; gap: 10px"><p style="font-size: 14px; font-weight: 600; color: #E0A43A">Day 5</p><h3 style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: 20px">The final deliverable</h3><p style="font-size: 15px; line-height: 1.55; color: #B5B5B0">Present your work and receive your full week’s report.</p></div>
+</div>
+</section>
+
+<section style="background: #F5F3EE; color: #0A0A0A">
+<div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 800px">
+<p style="font-size: 14px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: #8A5300">What makes us different</p>
+<h2 style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: clamp(34px, 4.5vw, 52px); line-height: 1.08; letter-spacing: -1px">Others test a moment. We test a week.</h2>
+</div>
+<div style="overflow-x: auto">
+<table style="width: 100%; min-width: 620px; border-collapse: collapse; font-size: 16px; line-height: 1.5">
+<thead><tr><th scope="col" style="text-align: left; padding: 16px 20px; border-bottom: 2px solid #0A0A0A; font-family: 'Space Grotesk', Arial, sans-serif"></th><th scope="col" style="text-align: left; padding: 16px 20px; border-bottom: 2px solid #0A0A0A; font-family: 'Space Grotesk', Arial, sans-serif; color: #4A4A48">Typical virtual work experience and tests</th><th scope="col" style="text-align: left; padding: 16px 20px; border-bottom: 2px solid #0A0A0A; font-family: 'Space Grotesk', Arial, sans-serif; background: #0A0A0A; color: #F5F5F2">Praxis</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="text-align: left; padding: 16px 20px; border-bottom: 1px solid #DDD8CC">Length</th><td style="padding: 16px 20px; border-bottom: 1px solid #DDD8CC; color: #4A4A48">One short session</td><td style="padding: 16px 20px; border-bottom: 1px solid #DDD8CC; background: #EDE4D0; font-weight: 600">2–5 days</td></tr>
+<tr><th scope="row" style="text-align: left; padding: 16px 20px; border-bottom: 1px solid #DDD8CC">People</th><td style="padding: 16px 20px; border-bottom: 1px solid #DDD8CC; color: #4A4A48">None, or scripted messages</td><td style="padding: 16px 20px; border-bottom: 1px solid #DDD8CC; background: #EDE4D0; font-weight: 600">AI characters who react and remember</td></tr>
+<tr><th scope="row" style="text-align: left; padding: 16px 20px; border-bottom: 1px solid #DDD8CC">Your decisions</th><td style="padding: 16px 20px; border-bottom: 1px solid #DDD8CC; color: #4A4A48">Same tasks for everyone</td><td style="padding: 16px 20px; border-bottom: 1px solid #DDD8CC; background: #EDE4D0; font-weight: 600">The week changes based on what you do</td></tr>
+<tr><th scope="row" style="text-align: left; padding: 16px 20px; border-bottom: 1px solid #DDD8CC">Feedback</th><td style="padding: 16px 20px; border-bottom: 1px solid #DDD8CC; color: #4A4A48">A score or model answer</td><td style="padding: 16px 20px; border-bottom: 1px solid #DDD8CC; background: #EDE4D0; font-weight: 600">Detailed coaching after every day</td></tr>
+<tr><th scope="row" style="text-align: left; padding: 16px 20px; border-bottom: 1px solid #DDD8CC">Focus</th><td style="padding: 16px 20px; border-bottom: 1px solid #DDD8CC; color: #4A4A48">Generic, across many roles</td><td style="padding: 16px 20px; border-bottom: 1px solid #DDD8CC; background: #EDE4D0; font-weight: 600">Built specifically for finance</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<p style="font-size: 14px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: #E0A43A">Feedback</p>
+<h2 style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: clamp(34px, 4.5vw, 52px); line-height: 1.08; letter-spacing: -1px">Know exactly what to fix.</h2>
+<p style="font-size: 18px; line-height: 1.6; color: #B5B5B0">Every day ends with a report scoring you on four skills employers care about, with specific moments from your day: what went well, what cost you, and what to try tomorrow. Watch your scores climb across the week.</p>
+</div>
+<div style="flex: 1 1 420px; min-width: 0; background: #F5F3EE; color: #0A0A0A; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 18px" aria-label="Example feedback report">
+<div style="display: flex; justify-content: space-between; gap: 12px; align-items: baseline"><h3 style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: 22px">Day 2 report</h3><span style="font-size: 14px; color: #4A4A48">Example</span></div>
+<div style="display: flex; align-items: baseline; gap: 10px; border-bottom: 1px solid #DDD8CC; padding-bottom: 16px"><span style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: 44px; font-weight: 700; line-height: 1">6.8</span><span style="font-size: 15px; color: #4A4A48">/ 10 overall · up from 5.9 on day 1</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 600"><span>Quality of work</span><span>8.2 / 10 · Strong</span></div><div style="height: 8px; background: #DDD8CC; border-radius: 99px"><div style="width: 82%; height: 8px; background: #0A0A0A; border-radius: 99px"></div></div></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 600"><span>Communication</span><span>6.4 / 10 · Good</span></div><div style="height: 8px; background: #DDD8CC; border-radius: 99px"><div style="width: 64%; height: 8px; background: #0A0A0A; border-radius: 99px"></div></div></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 600"><span>Teamwork</span><span>7.5 / 10 · Strong</span></div><div style="height: 8px; background: #DDD8CC; border-radius: 99px"><div style="width: 75%; height: 8px; background: #0A0A0A; border-radius: 99px"></div></div></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 600"><span>Prioritisation</span><span>3.8 / 10 · Needs work</span></div><div style="height: 8px; background: #DDD8CC; border-radius: 99px"><div style="width: 38%; height: 8px; background: #0A0A0A; border-radius: 99px"></div></div></div>
+<div style="display: flex; flex-direction: column; gap: 12px; border-top: 1px solid #DDD8CC; padding-top: 16px; font-size: 15px; line-height: 1.55; color: #2E2E2C">
+<p><b>What went well:</b> your comps were accurate and clearly laid out, and the MD used them in the client deck without changes.</p>
+<p><b>What cost you:</b> you spent 40 minutes fixing Sam’s model before telling your MD the comps would be late. When the meeting moved to 11:30, you found out last.</p>
+<p><b>Try tomorrow:</b> when a new request lands, check it against your deadlines first. If something will slip, tell your manager straight away and offer a new time. Help colleagues, but agree a time that works for both of you.</p>
+</div>
+</div>
+</section>
+
+<section style="background: #161616; border-top: 1px solid #2A2A2A; border-bottom: 1px solid #2A2A2A">
+<div style="max-width: 1200px; margin: 0 auto; padding: 88px 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<p style="font-size: 14px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: #E0A43A">The fast track</p>
+<h2 style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: clamp(34px, 4.5vw, 52px); line-height: 1.08; letter-spacing: -1px">Do well, and you could get noticed.</h2>
+<p style="font-size: 18px; line-height: 1.6; color: #B5B5B0">Top performers in our free assessment may be put forward for a potential fast track with partner firms. A fast track isn’t guaranteed, but everyone takes the same assessment, and paying never affects your chances.</p>
+</div>
+<div style="flex: 0 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<p style="font-size: 16px; line-height: 1.5; display: flex; gap: 12px"><span style="color: #E0A43A; font-weight: 700">01</span>Take the free assessment simulation</p>
+<p style="font-size: 16px; line-height: 1.5; display: flex; gap: 12px"><span style="color: #E0A43A; font-weight: 700">02</span>Get your detailed performance report</p>
+<p style="font-size: 16px; line-height: 1.5; display: flex; gap: 12px"><span style="color: #E0A43A; font-weight: 700">03</span>Top performers may be put forward to partner firms</p>
+</div>
+</div>
+</section>
+
+<section id="pricing" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 760px">
+<p style="font-size: 14px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: #E0A43A">Pricing for students</p>
+<h2 style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: clamp(34px, 4.5vw, 52px); line-height: 1.08; letter-spacing: -1px">Free to start. Premium to go further.</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px">
+<div style="background: #161616; border: 1px solid #2A2A2A; border-radius: 20px; padding: 36px; display: flex; flex-direction: column; gap: 20px">
+<h3 style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: 24px">Free</h3>
+<p style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: 56px; font-weight: 700; line-height: 1">£0</p>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.5; color: #C9C9C5">
+<p>2–3 simulations every two months</p>
+<p>The assessment for a potential fast track</p>
+<p>Feedback report after every day</p>
+</div>
+<a href="#waitlist" style="margin-top: auto; text-align: center; color: #F5F5F2; text-decoration: none; font-weight: 600; padding: 15px 24px; border-radius: 999px; border: 1px solid #3A3A38">Join the waitlist</a>
+</div>
+<div style="background: #F5F3EE; color: #0A0A0A; border-radius: 20px; padding: 36px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><h3 style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: 24px">Premium</h3><span style="background: #E0A43A; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px">For high achievers</span></div>
+<p style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: 56px; font-weight: 700; line-height: 1">£15<span style="font-size: 20px; font-weight: 600; color: #4A4A48"> / month</span></p>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.5; color: #2E2E2C">
+<p>Everything in Free</p>
+<p>Harder, more in-depth scenarios</p>
+<p>Unlimited simulations, every month</p>
+</div>
+<a href="#waitlist" style="margin-top: auto; text-align: center; background: #0A0A0A; color: #F5F5F2; text-decoration: none; font-weight: 600; padding: 16px 24px; border-radius: 999px">Join the waitlist</a>
+</div>
+</div>
+</section>
+
+<section id="employers" style="background: #F5F3EE; color: #0A0A0A">
+<div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 800px">
+<p style="font-size: 14px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: #8A5300">For firms and universities</p>
+<h2 style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: clamp(34px, 4.5vw, 52px); line-height: 1.08; letter-spacing: -1px">See what candidates can actually do.</h2>
+<p style="font-size: 18px; line-height: 1.6; color: #4A4A48">AI-written applications all look the same. Praxis shows you how candidates work, communicate and handle pressure, in an environment where AI can’t do the work for them.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px">
+<div style="background: #FFFFFF; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 10px"><h3 style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: 20px">Use Praxis in your assessments</h3><p style="font-size: 15px; line-height: 1.6; color: #4A4A48">Add a simulation stage to your internship or insight-day selection, with scenarios tailored to your firm and a full report on every candidate.</p></div>
+<div style="background: #FFFFFF; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 10px"><h3 style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: 20px">Meet top performers</h3><p style="font-size: 15px; line-height: 1.6; color: #4A4A48">Get access to the strongest candidates from our free assessment, with evidence of how they actually work.</p></div>
+<div style="background: #FFFFFF; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 10px"><h3 style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: 20px">Hire beyond the usual schools</h3><p style="font-size: 15px; line-height: 1.6; color: #4A4A48">Judge candidates on skill, not background, and widen your talent pool fairly.</p></div>
+<div style="background: #FFFFFF; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 10px"><h3 style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: 20px">Universities</h3><p style="font-size: 15px; line-height: 1.6; color: #4A4A48">Premium access for your students, cohort dashboards and employability data for your careers service.</p></div>
+</div>
+<a href="mailto:praxisldn26@gmail.com" style="align-self: flex-start; background: #0A0A0A; color: #F5F5F2; text-decoration: none; font-weight: 600; font-size: 17px; padding: 16px 28px; border-radius: 999px">Talk to us</a>
+</div>
+</section>
+
+<section id="waitlist" style="max-width: 760px; margin: 0 auto; padding: 104px 24px; display: flex; flex-direction: column; gap: 28px; align-items: center; text-align: center">
+<h2 style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: clamp(34px, 4.5vw, 52px); line-height: 1.08; letter-spacing: -1px">Be first in when we launch.</h2>
+<p style="font-size: 18px; line-height: 1.6; color: #B5B5B0">Join the waitlist for early access to our first finance simulations.</p>
+
+<form id="waitlist-form" name="waitlist" method="POST" data-netlify="true" netlify-honeypot="bot-field" style="width: 100%; display: flex; flex-direction: column; gap: 14px; text-align: left">
+<input type="hidden" name="form-name" value="waitlist"><p hidden><label>Leave this empty <input name="bot-field"></label></p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<label style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #C9C9C5">Email address<input type="email" name="email" required placeholder="you@university.ac.uk" style="font-size: 16px; padding: 15px 16px; border-radius: 12px; border: 1px solid #3A3A38; background: #161616; color: #F5F5F2"></label>
+<label style="flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #C9C9C5">I am a<select name="type" style="font-size: 16px; padding: 15px 16px; border-radius: 12px; border: 1px solid #3A3A38; background: #161616; color: #F5F5F2"><option>Student</option><option>Employer</option><option>University</option></select></label>
+</div>
+<button type="submit" style="background: #E0A43A; color: #0A0A0A; font-family: 'Inter', Arial, sans-serif; font-weight: 600; font-size: 17px; padding: 17px 28px; border-radius: 999px; border: none; cursor: pointer">Join the waitlist</button>
+</form>
+
+
+<div id="joined" role="status" hidden style="width: 100%; box-sizing: border-box; background: #161616; border: 1px solid #E0A43A; border-radius: 16px; padding: 28px"><p style="font-size: 18px; font-weight: 600">You’re on the list. We’ll be in touch soon.</p></div>
+
+</section>
+
+<footer style="border-top: 1px solid #2A2A2A">
+<div style="max-width: 1200px; margin: 0 auto; padding: 36px 24px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; font-size: 14px; color: #8E8E89">
+<img src="praxis-logo.png" alt="Praxis" style="width: 120px; height: 25px; object-fit: contain">
+<span>Founded at UCL, London · <a href="mailto:praxisldn26@gmail.com">praxisldn26@gmail.com</a></span>
+<span>© 2026 Praxis</span>
+</div>
+</footer>
+
+</div>
+<script>
+const choices={
+ help:{o:"Sam is relieved and grateful. But at 11:40 your MD asks where the comps are, and you haven’t warned them they’ll be late.",n:"Strong teamwork, but you put your manager’s deadline at risk without telling them."},
+ later:{o:"Sam thanks you and waits. Your comps go in on time, and at 12:30 you fix Sam’s model together. On Wednesday, Sam offers to check your numbers.",n:"Good prioritisation and clear communication. You protected the deadline and kept the relationship."},
+ ignore:{o:"Your comps arrive on time and your MD is happy. Sam doesn’t ask you for help again, and later in the week doesn’t offer any either.",n:"Strong delivery, but ignoring a colleague damages trust, and it comes back later in the week."}
+};
+document.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed','false'));
+ b.setAttribute('aria-pressed','true');
+ const c=choices[b.dataset.id];
+ document.getElementById('outcome-text').textContent=c.o;
+ document.getElementById('note-text').textContent=c.n;
+ document.getElementById('outcome').hidden=false;
+}));
+const f=document.getElementById('waitlist-form');
+f.addEventListener('submit',e=>{
+ e.preventDefault();
+ fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
+  .finally(()=>{f.hidden=true;document.getElementById('joined').hidden=false;});
+});
+</script>
+</body>
+</html>
