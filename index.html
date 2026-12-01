@@ -451,6 +451,81 @@ footer{border-top:1px solid var(--line);margin-top:112px}
   .js .hero .toast{opacity:0;animation:toastIn .65s cubic-bezier(.2,.8,.2,1) 3.3s forwards,bob 6s ease-in-out 4s infinite}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* ===== Phones ===== */
+.mob-task{display:none}
+@media (max-width:760px){
+  html{scroll-padding-top:72px}
+  .section{padding:76px 0}
+  .head{margin-bottom:36px;gap:14px}
+  .lede{font-size:17px}
+  .nav{height:64px}
+  .nav-links{top:64px}
+  .hero{padding:44px 0 56px}
+  .hero-copy{gap:22px}
+  .cta-row .btn{width:100%}
+  .strip ul{gap:8px 18px}
+  .card{padding:26px}
+  .pill{flex-basis:100%}
+  footer{margin-top:80px}
+  .foot ul a{display:inline-block;padding:8px 0}
+  .foot ul{gap:2px}
+  .source a{display:inline-block;padding:6px 0}
+  .faq summary{font-size:17px;padding:20px 2px}
+  .cta-panel{border-radius:22px}
+  /* Demo */
+  .beats{gap:8px;margin-bottom:14px}
+  .beats li{padding:11px 14px;font-size:13.5px}
+  .sim-status{gap:8px 10px}
+  .sim-live{width:100%;order:3}
+  .mob-task{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:center;background:#1A1A1A;border:1px solid #262626;border-radius:12px;padding:11px 14px;margin-bottom:12px;transition:border-color .3s}
+  .mob-task b{display:block;font-size:14px;color:var(--text)}
+  .mob-task .mt-due{display:block;font-size:12.5px;color:var(--subtle)}
+  .mob-task .mt-count{font-family:var(--display);font-weight:600;font-size:14px;color:var(--muted)}
+  .mob-task .task-bar{grid-column:1/-1;margin-top:6px}
+  .mob-task.done{border-color:rgba(89,193,115,.45)}.mob-task.done .task-check{background:#59C173;border-color:#59C173}.mob-task.done .task-check::after{content:"✓"}.mob-task.done .task-bar i{background:#59C173}
+  .mob-task.late{border-color:rgba(230,100,80,.5)}.mob-task.late .mt-due{color:#F2A08C}.mob-task.late .task-bar i{background:#E66450}
+  .mailapp{border-radius:16px}
+  .thread{max-height:none;overflow:visible;padding-top:14px;padding-bottom:14px}
+  .thread-head{padding-top:14px;padding-bottom:14px}
+  .thread-head h3{font-size:16px}
+  .msg{padding:15px 16px}
+  .msg-head{grid-template-columns:32px 1fr auto;gap:10px}
+  .msg-head .avatar{width:32px;height:32px;font-size:11px}
+  .msg-body{font-size:15px}
+  .msg.me{margin-left:12px}
+  .comp-row{padding:8px 0;font-size:13.5px}
+  .comp-row > span:first-child{width:52px}
+  .cc-add{padding:10px 14px;min-height:40px}
+  .cc-chip button{padding:6px 8px}
+  .cc-menu{min-width:0;width:calc(100vw - 150px);max-width:280px}
+  .cc-menu button{padding:12px 10px}
+  .composer textarea{font-size:16px;min-height:110px}
+  .fmt{display:none}
+  .composer .send{flex:1;padding:15px 22px}
+  .sim-report{padding:24px 20px;gap:24px}
+  .sim-report .rep-score b{font-size:48px}
+  .sim-report .actions .btn{flex:1 1 100%}
+  .demo-foot{font-size:13px}
+  /* Comparison table → stacked cards */
+  .table-wrap{overflow:visible}
+  table{min-width:0}
+  thead{display:none}
+  table,tbody,tr,th,td{display:block}
+  tbody tr{background:#fff;border:1px solid #E9E4D8;border-radius:14px;padding:16px;margin-bottom:12px}
+  tbody th{width:auto;border:0;padding:0 0 10px;font-family:var(--display);font-size:17px}
+  tbody td{border:0;padding:0}
+  td.them{font-size:14.5px;margin-bottom:10px}
+  td.them::before{content:attr(data-label);display:block;font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#8E8E89;margin-bottom:2px}
+  td.us{background:var(--cream-2);border-radius:10px;padding:10px 12px;font-size:15px}
+  td.us::before{content:"✓ Praxis";display:block;margin:0 0 2px;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-ink)}
+  tbody tr:last-child td.us{border-radius:10px}
+}
+@media (max-width:380px){
+  .h1{font-size:42px}
+  .wrap{padding:0 18px}
+  .beats time{font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -592,6 +667,12 @@ footer{border-top:1px solid var(--line);margin-top:112px}
         <span class="deadline" id="sim-deadline">Comps due 12:00 · 1h 29m left</span>
         <span class="sim-live"><i></i>Simulation running</span>
       </div>
+      <div class="mob-task" id="mob-task" aria-hidden="true">
+        <span class="task-check"></span>
+        <div><b>Comps for client deck</b><span class="mt-due">For the MD · due 12:00</span></div>
+        <span class="mt-count">3/5</span>
+        <div class="task-bar"><i></i></div>
+      </div>
       <div class="mailapp">
         <aside class="mail-side" aria-hidden="true">
           <div class="app-brand"><img src="assets/praxis-app-tile.png" alt="" width="28" height="28"><span>Praxis<small>Analyst desk</small></span></div>
@@ -665,12 +746,12 @@ footer{border-top:1px solid var(--line);margin-top:112px}
       <table>
         <thead><tr><th scope="col"><span class="sr" style="position:absolute;left:-9999px">Feature</span></th><th scope="col" style="color:var(--ink-muted)">Typical virtual work experience and tests</th><th scope="col" class="us">Praxis</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Length</th><td class="them">One short session</td><td class="us">2–5 days</td></tr>
-          <tr><th scope="row">People</th><td class="them">None, or scripted messages</td><td class="us">AI characters who react and remember</td></tr>
-          <tr><th scope="row">Your decisions</th><td class="them">Same tasks for everyone</td><td class="us">The week changes based on what you do</td></tr>
-          <tr><th scope="row">Feedback</th><td class="them">A score or a model answer</td><td class="us">Detailed coaching after every day</td></tr>
-          <tr><th scope="row">AI-proof</th><td class="them">Easy to complete with ChatGPT open</td><td class="us">Locked sandbox: the work is yours</td></tr>
-          <tr><th scope="row">Focus</th><td class="them">Generic, across many roles</td><td class="us">Built specifically for finance</td></tr>
+          <tr><th scope="row">Length</th><td class="them" data-label="Typical tests">One short session</td><td class="us">2–5 days</td></tr>
+          <tr><th scope="row">People</th><td class="them" data-label="Typical tests">None, or scripted messages</td><td class="us">AI characters who react and remember</td></tr>
+          <tr><th scope="row">Your decisions</th><td class="them" data-label="Typical tests">Same tasks for everyone</td><td class="us">The week changes based on what you do</td></tr>
+          <tr><th scope="row">Feedback</th><td class="them" data-label="Typical tests">A score or a model answer</td><td class="us">Detailed coaching after every day</td></tr>
+          <tr><th scope="row">AI-proof</th><td class="them" data-label="Typical tests">Easy to complete with ChatGPT open</td><td class="us">Locked sandbox: the work is yours</td></tr>
+          <tr><th scope="row">Focus</th><td class="them" data-label="Typical tests">Generic, across many roles</td><td class="us">Built specifically for finance</td></tr>
         </tbody>
       </table>
     </div>
@@ -1124,13 +1205,19 @@ footer{border-top:1px solid var(--line);margin-top:112px}
 
     function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
     function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
-    function scroll(){thread.scrollTop=thread.scrollHeight}
+    var phone=window.matchMedia('(max-width:760px)');
+    function scroll(el){
+      if(!phone.matches){thread.scrollTop=thread.scrollHeight;return}
+      var r=thread.getBoundingClientRect(); if(!el||r.bottom<0||r.top>window.innerHeight)return; // don't yank the page if they've scrolled away
+      var e=el.getBoundingClientRect(); if(e.bottom>window.innerHeight-12)window.scrollBy({top:e.bottom-window.innerHeight+24,behavior:'smooth'});
+    }
     var dlState='due', dlDue=720, taskEl=document.getElementById('task');
     function mins(t){var m=/(\d{1,2}):(\d{2})/.exec(t);return m?(+m[1])*60+(+m[2]):0}
     function left(t){var d=dlDue-mins(t);if(!/^Mon/.test(t)||d<=0)return '';var h=Math.floor(d/60),m=d%60;return ' · '+(h?h+'h ':'')+m+'m left'}
     function setClock(t){clock.textContent=t;clock.classList.add('tick');setTimeout(function(){clock.classList.remove('tick')},700);
       if(dlState==='due')dl.textContent='Comps due '+(dlDue===720?'12:00':'12:30')+left(t);}
-    function setTask(count,cls,due){document.getElementById('task-count').textContent=count+'/5';document.getElementById('task-fill').style.width=(count*20)+'%';taskEl.className='task'+(cls?' '+cls:'');if(due)document.getElementById('task-due').textContent=due;}
+    var mobTask=document.getElementById('mob-task');
+    function setTask(count,cls,due){mobTask.className='mob-task'+(cls?' '+cls:'');mobTask.querySelector('.mt-count').textContent=count+'/5';mobTask.querySelector('.task-bar i').style.width=(count*20)+'%';if(due)mobTask.querySelector('.mt-due').textContent=due;document.getElementById('task-count').textContent=count+'/5';document.getElementById('task-fill').style.width=(count*20)+'%';taskEl.className='task'+(cls?' '+cls:'');if(due)document.getElementById('task-due').textContent=due;}
     function setDeadline(txt,cls){
       if(/^New deadline/.test(txt)){dlDue=750;dlState='due';dl.className='deadline';dl.textContent='Comps due 12:30'+left(clock.textContent);setTask(3,'','For the MD · due 12:30');return}
       if(/^Comps due/.test(txt)){dlState='due';dlDue=720;dl.className='deadline';dl.textContent='Comps due 12:00'+left(clock.textContent);setTask(3,'','For the MD · due 12:00');return}
@@ -1164,14 +1251,14 @@ footer{border-top:1px solid var(--line);margin-top:112px}
         (opts.subj?'<p class="msg-subj">'+esc(opts.subj)+'</p>':'')+
         '<div class="msg-body">'+esc(body)+'</div>'+
         (opts.me?'<p class="status" style="margin-top:10px">Sending…</p>':'');
-      thread.appendChild(el);scroll();return el;
+      thread.appendChild(el);scroll(el);return el;
     }
     function typing(who){
       var el=document.createElement('div');el.className='typing-row';
       el.innerHTML='<span class="avatar '+who.cls+' sm">'+who.av+'</span><span class="dotty"><i></i><i></i><i></i></span>'+who.name.split(' ')[0]+' is typing…';
-      thread.appendChild(el);scroll();return el;
+      thread.appendChild(el);scroll(el);return el;
     }
-    function skip(label){var el=document.createElement('div');el.className='skip-time';el.textContent=label;thread.appendChild(el);scroll()}
+    function skip(label){var el=document.createElement('div');el.className='skip-time';el.textContent=label;thread.appendChild(el);scroll(el)}
     async function incoming(who,time,body,opts){
       var t=typing(who);
       await wait(Math.min(3200,1300+body.length*9));
