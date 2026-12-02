@@ -1637,6 +1637,9 @@ footer{border-top:1px solid var(--line);margin-top:112px}
 
   // Waitlist (FormSubmit: emails each sign-up to the address below)
   var ENDPOINT='https://formsubmit.co/ajax/praxisldn26@gmail.com';
+  // Google Sheet: sign-ups go to a Google Form linked to the 'Praxis waitlist sign-ups' sheet
+  var SHEET_FORM='https://docs.google.com/forms/d/e/1FAIpQLSflgcyU9PbC37XG0arSmxDC5n_o_Pu_9ITGe7RYjBHLEI7QPg/formResponse';
+  var SHEET_FIELDS={email:'entry.295555696',type:'entry.2118944090'};
   var f=document.getElementById('waitlist-form'), err=document.getElementById('form-error'), sub=f.querySelector('button[type=submit]');
   function showError(msg){err.innerHTML=msg;err.hidden=false}
   f.addEventListener('submit',function(e){
@@ -1645,9 +1648,13 @@ footer{border-top:1px solid var(--line);margin-top:112px}
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showError('Please enter a valid email address.');f.email.focus();return}
     if(f._honey.value)return;
     sub.disabled=true; sub.firstChild.textContent='Joining… ';
-    fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+    var toEmail=fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
       body:JSON.stringify({email:email,type:f.type.value,_subject:'New Praxis waitlist sign-up ('+f.type.value+')',_template:'table',_captcha:'false',_autoresponse:'Thanks for joining the Praxis waitlist! You’ll be among the first to try our finance job simulations, and we’ll email you as soon as early access opens. The Praxis team'})})
-    .then(function(r){return r.json().then(function(d){if(!r.ok||String(d.success)!=='true')throw new Error(d.message||'Failed');})})
+      .then(function(r){return r.json().then(function(d){if(!r.ok||String(d.success)!=='true')throw new Error(d.message||'Failed');})});
+    var sheetBody=new URLSearchParams(); sheetBody.append(SHEET_FIELDS.email,email); sheetBody.append(SHEET_FIELDS.type,f.type.value);
+    var toSheet=fetch(SHEET_FORM,{method:'POST',mode:'no-cors',body:sheetBody});
+    // Succeed if either the inbox or the sheet received it, so no sign-up is lost
+    Promise.allSettled([toEmail,toSheet]).then(function(res){if(res.every(function(x){return x.status==='rejected'}))throw new Error('Failed')})
     .then(function(){f.hidden=true;document.getElementById('joined').hidden=false;})
     .catch(function(){
       showError('Something went wrong. Please try again, or email us at <a href="mailto:praxisldn26@gmail.com?subject=Praxis%20waitlist">praxisldn26@gmail.com</a>.');
