@@ -52,7 +52,8 @@ Respond with ONLY a JSON object, no prose, in exactly this shape:
 - flags_md: true if they say they will tell the MD or manager about the clash.
 - hostile: swearing or insults. dismissive: brush-off, rude or sarcastic.
 - time_offered: the time they offered as a short string (e.g. "12:30"), or null.
-- went_well / cost_you: 0-2 short sentences each, written to the candidate ("You ..."). try_next: one short sentence.`;
+- went_well / cost_you: 1-2 short sentences each, written to the candidate ("You ..."). cost_you is never empty: if the reply is strong, name the smallest thing that cost marks, from the lowest-scoring dimension.
+- try_next: one or two short sentences that quote a short phrase from the candidate's reply (in curly quotes) and say how it could be adjusted slightly. Never say there is nothing to improve, and never write a full model reply.`;
 
 function cors(origin) {
   const allow = ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0];
