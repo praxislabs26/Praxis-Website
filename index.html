@@ -535,6 +535,44 @@ footer{border-top:1px solid var(--line);margin-top:112px}
   td.us::before{content:"✓ Praxis";display:block;margin:0 0 2px;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-ink)}
   tbody tr:last-child td.us{border-radius:10px}
 }
+/* Phones: give the inboxes room to breathe */
+@media (max-width:760px){
+  .mailapp{margin-left:-14px;margin-right:-14px;border-radius:14px}
+  .thread{padding:10px 8px;gap:10px}
+  .thread-head{padding:12px 14px}
+  .msg{padding:14px 14px;border-radius:12px}
+  .msg.me{margin-left:0;background:#161616}
+  .msg-head{grid-template-columns:34px minmax(0,1fr);column-gap:10px;row-gap:1px;margin-bottom:10px;align-items:start}
+  .msg-head .avatar{grid-row:1 / span 2;width:34px;height:34px}
+  .msg-head > div{min-width:0}
+  .msg-head b{font-size:14.5px;line-height:1.3}
+  .msg-head .to{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;line-height:1.35}
+  .msg-head time{grid-column:2;text-align:left;font-size:12px;line-height:1.2;color:var(--subtle)}
+  .msg-subj{font-size:14.5px}
+  .msg-body{font-size:15px;line-height:1.55}
+  .pin-tag{font-size:10.5px;letter-spacing:.08em}
+  .msg.pinned{padding:12px 14px}
+  .skip-time{font-size:11.5px;letter-spacing:.1em;gap:10px}
+  .typing-row{padding:4px 4px}
+  .composer{padding:4px 14px 14px}
+  .comp-row > span:first-child{width:46px}
+  .mob-task{margin-left:-14px;margin-right:-14px}
+  .sim-report{margin-left:-14px;margin-right:-14px;padding:22px 18px;border-radius:18px}
+  .sim-report .verdict{font-size:23px}
+  /* Hero inbox */
+  .hero .inbox{padding:6px}
+  .hero .mail{grid-template-columns:32px minmax(0,1fr);gap:11px;padding:12px}
+  .hero .avatar{width:32px;height:32px}
+  .hero .mail-top{font-size:12px}
+  .hero .mail-top b{font-size:13.5px}
+  .hero .mail-subj{font-size:14px;line-height:1.35}
+  .hero .mail-body{font-size:13px}
+  .window-bar{padding:12px 14px}
+  .toast{margin:4px 6px 6px}
+  /* Example report */
+  .report{padding:24px 20px}
+  .report .rep-score b{font-size:48px}
+}
 @media (max-width:380px){
   .h1{font-size:42px}
   .wrap{padding:0 18px}
