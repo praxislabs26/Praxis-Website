@@ -155,13 +155,6 @@ a{color:var(--accent)}a:hover{color:var(--accent-2)}
 @keyframes bob{0%,100%{transform:translate3d(0,0,40px)}50%{transform:translate3d(0,-6px,40px)}}
 @media (max-width:560px){.window-title{display:none}.hero-visual{padding-bottom:0}.toast{position:relative;right:auto;bottom:auto;width:auto;margin:4px 10px 10px}}
 
-/* Compass-needle cursor (mouse/trackpad only). PNGs: SVG cursors are unreliable in Chrome on Windows */
-@media (hover:hover) and (pointer:fine){
-  html{cursor:url(assets/cursor/default.png) 4 3,auto;cursor:-webkit-image-set(url(assets/cursor/default.png) 1x,url(assets/cursor/default@2x.png) 2x) 4 3,auto;cursor:image-set(url(assets/cursor/default.png) 1x,url(assets/cursor/default@2x.png) 2x) 4 3,auto}
-  a,button,summary,select,label,[role="button"],.opt,.cc-add,.cc-menu button,.cc-chip button,.menu-btn{cursor:url(assets/cursor/pointer.png) 4 3,pointer;cursor:-webkit-image-set(url(assets/cursor/pointer.png) 1x,url(assets/cursor/pointer@2x.png) 2x) 4 3,pointer;cursor:image-set(url(assets/cursor/pointer.png) 1x,url(assets/cursor/pointer@2x.png) 2x) 4 3,pointer}
-  input,textarea{cursor:text}
-  button[disabled],.composer .send[disabled]{cursor:not-allowed}
-}
 /* Character avatars */
 .avatar[data-p]{background-size:cover;background-position:center;background-repeat:no-repeat;color:transparent!important;font-size:0!important;overflow:hidden}
 .avatar[data-p="md"]{background-image:url(assets/avatars/md.svg)}
