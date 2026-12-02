@@ -257,6 +257,15 @@ a{color:var(--accent)}a:hover{color:var(--accent-2)}
 .sim-report .bars{display:flex;flex-direction:column;gap:14px}
 .sim-report .notes{display:flex;flex-direction:column;gap:12px;font-size:15px;line-height:1.6;color:#2E2E2C}
 .sim-report .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.btn-share{background:var(--accent);color:var(--bg)}
+.btn-share:hover{background:var(--accent-2);color:var(--bg)}
+.btn-share svg{flex:none}
+.share-panel{margin-top:14px;background:#fff;border:1px solid var(--cream-line);border-radius:12px;padding:14px 16px;animation:rise .3s ease}
+.share-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.share-btns a,.share-btns button{font:inherit;font-size:14px;font-weight:600;color:var(--bg);background:var(--cream);border:1px solid var(--cream-line);border-radius:999px;padding:9px 14px;text-decoration:none;cursor:pointer}
+.share-btns a:hover,.share-btns button:hover{border-color:var(--bg)}
+.share-btns button[disabled]{opacity:.6}
+.share-hint{font-size:13px;color:var(--ink-muted);margin-top:10px}
 .btn-line{border:1px solid var(--bg);color:var(--bg);background:transparent}
 .btn-line:hover{background:var(--bg);color:var(--text)}
 :is(.sim-report,.report) .rep-score{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
@@ -450,6 +459,7 @@ footer{border-top:1px solid var(--line);margin-top:112px}
 .foot h4{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--subtle);margin:0 0 14px}
 .foot ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:15px}
 .foot ul a{color:#C9C9C5;text-decoration:none}.foot ul a:hover{color:var(--text)}
+.legal a{color:inherit}.legal a:hover{color:var(--text)}
 .legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:24px 0 40px;font-size:13px;color:var(--subtle)}
 @media (max-width:760px){.foot{grid-template-columns:1fr 1fr}.foot > div:first-child{grid-column:1/-1}}
 
@@ -962,7 +972,7 @@ footer{border-top:1px solid var(--line);margin-top:112px}
           <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
           <button class="btn btn-primary" type="submit">Join the waitlist <span class="arrow" aria-hidden="true">→</span></button>
           <p class="form-error" id="form-error" role="alert" hidden></p>
-          <p class="form-note">We’ll only email you about Praxis. No spam, unsubscribe any time.</p>
+          <p class="form-note">We’ll only email you about Praxis. No spam, unsubscribe any time. See our <a href="privacy.html">privacy notice</a>.</p>
         </form>
 
         <div id="joined" class="joined" role="status" hidden><p>You’re on the list.<span>We’ll be in touch as soon as early access opens.</span></p></div>
@@ -989,7 +999,7 @@ footer{border-top:1px solid var(--line);margin-top:112px}
         <ul><li><a href="#employers">For firms</a></li><li><a href="#employers">For universities</a></li><li><a href="mailto:praxisldn26@gmail.com">praxisldn26@gmail.com</a></li></ul>
       </div>
     </div>
-    <div class="legal"><span>© 2026 Praxis. All rights reserved.</span><span>London, United Kingdom</span></div>
+    <div class="legal"><span>© 2026 Praxis. All rights reserved. · <a href="privacy.html">Privacy notice</a></span><span>London, United Kingdom</span></div>
   </div>
 </footer>
 
@@ -1599,6 +1609,78 @@ footer{border-top:1px solid var(--line);margin-top:112px}
     };
     var INTENT={accepts_with_time:'Accepted, with a time',accepts_vague:'Accepted, but vaguely',declines_with_alternative:'Declined, with an alternative',declines_flat:'Declined flatly',asks_clarification:'Asked for clarification',ignores_request:'Didn’t address the request'};
     var TIERCLS={Excellent:'t-ex',Good:'t-good',Acceptable:'t-ok',Poor:'t-poor',Unprofessional:'t-bad'};
+    // ---- Share my score ----
+    var SITE_URL='https://praxislabs26.github.io/Praxis-Website/';
+    var lastScore=null;
+    function shareText(sc){return 'I scored '+sc.overall.toFixed(1)+'/100 ('+sc.tier+') on the Praxis finance job simulation: “'+sc.verdict+'” Can you beat it?'}
+    function wrapLines(ctx,text,max){var w=text.split(' '),lines=[],cur='';w.forEach(function(x){var t=cur?cur+' '+x:x;if(ctx.measureText(t).width>max&&cur){lines.push(cur);cur=x}else cur=t});if(cur)lines.push(cur);return lines}
+    function makeCard(sc){
+      return new Promise(function(resolve,reject){
+        var c=document.createElement('canvas');c.width=1200;c.height=630;var x=c.getContext('2d');
+        var disp="'Space Grotesk', 'Segoe UI', Arial, sans-serif", body="Inter, 'Segoe UI', Arial, sans-serif";
+        x.fillStyle='#0A0A0A';x.fillRect(0,0,1200,630);
+        var g=x.createRadialGradient(1050,40,10,1050,40,520);g.addColorStop(0,'rgba(224,164,58,.30)');g.addColorStop(1,'rgba(224,164,58,0)');x.fillStyle=g;x.fillRect(0,0,1200,630);
+        var logo=new Image();
+        logo.onload=function(){
+          var lw=230,lh=lw*logo.naturalHeight/logo.naturalWidth;x.drawImage(logo,64,56,lw,lh);
+          x.fillStyle='#E0A43A';x.font='600 20px '+body;x.fillText('PRAXIS ASSESSMENT',64,170);
+          x.fillStyle='#F5F5F2';x.font='700 120px '+disp;x.fillText(sc.overall.toFixed(1),58,300);
+          var sw=x.measureText(sc.overall.toFixed(1)).width;
+          x.fillStyle='#8E8E89';x.font='500 32px '+body;x.fillText('/ 100',72+sw,300);
+          var tc={Excellent:'#2F7A3B',Good:'#4E7F2E',Acceptable:'#8A5300',Poor:'#B4532E',Unprofessional:'#A3261B'}[sc.tier];
+          x.font='600 22px '+body;var tw=x.measureText(sc.tier).width+36;
+          x.fillStyle=tc;x.beginPath();x.roundRect(64,328,tw,42,21);x.fill();x.fillStyle='#fff';x.fillText(sc.tier,82,357);
+          x.fillStyle='#F5F5F2';x.font='600 30px '+disp;
+          wrapLines(x,'“'+sc.verdict+'”',470).slice(0,3).forEach(function(l,i){x.fillText(l,64,430+i*40)});
+          // dimension bars
+          sc.dims.forEach(function(d,i){
+            var y=150+i*62;x.fillStyle='#D6D6D1';x.font='500 20px '+body;x.fillText(d.name,640,y);
+            x.fillStyle='#8E8E89';x.textAlign='right';x.fillText(d.v.toFixed(1)+' / 5',1136,y);x.textAlign='left';
+            x.fillStyle='#262626';x.beginPath();x.roundRect(640,y+14,496,10,5);x.fill();
+            x.fillStyle=d.v<2.5?'#B4532E':'#E0A43A';x.beginPath();x.roundRect(640,y+14,Math.max(10,496*(d.v-1)/4),10,5);x.fill();
+          });
+          x.strokeStyle='#252525';x.beginPath();x.moveTo(64,560);x.lineTo(1136,560);x.stroke();
+          x.fillStyle='#B5B5B0';x.font='500 20px '+body;x.fillText('Try the finance job simulation: praxislabs26.github.io/Praxis-Website',64,600);
+          try{c.toBlob(function(b){b?resolve(b):reject(new Error('blob'))},'image/png')}catch(e){reject(e)}
+        };
+        logo.onerror=reject; logo.src='assets/praxis-lockup-white.png';
+      });
+    }
+    function toast(btn,msg){var o=btn.textContent;btn.textContent=msg;setTimeout(function(){btn.textContent=o},1800)}
+    function openShare(){
+      var sc=lastScore; if(!sc)return;
+      var url=SITE_URL+'#demo', text=shareText(sc), panel=document.getElementById('share-panel');
+      var touch=window.matchMedia('(pointer:coarse)').matches;
+      if(touch&&navigator.share){
+        makeCard(sc).then(function(b){
+          var file=new File([b],'praxis-score.png',{type:'image/png'});
+          var data={title:'My Praxis score',text:text,url:url};
+          if(navigator.canShare&&navigator.canShare({files:[file]}))data.files=[file];
+          return navigator.share(data);
+        }).catch(function(e){
+          if(e&&e.name==='AbortError')return;
+          navigator.share({title:'My Praxis score',text:text,url:url}).catch(function(err){if(!err||err.name!=='AbortError')panel.hidden=false});
+        });
+        return;
+      }
+      panel.hidden=!panel.hidden;
+    }
+    function wireShare(){
+      var sc=lastScore, url=SITE_URL+'#demo', text=shareText(sc);
+      document.getElementById('sim-share').addEventListener('click',openShare);
+      document.getElementById('sh-li').href='https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(url);
+      document.getElementById('sh-x').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(text)+'&url='+encodeURIComponent(url);
+      document.getElementById('sh-wa').href='https://wa.me/?text='+encodeURIComponent(text+' '+url);
+      document.getElementById('sh-copy').addEventListener('click',function(){
+        var b=this, full=text+' '+url;
+        (navigator.clipboard?navigator.clipboard.writeText(full):Promise.reject()).then(function(){toast(b,'Copied ✓')}).catch(function(){window.prompt('Copy your result:',full)});
+      });
+      document.getElementById('sh-img').addEventListener('click',function(){
+        var b=this; b.disabled=true;
+        makeCard(sc).then(function(blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='praxis-score.png';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},2000);toast(b,'Downloaded ✓')})
+          .catch(function(){toast(b,'Couldn’t create image')}).then(function(){b.disabled=false});
+      });
+    }
     function mineText(){return history.filter(function(h){return h.from==='you'}).map(function(h){return h.text}).join(' ')}
     function showReport(kind,ev){
       var bars=ev.dims.map(function(d){
@@ -1612,8 +1694,10 @@ footer{border-top:1px solid var(--line);margin-top:112px}
         (function(){var h=(ev.signals.slang||[]);if(ev.signals.empty)return '<div class="lang"><p class="lang-h">Language check</p><span>Nothing to check: your reply had no words.</span></div>';if(!h.length)return '<div class="lang ok"><p class="lang-h">Language check</p><span class="clean">✓ No slang or text-speak. Professional register.</span></div>';var items=h.slice(0,6).map(function(x){return '<span class="swap"><s>'+esc(x.cat==='profane'?'swearing':x.term)+'</s> '+(x.fix?'→ '+esc(x.fix):'→ leave it out')+'</span>'});return '<div class="lang"><p class="lang-h">Language check</p>'+items.join('')+'</div>'})()+'<div class="notes"><p><b>What went well:</b> '+li(ev.notes.good,'Not much this time.')+'</p><p><b>What cost you:</b> '+li(ev.notes.bad,'Nothing significant.')+'</p><p><b>Try next time:</b> '+esc(ev.notes.next)+'</p></div></div>'+
         '<div class="rep-right"><div class="bars">'+bars+'</div>'+
         '<details class="how"><summary>How we score</summary><p>Six weighted dimensions, each from 1.0 to 5.0, combined into a score out of 100. We read the reply as a whole: what Sam asked for, what you committed to, how Sam would feel reading it, and whether the register fits a peer at work. Research shows people read the tone of work emails accurately (Pollmann &amp; Roos, 2025), so tone is judged on what the message conveys, not on its length or emoji.</p></details>'+
-        '<div class="actions"><button type="button" class="btn btn-line" id="sim-reset">Try a different reply</button><a class="btn btn-dark" href="#waitlist">Get early access <span class="arrow" aria-hidden="true">→</span></a></div></div>';
+        '<div class="actions"><button type="button" class="btn btn-share" id="sim-share"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg>Share my score</button><button type="button" class="btn btn-line" id="sim-reset">Try a different reply</button><a class="btn btn-dark" href="#waitlist">Get early access <span class="arrow" aria-hidden="true">→</span></a></div>'+
+        '<div class="share-panel" id="share-panel" hidden><p class="lang-h">Share your result</p><div class="share-btns"><a id="sh-li" target="_blank" rel="noopener">LinkedIn</a><a id="sh-x" target="_blank" rel="noopener">X</a><a id="sh-wa" target="_blank" rel="noopener">WhatsApp</a><button type="button" id="sh-copy">Copy text</button><button type="button" id="sh-img">Download score card</button></div><p class="share-hint">Tip: download the score card and attach it to your LinkedIn post.</p></div></div>';
       report.hidden=false;
+      lastScore={overall:ev.overall,tier:ev.tier,verdict:VERDICT[kind],dims:ev.dims}; wireShare();
       requestAnimationFrame(function(){requestAnimationFrame(function(){report.querySelectorAll('.fill').forEach(function(el){el.style.width=''})})});
       report.scrollIntoView({behavior:'smooth',block:'nearest'});
       document.getElementById('sim-reset').addEventListener('click',reset);
