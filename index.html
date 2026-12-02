@@ -292,13 +292,13 @@ a{color:var(--accent)}a:hover{color:var(--accent-2)}
 .sim-report .premium i{font-style:normal;font-weight:600;color:var(--bg)}
 .sim-report .prem-w{font-size:12.5px;color:var(--ink-muted);margin-left:4px}
 .sim-report .prem-intro{font-size:13.5px;line-height:1.55;color:var(--ink-muted);margin:-2px 0 12px}
-.sim-report .prem-locked{position:relative;margin-top:4px;border-radius:10px;overflow:hidden;min-height:180px}
+.sim-report .prem-locked{position:relative;margin-top:4px;border-radius:10px;overflow:hidden;min-height:132px}
 .sim-report .prem-locked ul{gap:8px}
 .sim-report .prem-locked ul{filter:blur(5px);opacity:.75;user-select:none;pointer-events:none}
 .sim-report .prem-locked::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.55) 35%,rgba(255,255,255,.8) 100%);z-index:1}
-.sim-report .prem-lock{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:16px}
+.sim-report .prem-lock{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:16px}
 .sim-report .prem-lock p{font-size:14.5px;font-weight:600;color:var(--bg);max-width:260px;line-height:1.4}
-.sim-report .lock-ic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--bg)}
+.sim-report .lock-ic{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--bg)}
 .sim-report .prem-unlock{padding:12px 20px;font-size:14.5px}
 :is(.sim-report,.report) .how{font-size:13.5px;color:var(--ink-muted);border-top:1px solid var(--cream-line);padding-top:14px}
 :is(.sim-report,.report) .how summary{cursor:pointer;font-weight:600;color:var(--bg)}
@@ -1795,16 +1795,16 @@ footer{border-top:1px solid var(--line);margin-top:112px}
         '<p class="intent">Your reply: <b>'+INTENT[ev.intent]+'</b></p>'+
         (function(){var h=(ev.signals.slang||[]);if(ev.signals.empty)return '<div class="lang"><p class="lang-h">Language check</p><span>Nothing to check: your reply had no words.</span></div>';if(!h.length)return '<div class="lang ok"><p class="lang-h">Language check</p><span class="clean">✓ No slang or text-speak. Professional register.</span></div>';var items=h.slice(0,6).map(function(x){return '<span class="swap"><s>'+esc(x.cat==='profane'?'swearing':x.term)+'</s> '+(x.fix?'→ '+esc(x.fix):'→ leave it out')+'</span>'});return '<div class="lang"><p class="lang-h">Language check</p>'+items.join('')+'</div>'})()+'<div class="notes"><p><b>What went well:</b> '+li(ev.notes.good,'Not much this time.')+'</p><p><b>What cost you:</b> '+li(ev.notes.bad,'Nothing significant.')+'</p><p><b>Try next time:</b> '+esc(ev.notes.next)+'</p></div></div>'+
         '<div class="rep-right"><div class="bars">'+bars+'</div>'+
-        (ev.insight?'<div class="premium"><p class="prem-h">Premium insight <span class="prem-badge">Premium · £15/month</span></p><p class="prem-intro">A Premium extra: every report explains why you got each score on each weighted metric, and how to raise it. Here’s a free preview for this reply.</p>'+(function(){
+        (ev.insight?'<div class="premium"><p class="prem-h">Premium insight <span class="prem-badge">Premium · £15/month</span></p><p class="prem-intro">Why you got each score, and how to raise it. Free preview:</p>'+(function(){
           function item(x,i){var w=Math.round(ev.dims[i].w*100);return '<li><b>'+esc(x.name)+'</b> <span class="prem-w">'+w+'% of your score · '+x.v.toFixed(1)+' / 5</span><span class="why"><i>Why this score:</i> '+esc(x.why)+'</span><span class="gain"><i>To raise it:</i> '+esc(x.gain)+'</span></li>'}
           // cut-off point: halfway through the second metric; later metrics show only name and score
           function head(x,i){var w=Math.round(ev.dims[i].w*100);return '<b>'+esc(x.name)+'</b> <span class="prem-w">'+w+'% of your score · '+x.v.toFixed(1)+' / 5</span>'}
           var t=ev.insight[1];
           var open=item(ev.insight[0],0)+'<li>'+head(t,1)+'<span class="why"><i>Why this score:</i> '+esc(t.why)+'</span></li>',
-              locked='<li><span class="gain"><i>To raise it:</i> '+esc(t.gain)+'</span></li>'+ev.insight.slice(2).map(function(x,i){return '<li>'+head(x,i+2)+'</li>'}).join('');
+              locked='<li><span class="gain"><i>To raise it:</i> '+esc(t.gain)+'</span></li>'+ev.insight.slice(2,4).map(function(x,i){return '<li>'+head(x,i+2)+'</li>'}).join('');
           return '<ul>'+open+'</ul><div class="prem-locked"><ul aria-hidden="true" inert>'+locked+'</ul>'+
             '<div class="prem-lock"><span class="lock-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>'+
-            '<p>Unlock the full breakdown for all six metrics</p><a class="btn btn-dark prem-unlock" href="#pricing">Get Premium · £15/month</a></div></div>';
+            '<p>Unlock all six metrics</p><a class="btn btn-dark prem-unlock" href="#pricing">Get Premium · £15/month</a></div></div>';
         })()+'</div>':'')+
         '<details class="how"><summary>How we score</summary><p>Six weighted dimensions, each from 1.0 to 5.0, combined into a score out of 100. We read the reply as a whole: what Sam asked for, what you committed to, how Sam would feel reading it, and whether the register fits a peer at work. Research shows people read the tone of work emails accurately (Pollmann &amp; Roos, 2025), so tone is judged on what the message conveys, not on its length or emoji.</p></details>'+
         '<div class="actions"><button type="button" class="btn btn-share" id="sim-share"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg>Share my score</button><button type="button" class="btn btn-line" id="sim-reset">Try a different reply</button><a class="btn btn-dark" href="#waitlist">Get early access <span class="arrow" aria-hidden="true">→</span></a></div>'+
