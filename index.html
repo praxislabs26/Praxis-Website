@@ -292,7 +292,8 @@ a{color:var(--accent)}a:hover{color:var(--accent-2)}
 .sim-report .premium i{font-style:normal;font-weight:600;color:var(--bg)}
 .sim-report .prem-w{font-size:12.5px;color:var(--ink-muted);margin-left:4px}
 .sim-report .prem-intro{font-size:13.5px;line-height:1.55;color:var(--ink-muted);margin:-2px 0 12px}
-.sim-report .prem-locked{position:relative;margin-top:10px;border-radius:10px;overflow:hidden}
+.sim-report .prem-locked{position:relative;margin-top:10px;border-radius:10px;overflow:hidden;min-height:190px}
+.sim-report .prem-locked ul{gap:8px}
 .sim-report .prem-locked ul{filter:blur(5px);opacity:.75;user-select:none;pointer-events:none}
 .sim-report .prem-locked::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.55) 35%,rgba(255,255,255,.8) 100%);z-index:1}
 .sim-report .prem-lock{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:16px}
@@ -1796,8 +1797,10 @@ footer{border-top:1px solid var(--line);margin-top:112px}
         '<div class="rep-right"><div class="bars">'+bars+'</div>'+
         (ev.insight?'<div class="premium"><p class="prem-h">Premium insight <span class="prem-badge">Premium · £15/month</span></p><p class="prem-intro">A Premium extra: every report explains why you got each score on each weighted metric, and how to raise it. Here’s a free preview for this reply.</p>'+(function(){
           function item(x,i){var w=Math.round(ev.dims[i].w*100);return '<li><b>'+esc(x.name)+'</b> <span class="prem-w">'+w+'% of your score · '+x.v.toFixed(1)+' / 5</span><span class="why"><i>Why this score:</i> '+esc(x.why)+'</span><span class="gain"><i>To raise it:</i> '+esc(x.gain)+'</span></li>'}
-          var half=Math.ceil(ev.insight.length/2), open=ev.insight.slice(0,half).map(function(x,i){return item(x,i)}).join(''),
-              locked=ev.insight.slice(half).map(function(x,i){return item(x,i+half)}).join('');
+          // locked rows: just the metric, score and a few words, so the teaser stays short
+          function stub(x,i){var w=Math.round(ev.dims[i].w*100);return '<li><b>'+esc(x.name)+'</b> <span class="prem-w">'+w+'% of your score · '+x.v.toFixed(1)+' / 5</span><span class="why"><i>Why this score:</i> '+esc(x.why.split(' ').slice(0,7).join(' '))+'…</span></li>'}
+          var half=2, open=ev.insight.slice(0,half).map(function(x,i){return item(x,i)}).join(''),
+              locked=ev.insight.slice(half).map(function(x,i){return stub(x,i+half)}).join('');
           return '<ul>'+open+'</ul><div class="prem-locked"><ul aria-hidden="true" inert>'+locked+'</ul>'+
             '<div class="prem-lock"><span class="lock-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>'+
             '<p>Unlock the full breakdown for all six metrics</p><a class="btn btn-dark prem-unlock" href="#pricing">Get Premium · £15/month</a></div></div>';
