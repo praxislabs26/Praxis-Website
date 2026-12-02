@@ -255,23 +255,23 @@ a{color:var(--accent)}a:hover{color:var(--accent-2)}
 .sim-report .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
 .btn-line{border:1px solid var(--bg);color:var(--bg);background:transparent}
 .btn-line:hover{background:var(--bg);color:var(--text)}
-.sim-report .rep-score{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
-.sim-report .rep-score b{font-family:var(--display);font-size:56px;line-height:1;letter-spacing:-.03em}
-.sim-report .rep-score span{font-size:15px;color:var(--ink-muted)}
-.sim-report .tier{font-size:12.5px!important;font-weight:600;padding:5px 11px;border-radius:999px;color:#fff!important;align-self:center;margin-left:6px}
+:is(.sim-report,.report) .rep-score{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+:is(.sim-report,.report) .rep-score b{font-family:var(--display);font-size:56px;line-height:1;letter-spacing:-.03em}
+:is(.sim-report,.report) .rep-score span{font-size:15px;color:var(--ink-muted)}
+:is(.sim-report,.report) .tier{font-size:12.5px!important;font-weight:600;padding:5px 11px;border-radius:999px;color:#fff!important;align-self:center;margin-left:6px}
 .t-ex{background:#2F7A3B}.t-good{background:#4E7F2E}.t-ok{background:#8A5300}.t-poor{background:#B4532E}.t-bad{background:#A3261B}
-.sim-report .intent{font-size:14.5px;color:var(--ink-muted);margin-bottom:18px}
-.sim-report .intent b{color:var(--bg)}
-.sim-report .bar-top em{font-style:normal;font-weight:500;font-size:12.5px;color:var(--ink-muted);margin-left:4px}
-.sim-report .rep-right{display:flex;flex-direction:column;gap:20px}
-.sim-report .lang{border:1px solid var(--cream-line);background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
-.sim-report .lang-h{width:100%;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-ink)}
-.sim-report .lang .clean{font-size:14px;color:#2F7A3B;font-weight:600}
-.sim-report .swap{font-size:13.5px;background:var(--cream);border-radius:999px;padding:4px 10px;color:#2E2E2C}
-.sim-report .swap s{color:#A3261B;text-decoration-thickness:1.5px}
-.sim-report .how{font-size:13.5px;color:var(--ink-muted);border-top:1px solid var(--cream-line);padding-top:14px}
-.sim-report .how summary{cursor:pointer;font-weight:600;color:var(--bg)}
-.sim-report .how p{margin-top:8px;line-height:1.6}
+:is(.sim-report,.report) .intent{font-size:14.5px;color:var(--ink-muted);margin-bottom:18px}
+:is(.sim-report,.report) .intent b{color:var(--bg)}
+:is(.sim-report,.report) .bar-top em{font-style:normal;font-weight:500;font-size:12.5px;color:var(--ink-muted);margin-left:4px}
+:is(.sim-report,.report) .rep-right{display:flex;flex-direction:column;gap:20px}
+:is(.sim-report,.report) .lang{border:1px solid var(--cream-line);background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+:is(.sim-report,.report) .lang-h{width:100%;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-ink)}
+:is(.sim-report,.report) .lang .clean{font-size:14px;color:#2F7A3B;font-weight:600}
+:is(.sim-report,.report) .swap{font-size:13.5px;background:var(--cream);border-radius:999px;padding:4px 10px;color:#2E2E2C}
+:is(.sim-report,.report) .swap s{color:#A3261B;text-decoration-thickness:1.5px}
+:is(.sim-report,.report) .how{font-size:13.5px;color:var(--ink-muted);border-top:1px solid var(--cream-line);padding-top:14px}
+:is(.sim-report,.report) .how summary{cursor:pointer;font-weight:600;color:var(--bg)}
+:is(.sim-report,.report) .how p{margin-top:8px;line-height:1.6}
 .beats{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .beats li{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.5;color:var(--muted)}
 .beats time{flex:none;font-family:var(--display);font-weight:600;color:var(--subtle);font-size:13px;padding-top:1px}
@@ -775,24 +775,29 @@ footer{border-top:1px solid var(--line);margin-top:112px}
       <div class="head" style="margin-bottom:0">
         <p class="eyebrow">Feedback</p>
         <h2 class="h2">Know exactly what to fix.</h2>
-        <p class="lede">Every day ends with a report that scores you on four skills employers care about, using specific moments from your day.</p>
+        <p class="lede">Every day ends with a report that scores you out of 100 across six skills employers care about, using specific moments from your day.</p>
       </div>
       <ul class="checks">
         <li>What went well, and why it worked</li>
         <li>What cost you, with the exact moment it happened</li>
         <li>One concrete thing to try tomorrow</li>
+        <li>A language check on every email you send</li>
         <li>Scores you can watch climb across the week</li>
       </ul>
     </div>
     <div class="report reveal" aria-label="Example day 2 feedback report">
       <div class="report-head"><h3 class="h3">Day 2 report</h3><span class="tag">Example</span></div>
-      <div class="score"><b>6.8</b><span>/ 10 overall · <span class="up">▲ 0.9</span> from day 1</span></div>
-      <div class="bar"><div class="bar-top"><span>Quality of work</span><span>8.2 · Strong</span></div><div class="track"><div class="fill" style="--w:82%"></div></div></div>
-      <div class="bar"><div class="bar-top"><span>Communication</span><span>6.4 · Good</span></div><div class="track"><div class="fill" style="--w:64%"></div></div></div>
-      <div class="bar"><div class="bar-top"><span>Teamwork</span><span>7.5 · Strong</span></div><div class="track"><div class="fill" style="--w:75%"></div></div></div>
-      <div class="bar"><div class="bar-top"><span>Prioritisation</span><span>3.8 · Needs work</span></div><div class="track"><div class="fill low" style="--w:38%"></div></div></div>
+      <div class="rep-score"><b>76.8</b><span>/ 100</span><span class="tier t-good">Good</span></div>
+      <p class="intent"><span class="up">▲ 8.4</span> from day 1 · 14 emails and 1 client call scored</p>
+      <div class="bar"><div class="bar-top"><span>Responsiveness <em>25%</em></span><span>4.4 / 5</span></div><div class="track"><div class="fill" style="--w:85.0%"></div></div></div>
+      <div class="bar"><div class="bar-top"><span>Tone & courtesy <em>20%</em></span><span>4.3 / 5</span></div><div class="track"><div class="fill" style="--w:82.5%"></div></div></div>
+      <div class="bar"><div class="bar-top"><span>Register <em>20%</em></span><span>4.1 / 5</span></div><div class="track"><div class="fill" style="--w:77.5%"></div></div></div>
+      <div class="bar"><div class="bar-top"><span>Clarity <em>10%</em></span><span>3.9 / 5</span></div><div class="track"><div class="fill" style="--w:72.5%"></div></div></div>
+      <div class="bar"><div class="bar-top"><span>Helpfulness <em>15%</em></span><span>4.6 / 5</span></div><div class="track"><div class="fill" style="--w:90.0%"></div></div></div>
+      <div class="bar"><div class="bar-top"><span>Judgement <em>10%</em></span><span>2.1 / 5</span></div><div class="track"><div class="fill low" style="--w:27.5%"></div></div></div>
+      <div class="lang"><p class="lang-h">Language check</p><span class="swap"><s>ngl</s> → to be honest</span><span class="swap"><s>gonna</s> → going to</span></div>
       <div class="notes">
-        <p><b>What went well:</b> your comps were accurate and clearly laid out. Your MD used them in the client deck without changes.</p>
+        <p><b>What went well:</b> you gave Sam a clear fix for his model, and your comps were accurate. Your MD used them in the client deck without changes.</p>
         <p><b>What cost you:</b> you spent 40 minutes on Sam’s model before telling your MD the comps would be late. When the meeting moved to 11:30, you were the last to know.</p>
         <p><b>Try tomorrow:</b> check every new request against your deadlines first. If something will slip, tell your manager straight away and offer a new time.</p>
       </div>
@@ -1234,6 +1239,11 @@ footer{border-top:1px solid var(--line);margin-top:112px}
     if(S.rude)J-=1.0; if(S.sarcasm)J-=.6; if(S.profane)J=1.0;
     J=clamp(J);
 
+    // Ignoring a request leaves the sender feeling brushed off, however neutral the words
+    if(intent==='ignores_request'){T=Math.min(T,1.8);G=Math.min(G,2.2);C=Math.min(C,2.0);}
+    // Nothing actually said (".", "...", "?!"): there is nothing to give credit for
+    S.empty=!/[a-z0-9]/i.test(text);
+    if(S.empty){R=T=G=C=H=J=1;notes=[];note('R',-1,9,'Your reply didn’t contain any words, so Sam got no answer at all.');}
     var dims=[
       {key:'R',name:'Responsiveness',w:.25,v:R},{key:'T',name:'Tone & courtesy',w:.20,v:T},
       {key:'G',name:'Register',w:.20,v:G},{key:'C',name:'Clarity',w:.10,v:C},
@@ -1387,7 +1397,7 @@ footer{border-top:1px solid var(--line);margin-top:112px}
     function story(ev){
       var S=ev.signals, tone=ev.dims[1].v, coaching=S.tip&&ev.words>=50;
       if(S.profane)return 'hostile';
-      if(S.rude||S.sarcastic||S.brushOff||tone<=1.8)return 'dismissive';
+      if(S.rude||S.sarcastic||S.brushOff||(tone<=1.8&&ev.intent!=='ignores_request'))return 'dismissive';
       if(S.redirect)return 'redirect';
       switch(ev.intent){
         case 'accepts_with_time':
@@ -1509,7 +1519,7 @@ footer{border-top:1px solid var(--line);margin-top:112px}
         '<div class="rep-left"><p class="label">Praxis assessment'+(ev.source==='ai'?' · AI-scored':'')+'</p><p class="verdict">'+VERDICT[kind]+'</p>'+
         '<div class="rep-score"><b>'+ev.overall.toFixed(1)+'</b><span>/ 100</span><span class="tier '+TIERCLS[ev.tier]+'">'+ev.tier+'</span></div>'+
         '<p class="intent">Your reply: <b>'+INTENT[ev.intent]+'</b></p>'+
-        (function(){var h=(ev.signals.slang||[]);if(!h.length)return '<div class="lang ok"><p class="lang-h">Language check</p><span class="clean">✓ No slang or text-speak. Professional register.</span></div>';var items=h.slice(0,6).map(function(x){return '<span class="swap"><s>'+esc(x.cat==='profane'?'swearing':x.term)+'</s> '+(x.fix?'→ '+esc(x.fix):'→ leave it out')+'</span>'});return '<div class="lang"><p class="lang-h">Language check</p>'+items.join('')+'</div>'})()+'<div class="notes"><p><b>What went well:</b> '+li(ev.notes.good,'Not much this time.')+'</p><p><b>What cost you:</b> '+li(ev.notes.bad,'Nothing significant.')+'</p><p><b>Try next time:</b> '+esc(ev.notes.next)+'</p></div></div>'+
+        (function(){var h=(ev.signals.slang||[]);if(ev.signals.empty)return '<div class="lang"><p class="lang-h">Language check</p><span>Nothing to check: your reply had no words.</span></div>';if(!h.length)return '<div class="lang ok"><p class="lang-h">Language check</p><span class="clean">✓ No slang or text-speak. Professional register.</span></div>';var items=h.slice(0,6).map(function(x){return '<span class="swap"><s>'+esc(x.cat==='profane'?'swearing':x.term)+'</s> '+(x.fix?'→ '+esc(x.fix):'→ leave it out')+'</span>'});return '<div class="lang"><p class="lang-h">Language check</p>'+items.join('')+'</div>'})()+'<div class="notes"><p><b>What went well:</b> '+li(ev.notes.good,'Not much this time.')+'</p><p><b>What cost you:</b> '+li(ev.notes.bad,'Nothing significant.')+'</p><p><b>Try next time:</b> '+esc(ev.notes.next)+'</p></div></div>'+
         '<div class="rep-right"><div class="bars">'+bars+'</div>'+
         '<details class="how"><summary>How we score</summary><p>Six weighted dimensions, each from 1.0 to 5.0, combined into a score out of 100. We read the reply as a whole: what Sam asked for, what you committed to, how Sam would feel reading it, and whether the register fits a peer at work. Research shows people read the tone of work emails accurately (Pollmann &amp; Roos, 2025), so tone is judged on what the message conveys, not on its length or emoji.</p></details>'+
         '<div class="actions"><button type="button" class="btn btn-line" id="sim-reset">Try a different reply</button><a class="btn btn-dark" href="#waitlist">Get early access <span class="arrow" aria-hidden="true">→</span></a></div></div>';
