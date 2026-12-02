@@ -1646,7 +1646,7 @@ footer{border-top:1px solid var(--line);margin-top:112px}
     if(f._honey.value)return;
     sub.disabled=true; sub.firstChild.textContent='Joining… ';
     fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify({email:email,type:f.type.value,_subject:'New Praxis waitlist sign-up ('+f.type.value+')',_template:'table',_captcha:'false'})})
+      body:JSON.stringify({email:email,type:f.type.value,_subject:'New Praxis waitlist sign-up ('+f.type.value+')',_template:'table',_captcha:'false',_autoresponse:'Thanks for joining the Praxis waitlist! You’ll be among the first to try our finance job simulations, and we’ll email you as soon as early access opens. The Praxis team'})})
     .then(function(r){return r.json().then(function(d){if(!r.ok||String(d.success)!=='true')throw new Error(d.message||'Failed');})})
     .then(function(){f.hidden=true;document.getElementById('joined').hidden=false;})
     .catch(function(){
