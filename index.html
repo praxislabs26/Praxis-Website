@@ -79,7 +79,11 @@ a{color:var(--accent)}a:hover{color:var(--accent-2)}
 .site-header{position:sticky;top:0;z-index:50;background:rgba(10,10,10,.72);backdrop-filter:saturate(160%) blur(14px);-webkit-backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s ease}
 .site-header.scrolled{border-bottom-color:var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
-.brand img{width:146px;height:32px;object-fit:contain;object-position:left}
+.brand{display:inline-flex;align-items:center;gap:11px;color:var(--text);text-decoration:none}
+.brand-compass{width:32px;height:32px;display:block;overflow:visible}
+.brand-compass .needle{transform-origin:20px 20px;transform-box:view-box}
+.brand-div{width:1.5px;height:26px;background:currentColor;opacity:.9}
+.brand img{width:90px;height:18px;object-fit:contain;object-position:left}
 .nav-links{display:flex;align-items:center;gap:32px;font-size:15px}
 .nav-links a:not(.btn){color:#C9C9C5;text-decoration:none;transition:color .15s}
 .nav-links a:not(.btn):hover{color:var(--text)}
@@ -543,7 +547,15 @@ footer{border-top:1px solid var(--line);margin-top:112px}
 
 <header class="site-header" id="header">
   <div class="wrap nav">
-    <a class="brand" href="#top" aria-label="Praxis home"><img src="assets/praxis-lockup-white.png" alt="Praxis" width="146" height="32"></a>
+    <a class="brand" href="#top" aria-label="Praxis home"><svg class="brand-compass" viewBox="0 0 40 40" aria-hidden="true">
+      <circle cx="20" cy="20" r="17.6" fill="none" stroke="currentColor" stroke-width="2.1"/>
+      <path d="M4.6 20h4.6M30.8 20h4.6" stroke="currentColor" stroke-width="2.1" stroke-linecap="butt"/>
+      <g class="needle" id="needle">
+        <path d="M20 5.2l3.9 13.4h-7.8z" fill="currentColor"/>
+        <path d="M16.5 21.6L20 34.6l3.5-13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+        <circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="20" cy="20" r="1.15" fill="#0A0A0A"/>
+      </g>
+    </svg><span class="brand-div"></span><img src="assets/praxis-wordmark-white.png" alt="Praxis" width="90" height="18"></a>
     <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span></button>
     <nav class="nav-links" id="nav-links" aria-label="Main">
       <a href="#how">How it works</a>
@@ -945,6 +957,46 @@ footer{border-top:1px solid var(--line);margin-top:112px}
 
 <script>
 (function(){
+  // Compass needle: finds north on load, points at the link you hover, sways when you scroll
+  (function(){
+    var needle=document.getElementById('needle'), mark=document.querySelector('.brand-compass');
+    if(!needle||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var a=-560, v=0, target=0, running=false, last=0, K=70, C=7.5;
+    function frame(t){
+      var dt=Math.min(.032,(t-last)/1000||.016); last=t;
+      var acc=K*(target-a)-C*v; v+=acc*dt; a+=v*dt;
+      needle.style.transform='rotate('+a.toFixed(2)+'deg)';
+      if(Math.abs(target-a)<.05&&Math.abs(v)<.05){a=target;needle.style.transform='rotate('+a+'deg)';running=false;return}
+      requestAnimationFrame(frame);
+    }
+    function go(){if(!running){running=true;last=performance.now();requestAnimationFrame(frame)}}
+    function bearing(el){ // angle from the compass to an element, 0 = north, clockwise
+      var c=mark.getBoundingClientRect(), r=el.getBoundingClientRect();
+      var dx=(r.left+r.width/2)-(c.left+c.width/2), dy=(r.top+r.height/2)-(c.top+c.height/2);
+      return Math.atan2(dx,-dy)*180/Math.PI;
+    }
+    function aim(deg){ // take the short way round
+      var d=((deg-a)%360+540)%360-180; target=a+d; go();
+    }
+    function home(){var n=Math.round(a/360)*360;target=n;go()}
+    setTimeout(go,250); // spin in and settle on north
+    document.querySelectorAll('.nav-links a').forEach(function(l){
+      l.addEventListener('mouseenter',function(){if(!document.getElementById('header').classList.contains('nav-open'))aim(bearing(l))});
+      l.addEventListener('mouseleave',home);
+      l.addEventListener('focus',function(){aim(bearing(l))});l.addEventListener('blur',home);
+    });
+    document.querySelector('.brand').addEventListener('mouseenter',function(){v+=900;go()});
+    var lastY=window.scrollY;
+    window.addEventListener('scroll',function(){
+      var d=window.scrollY-lastY; lastY=window.scrollY;
+      v+=Math.max(-60,Math.min(60,d))*4; go();
+    },{passive:true});
+    var mb=document.querySelector('.menu-btn');
+    mb&&mb.addEventListener('click',function(){setTimeout(function(){
+      document.getElementById('header').classList.contains('nav-open')?aim(180):home();
+    },0)});
+  })();
+
   // Header border on scroll + mobile menu
   var header=document.getElementById('header'), btn=header.querySelector('.menu-btn');
   function onScroll(){header.classList.toggle('scrolled',window.scrollY>8)}
