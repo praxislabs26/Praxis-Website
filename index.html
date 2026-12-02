@@ -282,6 +282,18 @@ a{color:var(--accent)}a:hover{color:var(--accent-2)}
 :is(.sim-report,.report) .lang .clean{font-size:14px;color:#2F7A3B;font-weight:600}
 :is(.sim-report,.report) .swap{font-size:13.5px;background:var(--cream);border-radius:999px;padding:4px 10px;color:#2E2E2C}
 :is(.sim-report,.report) .swap s{color:#A3261B;text-decoration-thickness:1.5px}
+.sim-report .premium{border:1px solid var(--cream-line);background:#fff;border-radius:14px;padding:16px 18px}
+.sim-report .prem-h{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:10px}
+.sim-report .prem-badge{font-size:11px;letter-spacing:.04em;text-transform:none;background:var(--accent);color:var(--bg);padding:3px 9px;border-radius:999px}
+.sim-report .premium ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.55;color:#2E2E2C}
+.sim-report .premium b{color:var(--bg)}
+.sim-report .premium .why,.sim-report .premium .gain{display:block}
+.sim-report .premium .gain{color:var(--ink-muted)}
+.sim-report .premium i{font-style:normal;font-weight:600;color:var(--bg)}
+.sim-report .prem-w{font-size:12.5px;color:var(--ink-muted);margin-left:4px}
+.sim-report .prem-intro{font-size:13.5px;line-height:1.55;color:var(--ink-muted);margin:-2px 0 12px}
+.sim-report .prem-cta{display:inline-block;margin-top:12px;font-size:14px;font-weight:600;color:var(--accent-ink);text-decoration:none}
+.sim-report .prem-cta:hover{text-decoration:underline}
 :is(.sim-report,.report) .how{font-size:13.5px;color:var(--ink-muted);border-top:1px solid var(--cream-line);padding-top:14px}
 :is(.sim-report,.report) .how summary{cursor:pointer;font-weight:600;color:var(--bg)}
 :is(.sim-report,.report) .how p{margin-top:8px;line-height:1.6}
@@ -1364,8 +1376,92 @@ footer{border-top:1px solid var(--line);margin-top:112px}
     var good=notes.filter(function(n){return n.sign>0}).sort(function(a,b){return b.w-a.w}).slice(0,2).map(function(n){return n.txt});
     var bad=notes.filter(function(n){return n.sign<0}).sort(function(a,b){return b.w-a.w}).slice(0,2).map(function(n){return n.txt});
 
-    return {intent:intent,dims:dims,overall:overall,tier:tier,signals:S,helpsNow:helpsNow,words:words,
-      notes:{good:good,bad:bad,next:weakest.v>=4.0?'Nothing major. This is how a strong analyst replies.':NEXT[weakest.key]}};
+    // ===== Coaching: always one concrete improvement, quoting the reply =====
+    var plain=text.replace(/[’‘]/g,"'");
+    var sents=plain.split(/(?<=[.!?])\s+(?=[A-Z0-9#“"'(])|\n+/).map(function(x){return x.trim()}).filter(function(x){return /[a-z0-9]/i.test(x)});
+    function clip(x,n){var w=x.replace(/\s+/g,' ').trim().split(' ');return w.length>(n||10)?w.slice(0,n||10).join(' ')+'…':w.join(' ')}
+    function q(x,n){return '“'+clip(x,n).replace(/'/g,'’')+'”'}
+    function grab(re){var m=plain.match(re);return m?m[0].trim():null}
+    // a quote centred on the phrase that matters, kept inside its own sentence
+    function wq(re,b,a){
+      var st=sentWith(re); if(!st)return null; var m=re.exec(st); if(!m)return null;
+      var pre=st.slice(0,m.index).split(/\s+/).filter(Boolean), post=st.slice(m.index).split(/\s+/).filter(Boolean);
+      b=b===undefined?4:b; a=a||7; var cut=Math.max(0,pre.length-b);
+      return '“'+((cut>0?'…':'')+pre.slice(cut).concat(post.slice(0,a)).join(' ')+(post.length>a?'…':'')).replace(/'/g,'’')+'”';
+    }
+    function sentWith(re){for(var i=0;i<sents.length;i++)if(re.test(sents[i]))return sents[i];return null}
+    var body=sents.filter(function(x){return !/^(thanks|thank you|cheers|best|regards|kind regards|speak soon|ta)\b[\s,!.]*([a-z]+)?[\s.!]*$/i.test(x)&&!/^[A-Z][a-z]{1,14}[.!]?$/.test(x)});
+    var first=sents[0]||plain, last=body[body.length-1]||sents[sents.length-1]||plain;
+    function tipFor(k){
+      var p;
+      if(k==='G'){
+        var sl=S.slang.filter(function(h){return h.cat!=='profane'&&h.cat!=='dismiss'})[0];
+        if(sl)return 'You wrote “'+sl.term+'”'+(sl.fix?'. Swapping it for “'+sl.fix+'” keeps the same meaning and reads as more professional.':'. Leaving it out keeps the email professional without losing anything.');
+        if(S.overFormal&&(p=grab(/(dear sam|kind regards|warm regards|best regards|yours sincerely|yours faithfully|please be advised|at your earliest convenience|do not hesitate|please find|hope this (email|message) finds you)/i)))return q(p)+' is more formal than a quick note to a peer needs. A lighter touch here would read more naturally.';
+        if(S.exclaim||(plain.replace(/#ref!/ig,'').match(/!/g)||[]).length>=2){p=wq(/\S*!{2,}/,5,1)||wq(/[^F\s]!/,5,1);if(p)return p+' uses more exclamation marks than a work email needs. One at most keeps the energy without sounding over-excited.';}
+        if(S.lowerAll)return 'Starting sentences in lower case, as in '+q(first,6)+', makes the email look rushed. Capital letters make it look considered.';
+        if((p=grab(/^(hey|hiya|yo|heya)\b[\s,]*(sam)?/i)))return q(p)+' is fine for a peer, but “Hi” is a safer default in a work inbox, where emails can be forwarded.';
+        if((p=grab(/\b(no worries|no stress|no probs?|got you|got u|easy|ta)\b/i)))return q(p)+' is friendly, but with Sam under pressure it can read a little breezy. Following it with something that shows you take the problem seriously would balance it.';
+        if(!S.signoff&&sents.length)return 'Your reply ends on '+q(last,8)+' with no sign-off. A short close and your name would make it feel finished.';
+        if(!S.greet&&sents.length)return 'Opening straight with '+q(first,6)+' is efficient, but a quick greeting first would make it feel less abrupt.';
+        return null;
+      }
+      if(k==='R'){
+        if(S.brushOff||S.rude||S.profane)return null;
+        if((p=grab(/\b(later|in a bit|soon|when i can|at some point|after lunch|this afternoon|when i'?m free|once [^.!?,\n]{3,30})/i)))return q(p)+' leaves Sam guessing. A clock time would tell him exactly when to expect you.';
+        if(tm&&(p=wq(/\b(at|around|about|by|from|after)?\s*\d{1,2}([:.]\d{2})?\s?(am|pm)?\b/i,3,4)))return p+' gives a clear time. Adding roughly how long you can spare would let Sam plan around it.';
+        if(intent==='asks_clarification'&&(p=sentWith(/\?/)))return q(p)+' is a fair question, but Sam still doesn’t know if you can help. Saying whether you can, alongside the question, would answer his ask.';
+        return null;
+      }
+      if(k==='J'){
+        if(helpsNow&&!S.flagMD&&(p=grab(/(right now|now|straight away|right away|asap|on my way|coming over)[^.!?\n]{0,30}/i)))return q(p)+' puts your MD’s noon deadline at risk. If you help now, tell your MD first.';
+        if(intent==='accepts_with_time'&&!S.deadlineAck&&(p=wq(/\d|lunch|afternoon|once|after/i,4,5)))return p+' is the right call, but Sam doesn’t know why he has to wait. Mentioning your MD’s noon deadline would make the delay feel reasonable rather than personal.';
+        if(S.deadlineAck&&J>=3.5&&(p=wq(/comps|deadline|\bmd\b|managing director|boss|noon/i,4,5)))return p+' explains the clash well. You could also say what happens if the comps run over, so Sam has a back-up plan.';
+        return null;
+      }
+      if(k==='H'){
+        if(S.brushOff||S.rude||S.profane||S.redirect)return null;
+        if(S.tip&&!S.askFile&&(p=wq(/#?ref!?|rows?|columns?|trace|precedents?|delet\w*|links?|ranges?|formulas?/i,2,8)))return p+' is a useful pointer. Asking Sam to send the file as well would let you start the moment you’re free.';
+        if(!S.tip&&!S.askFile&&(p=wq(/\b(i'?ll|i will|i can|happy to|let me|i would be|assist)\b/i,1,7)))return 'You could build on '+p+' by asking Sam to send the file, so you can start the moment you’re free.';
+        if(S.askFile&&!S.tip&&(p=wq(/\b(send|share|forward|drop|ping)\b/i,0,5)))return p+' moves things on. Suggesting a likely cause for the #REF! errors would let Sam keep working while he waits.';
+        if((p=wq(/#?ref!?|rows?|columns?|trace|precedents?|delet\w*|file/i,2,7)))return p+' covers the essentials. Asking whether Sam has changed anything recently would make it even more targeted.';
+        return null;
+      }
+      if(k==='T'){
+        if((S.brushOff||S.rude||S.sarcasm||S.profane)&&sents.length)return q(first,6)+' comes across as dismissive, even if you don’t mean it to. Acknowledging Sam’s problem before anything else would change how it lands.';
+        if(S.overFormal&&sents.length)return 'Opening with '+q(first,6)+' is polite but distant for a colleague who’s stuck. A plain, friendly first line would make Sam feel you’re on his side.';
+        if(!S.warmth&&!S.empathy&&sents.length)return 'Opening with '+q(first,6)+' gets straight to business. A few words acknowledging how frustrating #REF! errors are would make Sam feel heard.';
+        if(S.warmth&&!S.empathy&&(p=grab(/\b(no worries|happy to[^.!?,\n]{0,15}|glad to|of course|sure thing|no problem|absolutely|definitely|don'?t worry|good luck)\b/i)))return q(p)+' is warm. A word of sympathy about the errors themselves would make it feel personal rather than polite by default.';
+        if(S.empathy&&sents.length)return 'Your empathy lands well. Ending on something encouraging instead of '+q(last,6)+' would round it off.';
+        return null;
+      }
+      if(k==='C'){
+        if(words<=4&&sents.length)return q(plain,6)+' is too short for Sam to act on. Saying whether you can help, and when, would give him something to work with.';
+        var longest=sents.slice().sort(function(a,b){return b.split(/\s+/).length-a.split(/\s+/).length})[0];
+        if(longest&&longest.split(/\s+/).length>20)return q(longest,8)+' packs a lot into one sentence. Splitting it would make the next step stand out.';
+        if(words>80)return 'At '+words+' words this is longer than a quick internal reply needs. Trimming the lead-up to '+q(first,6)+' would get to the point faster.';
+        if(sents.length&&C>=3.5&&!/\d|\b(send|share|look|check\w*|come|call|ping|at|after|once|by|try|ask|speak|talk|grab|help|now|later|tomorrow)\b/i.test(last))return 'Ending on '+q(last,8)+' works. Making your final line the next step (who does what, and when) would leave no doubt.';
+        return null;
+      }
+      return null;
+    }
+    var order=dims.slice().sort(function(a,b){return (a.v-b.v)||(b.w-a.w)});
+    var nextTip=null, nextKey=null;
+    if(!S.empty)for(var oi=0;oi<order.length&&!nextTip;oi++){nextTip=tipFor(order[oi].key);nextKey=order[oi].key}
+    if(!nextTip)nextTip=S.empty?'Write a reply that answers Sam: whether you can help, and when.':NEXT[weakest.key];
+    if(!bad.length&&!S.empty)bad=['Only small things. Your lowest score was '+weakest.name+' ('+weakest.v.toFixed(1)+' / 5), so that’s where the easiest marks are. See “Try next time”.'];
+    // Premium insight: a short breakdown for each dimension
+    var GAIN={R:'Answer the ask directly with an exact time and what you’ll do then.',T:'Acknowledge Sam’s frustration in a few words before getting practical.',
+      G:'Aim for “colleague you respect”: plain and polite, with no slang or stiffness.',C:'Keep one idea per sentence and end on the next step.',
+      H:'Add one concrete step: ask for the file or suggest a likely cause.',J:'Make the trade-off explicit: what comes first, and why.'};
+    function band(v){return v>=4.5?'Strong.':v>=3.5?'Solid, with room to sharpen.':v>=2.5?'Mixed.':'A weak spot in this reply.'}
+    var insight=dims.map(function(d){
+      var mine=notes.filter(function(n){return n.dim===d.key});
+      var pick=(d.v<4.5?mine.filter(function(n){return n.sign<0}):mine.filter(function(n){return n.sign>0})).sort(function(a,b){return b.w-a.w})[0]||mine.sort(function(a,b){return b.w-a.w})[0];
+      return {name:d.name,v:d.v,why:pick?pick.txt:band(d.v),gain:d.v>=4.8?'Near the top. Keep doing this.':(!S.empty&&d.key!==nextKey&&tipFor(d.key))||GAIN[d.key]};
+    });
+    return {intent:intent,dims:dims,overall:overall,tier:tier,signals:S,helpsNow:helpsNow,words:words,insight:insight,
+      notes:{good:good,bad:bad,next:nextTip}};
   }
 
   // ===== Live inbox sandbox =====
@@ -1470,7 +1566,7 @@ footer{border-top:1px solid var(--line);margin-top:112px}
       if('dismissive' in fl){ev.signals.rude=!!fl.dismissive;ev.signals.sarcastic=false;ev.signals.brushOff=false;}
       if(j.time_offered!==undefined)ev.signals.timeStr=j.time_offered||null;
       var arr=function(x){return Array.isArray(x)?x:x?[x]:[]};
-      if(j.went_well||j.cost_you||j.try_next)ev.notes={good:arr(j.went_well).slice(0,2),bad:arr(j.cost_you).slice(0,2),next:j.try_next||ev.notes.next};
+      if(j.went_well||j.cost_you||j.try_next)ev.notes={good:arr(j.went_well).slice(0,2),bad:arr(j.cost_you).length?arr(j.cost_you).slice(0,2):ev.notes.bad,next:j.try_next||ev.notes.next};
       finish(ev);
       if(typeof j.overall==='number')ev.overall=Math.round(j.overall*10)/10;
       return ev;
@@ -1693,6 +1789,7 @@ footer{border-top:1px solid var(--line);margin-top:112px}
         '<p class="intent">Your reply: <b>'+INTENT[ev.intent]+'</b></p>'+
         (function(){var h=(ev.signals.slang||[]);if(ev.signals.empty)return '<div class="lang"><p class="lang-h">Language check</p><span>Nothing to check: your reply had no words.</span></div>';if(!h.length)return '<div class="lang ok"><p class="lang-h">Language check</p><span class="clean">✓ No slang or text-speak. Professional register.</span></div>';var items=h.slice(0,6).map(function(x){return '<span class="swap"><s>'+esc(x.cat==='profane'?'swearing':x.term)+'</s> '+(x.fix?'→ '+esc(x.fix):'→ leave it out')+'</span>'});return '<div class="lang"><p class="lang-h">Language check</p>'+items.join('')+'</div>'})()+'<div class="notes"><p><b>What went well:</b> '+li(ev.notes.good,'Not much this time.')+'</p><p><b>What cost you:</b> '+li(ev.notes.bad,'Nothing significant.')+'</p><p><b>Try next time:</b> '+esc(ev.notes.next)+'</p></div></div>'+
         '<div class="rep-right"><div class="bars">'+bars+'</div>'+
+        (ev.insight?'<div class="premium"><p class="prem-h">Premium insight <span class="prem-badge">Premium · £15/month</span></p><p class="prem-intro">A Premium extra: every report explains why you got each score on each weighted metric, and how to raise it. Here’s a free preview for this reply.</p><ul>'+ev.insight.map(function(x,i){var w=Math.round(ev.dims[i].w*100);return '<li><b>'+esc(x.name)+'</b> <span class="prem-w">'+w+'% of your score · '+x.v.toFixed(1)+' / 5</span><span class="why"><i>Why this score:</i> '+esc(x.why)+'</span><span class="gain"><i>To raise it:</i> '+esc(x.gain)+'</span></li>'}).join('')+'</ul><a class="prem-cta" href="#pricing">Get this on every report with Premium <span aria-hidden="true">→</span></a></div>':'')+
         '<details class="how"><summary>How we score</summary><p>Six weighted dimensions, each from 1.0 to 5.0, combined into a score out of 100. We read the reply as a whole: what Sam asked for, what you committed to, how Sam would feel reading it, and whether the register fits a peer at work. Research shows people read the tone of work emails accurately (Pollmann &amp; Roos, 2025), so tone is judged on what the message conveys, not on its length or emoji.</p></details>'+
         '<div class="actions"><button type="button" class="btn btn-share" id="sim-share"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg>Share my score</button><button type="button" class="btn btn-line" id="sim-reset">Try a different reply</button><a class="btn btn-dark" href="#waitlist">Get early access <span class="arrow" aria-hidden="true">→</span></a></div>'+
         '<div class="share-panel" id="share-panel" hidden><p class="lang-h">Share your result</p><div class="share-btns"><a id="sh-li" target="_blank" rel="noopener">LinkedIn</a><a id="sh-x" target="_blank" rel="noopener">X</a><a id="sh-wa" target="_blank" rel="noopener">WhatsApp</a><button type="button" id="sh-copy">Copy text</button><button type="button" id="sh-img">Download score card</button></div><p class="share-hint">Tip: download the score card and attach it to your LinkedIn post.</p></div></div>';
