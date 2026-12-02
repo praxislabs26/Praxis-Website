@@ -155,10 +155,10 @@ a{color:var(--accent)}a:hover{color:var(--accent-2)}
 @keyframes bob{0%,100%{transform:translate3d(0,0,40px)}50%{transform:translate3d(0,-6px,40px)}}
 @media (max-width:560px){.window-title{display:none}.hero-visual{padding-bottom:0}.toast{position:relative;right:auto;bottom:auto;width:auto;margin:4px 10px 10px}}
 
-/* Compass-needle cursor (mouse/trackpad only) */
+/* Compass-needle cursor (mouse/trackpad only). PNGs: SVG cursors are unreliable in Chrome on Windows */
 @media (hover:hover) and (pointer:fine){
-  html{cursor:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22%3E%3Cg transform=%22translate(3 3) rotate(-35) translate(-16 -2)%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M16 2l4.6 13.6h-9.2z%22 fill=%22%23F5F5F2%22 stroke=%22%230A0A0A%22 stroke-width=%221.6%22/%3E%3Cpath d=%22M12.6 17.4L16 28.5l3.4-11.1z%22 fill=%22%230A0A0A%22 stroke=%22%23F5F5F2%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%2216%22 cy=%2216.4%22 r=%222.6%22 fill=%22%23F5F5F2%22 stroke=%22%230A0A0A%22 stroke-width=%221.4%22/%3E%3C/g%3E%3C/svg%3E") 4 3,auto}
-  a,button,summary,select,label,[role="button"],.opt,.cc-add,.cc-menu button,.cc-chip button,.menu-btn{cursor:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22%3E%3Cg transform=%22translate(3 3) rotate(-35) translate(-16 -2)%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M16 2l4.6 13.6h-9.2z%22 fill=%22%23E0A43A%22 stroke=%22%230A0A0A%22 stroke-width=%221.6%22/%3E%3Cpath d=%22M12.6 17.4L16 28.5l3.4-11.1z%22 fill=%22%230A0A0A%22 stroke=%22%23F5F5F2%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%2216%22 cy=%2216.4%22 r=%222.6%22 fill=%22%23F5F5F2%22 stroke=%22%230A0A0A%22 stroke-width=%221.4%22/%3E%3C/g%3E%3C/svg%3E") 4 3,pointer}
+  html{cursor:url(assets/cursor/default.png) 4 3,auto;cursor:-webkit-image-set(url(assets/cursor/default.png) 1x,url(assets/cursor/default@2x.png) 2x) 4 3,auto;cursor:image-set(url(assets/cursor/default.png) 1x,url(assets/cursor/default@2x.png) 2x) 4 3,auto}
+  a,button,summary,select,label,[role="button"],.opt,.cc-add,.cc-menu button,.cc-chip button,.menu-btn{cursor:url(assets/cursor/pointer.png) 4 3,pointer;cursor:-webkit-image-set(url(assets/cursor/pointer.png) 1x,url(assets/cursor/pointer@2x.png) 2x) 4 3,pointer;cursor:image-set(url(assets/cursor/pointer.png) 1x,url(assets/cursor/pointer@2x.png) 2x) 4 3,pointer}
   input,textarea{cursor:text}
   button[disabled],.composer .send[disabled]{cursor:not-allowed}
 }
