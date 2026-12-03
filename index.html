@@ -173,6 +173,17 @@ a{color:var(--accent)}a:hover{color:var(--accent-2)}
 .stat p:last-child{font-size:15px;line-height:1.5;color:var(--ink-muted)}
 .source{grid-column:1/-1;font-size:13px;color:#5A5A57}
 .source a{color:inherit}
+.same{grid-column:1/-1;display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;margin-top:44px}
+.cl-stack{position:relative;margin:0 22px 26px 0}
+.cl-stack::before,.cl-stack::after{content:"";position:absolute;inset:0;background:#fff;border:1px solid var(--cream-line);border-radius:18px}
+.cl-stack::before{transform:translate(22px,22px) rotate(1.4deg);opacity:.55}
+.cl-stack::after{transform:translate(11px,11px) rotate(.7deg);opacity:.8}
+.cl-card{position:relative;z-index:1;background:#fff;border:1px solid var(--cream-line);border-radius:18px;padding:26px 28px;box-shadow:0 24px 40px -28px rgba(0,0,0,.35)}
+.cl-k{font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#5A5A57}
+.cl-q{font-style:italic;font-size:16px;line-height:1.6;color:var(--bg);margin:12px 0 16px}
+.cl-tag{display:inline-block;font-size:13px;font-weight:600;color:var(--accent-ink);background:var(--cream-2);padding:6px 14px;border-radius:999px}
+.same-copy p{margin-top:12px;font-size:16px;line-height:1.6;color:var(--ink-muted)}
+@media (max-width:640px){.same{grid-template-columns:1fr;gap:28px}}
 @media (max-width:980px){.problem{grid-template-columns:1fr;gap:48px}}
 @media (max-width:640px){.stats{grid-template-columns:1fr}}
 
@@ -851,7 +862,7 @@ html.menu-open{overflow:hidden}
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <p class="eyebrow">AI job simulations for finance</p>
-      <h1 class="h1" tabindex="-1">Do the job<br><em>before you get&nbsp;it.</em></h1>
+      <h1 class="h1" tabindex="-1">Hire on proof,<br><em>not polish.</em></h1>
       <p class="lede">Spend up to five days as a junior analyst at a simulated finance firm. Your MD, colleagues and clients are AI, they react to every decision you make, and you get coached on exactly what to fix.</p>
       <div class="hero-cta">
         <form class="hero-form js-waitlist" novalidate aria-label="Join the waitlist">
@@ -927,13 +938,26 @@ html.menu-open{overflow:hidden}
     <div class="head reveal" style="margin-bottom:0">
       <p class="eyebrow">The problem</p>
       <h2 class="h2">AI has broken the student application.</h2>
-      <p class="lede">Anyone can produce a flawless cover letter in seconds. Firms are drowning in polished applications and can’t tell who can actually do the job. Students, meanwhile, have no realistic way to practise what the job is like.</p>
+      <p class="lede">Anyone can produce a flawless cover letter in seconds. Firms are drowning in polished applications and can’t tell who can actually do the job. Students, meanwhile, have no realistic way to practise what the job is like, and rarely find out why they were turned down.</p>
     </div>
     <div class="stats reveal">
       <div class="stat"><p class="stat-num" data-count="101">101</p><p>applications per UK internship vacancy, up 16% in a year</p></div>
       <div class="stat"><p class="stat-num" data-count="27" data-suffix="%">27%</p><p>rise in applications for university-level internships in 2025–26</p></div>
       <div class="stat"><p class="stat-num" data-count="92" data-suffix="%">92%</p><p>of employers suspected or confirmed students using AI in selection</p></div>
       <p class="source">Source: <a href="https://ise.org.uk/" rel="noopener" target="_blank">Institute of Student Employers</a>, Student Recruitment Surveys 2025 and 2026.</p>
+      <div class="same">
+        <div class="cl-stack" aria-hidden="true">
+          <div class="cl-card">
+            <p class="cl-k">Cover letter</p>
+            <p class="cl-q">“I am passionate about finance and thrive in fast-paced environments…”</p>
+            <span class="cl-tag">Sounds like every other one</span>
+          </div>
+        </div>
+        <div class="same-copy">
+          <h3 class="h3">Every application reads the same.</h3>
+          <p>Polished, keyword-perfect and often AI-assisted, so firms can’t tell who can actually do the work.</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -1094,7 +1118,6 @@ html.menu-open{overflow:hidden}
             <div class="comp-row"><span>Subject</span><span>Re: Quick favour? My model keeps breaking</span></div>
             <label class="sr-only" for="reply">Your reply to Sam</label>
             <textarea id="reply" placeholder="Write your reply to Sam…" maxlength="1500"></textarea>
-            <div class="starters" id="starters"><p>Not sure where to start? Pick an approach, then make it your own:</p><button type="button" class="starter" data-draft="Hi Sam,&#10;&#10;Sure, send it over and I’ll take a look now.&#10;&#10;Thanks,&#10;">Help now</button><button type="button" class="starter" data-draft="Hi Sam,&#10;&#10;I’m on the MD’s comps until 12, but I can look at 12:15. Send me the file in the meantime.&#10;&#10;Thanks,&#10;">Offer a time after noon</button><button type="button" class="starter" data-draft="Hi Sam,&#10;&#10;I’m tied up with comps for the MD until 12. James knows LBO models inside out, so he might be quicker.&#10;&#10;Thanks,&#10;">Point him to James</button><button type="button" class="starter" data-draft="Hi Sam,&#10;&#10;Which tab is throwing the errors, and did you change anything this morning?&#10;&#10;Thanks,&#10;">Ask a question first</button></div>
             <div class="comp-foot">
               <div class="fmt" aria-hidden="true"><span><b>B</b></span><span><i>I</i></span><span><u>U</u></span><span>📎</span></div>
               <span class="hint" id="send-hint">Ctrl + Enter to send</span>
@@ -2385,12 +2408,12 @@ html.menu-open{overflow:hidden}
   function grow(){ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight+2,420)+'px'}
   ta.addEventListener('input',function(){if(cur===1)set(2);grow()});
   new MutationObserver(function(){if(!rep.hidden)set(3);else if(cur===3)set(1)}).observe(rep,{attributes:true,attributeFilter:['hidden']});
-  new MutationObserver(function(){st.hidden=!!thread.querySelector('.msg.me')}).observe(thread,{childList:true});
+  if(st){new MutationObserver(function(){st.hidden=!!thread.querySelector('.msg.me')}).observe(thread,{childList:true});
   st.addEventListener('click',function(e){
     var b=e.target.closest('[data-draft]'); if(!b)return;
     ta.value=b.getAttribute('data-draft'); ta.dispatchEvent(new Event('input',{bubbles:true}));
     ta.focus({preventScroll:true}); ta.setSelectionRange(ta.value.length,ta.value.length);
-  });
+  });}
 })();
 
 /* FAQ search */
