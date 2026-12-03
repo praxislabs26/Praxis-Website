@@ -617,6 +617,44 @@ footer{border-top:1px solid var(--line);margin-top:112px}
   .wrap{padding:0 18px}
   .beats time{font-size:12px}
 }
+
+/* ===== Pages ===== */
+.off{display:none!important}
+.nav-links a[aria-current="page"]:not(.btn){color:var(--text);box-shadow:inset 0 -2px 0 var(--accent)}
+.nav-cta{display:none}
+@media (max-width:880px){
+  .nav{gap:12px}
+  .nav-cta{display:inline-flex;margin-left:auto;padding:10px 16px;font-size:14px}
+  .nav-links a[aria-current="page"]:not(.btn){box-shadow:inset 3px 0 0 var(--accent);padding-left:14px;color:var(--accent)}
+}
+/* Home: how-it-works teaser + try-it banner */
+.try-banner{margin-top:20px;display:grid;grid-template-columns:1fr auto;gap:8px 32px;align-items:center;background:var(--accent);color:var(--bg);border-radius:var(--radius);padding:34px 36px;text-decoration:none;transition:transform .2s,background .2s}
+.try-banner:hover{color:var(--bg);background:var(--accent-2);transform:translateY(-2px)}
+.try-k{grid-column:1;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.try-banner b{grid-column:1;font-family:var(--display);font-size:clamp(22px,2.6vw,30px);line-height:1.2;letter-spacing:-.015em}
+.try-d{grid-column:1;font-size:16px;line-height:1.5;color:#3A2A08}
+.try-banner .btn{grid-column:2;grid-row:1/4}
+.try-banner:hover .btn .arrow{transform:translateX(3px)}
+.teaser-more{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px 28px;font-size:15px}
+.teaser-more a{color:var(--muted);text-decoration:none}
+.teaser-more a:hover{color:var(--accent)}
+.teaser-more a.lead{color:var(--accent);font-weight:600}
+/* Next page card */
+.next-strip{padding:64px 0 72px}
+.next-card{display:grid;grid-template-columns:1fr auto;gap:4px 24px;align-items:center;padding:26px 30px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--text);text-decoration:none;transition:border-color .2s,transform .2s}
+.next-card:hover{border-color:var(--accent);color:var(--text);transform:translateY(-2px)}
+.next-k{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.next-card b{font-family:var(--display);font-size:24px;line-height:1.2;letter-spacing:-.01em}
+.next-d{font-size:15px;color:var(--muted)}
+.next-go{grid-column:2;grid-row:1/4;font-size:28px;color:var(--accent);transition:transform .2s}
+.next-card:hover .next-go{transform:translateX(4px)}
+@media (max-width:760px){
+  .try-banner{grid-template-columns:1fr;padding:26px 22px}
+  .try-banner .btn{grid-column:1;grid-row:auto;margin-top:12px;width:100%}
+  .next-strip{padding:48px 0 56px}
+  .next-card{padding:22px}
+  .next-card b{font-size:21px}
+}
 </style>
 </head>
 <body>
@@ -633,6 +671,7 @@ footer{border-top:1px solid var(--line);margin-top:112px}
         <circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="20" cy="20" r="1.15" fill="#0A0A0A"/>
       </g>
     </svg><span class="brand-div"></span><img src="assets/praxis-wordmark-white.png" alt="Praxis" width="90" height="18"></a>
+    <a class="btn btn-primary nav-cta" href="#waitlist">Join waitlist</a>
     <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span></button>
     <nav class="nav-links" id="nav-links" aria-label="Main">
       <a href="#how">How it works</a>
@@ -648,7 +687,7 @@ footer{border-top:1px solid var(--line);margin-top:112px}
 <main id="main">
 
 <!-- HERO -->
-<section class="hero" id="top">
+<section class="hero" id="top" data-page="home">
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <p class="eyebrow">AI job simulations for finance</p>
@@ -703,7 +742,7 @@ footer{border-top:1px solid var(--line);margin-top:112px}
   </div>
 </section>
 
-<div class="strip">
+<div class="strip" data-page="home">
   <div class="wrap">
     <span>Built for the roles students compete hardest for</span>
     <ul><li>Spring weeks</li><li>Insight days</li><li>Summer internships</li><li>Off-cycle roles</li></ul>
@@ -711,7 +750,7 @@ footer{border-top:1px solid var(--line);margin-top:112px}
 </div>
 
 <!-- PROBLEM -->
-<section class="section light">
+<section class="section light" data-page="home">
   <div class="wrap problem">
     <div class="head reveal" style="margin-bottom:0">
       <p class="eyebrow">The problem</p>
@@ -727,8 +766,31 @@ footer{border-top:1px solid var(--line);margin-top:112px}
   </div>
 </section>
 
+<!-- HOME: HOW IT WORKS IN BRIEF -->
+<section class="section" data-page="home">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">How it works</p>
+      <h2 class="h2">A real finance job, simulated.</h2>
+      <p class="lede">Log in for two to five days as a junior analyst. Everyone around you is AI, they remember what you do, and you get a detailed report at the end of every day.</p>
+    </div>
+    <div class="grid-3">
+      <article class="card reveal"><p class="num">01</p><h3 class="h3">You join a firm</h3><p>Your own inbox, chat, files and spreadsheets at a fictional finance firm, just like day one of an internship.</p></article>
+      <article class="card reveal"><p class="num">02</p><h3 class="h3">Everyone around you is AI</h3><p>Your MD, colleagues and clients react to what you write, and remember how you treated them.</p></article>
+      <article class="card reveal"><p class="num">03</p><h3 class="h3">You get scored like an analyst</h3><p>Work quality, communication, teamwork and prioritising, with specific moments from your day.</p></article>
+    </div>
+    <a class="try-banner reveal" href="#demo">
+      <span class="try-k">Try it now · 2 minutes · no sign-up</span>
+      <b>Your MD wants comps by noon. Sam needs your help. What do you reply?</b>
+      <span class="try-d">Write a real email, watch the week play out, and get your score.</span>
+      <span class="btn btn-dark">Try the demo <span class="arrow" aria-hidden="true">→</span></span>
+    </a>
+    <p class="teaser-more reveal"><a class="lead" href="#how">See the full week, day by day →</a><a href="#pricing">Pricing</a><a href="#employers">For firms</a><a href="#faq">FAQ</a></p>
+  </div>
+</section>
+
 <!-- HOW IT WORKS -->
-<section class="section" id="how">
+<section class="section" id="how" data-page="how">
   <div class="wrap">
     <div class="head reveal">
       <p class="eyebrow">How it works</p>
@@ -759,7 +821,7 @@ footer{border-top:1px solid var(--line);margin-top:112px}
 </section>
 
 <!-- DEMO -->
-<section class="section band" id="demo">
+<section class="section band" id="demo" data-page="demo">
   <div class="wrap">
     <div class="head center reveal">
       <p class="eyebrow">Try it</p>
@@ -828,7 +890,7 @@ footer{border-top:1px solid var(--line);margin-top:112px}
 </section>
 
 <!-- COMPARISON -->
-<section class="section light">
+<section class="section light" data-page="how">
   <div class="wrap">
     <div class="head reveal">
       <p class="eyebrow">Why Praxis</p>
@@ -851,7 +913,7 @@ footer{border-top:1px solid var(--line);margin-top:112px}
 </section>
 
 <!-- FEEDBACK -->
-<section class="section">
+<section class="section" data-page="how">
   <div class="wrap split">
     <div class="reveal">
       <div class="head" style="margin-bottom:0">
@@ -892,24 +954,8 @@ footer{border-top:1px solid var(--line);margin-top:112px}
   </div>
 </section>
 
-<!-- FAST TRACK -->
-<section class="section band">
-  <div class="wrap split">
-    <div class="head reveal" style="margin-bottom:0">
-      <p class="eyebrow">The fast track</p>
-      <h2 class="h2">Do well, and you could be fast‑tracked.</h2>
-      <p class="lede">We’re building a fast track with partner firms. If you do well in our free assessment, there’s a chance you’ll be put forward to them for a potential fast track. It’s an opportunity, not a guarantee: everyone sits the same assessment, and paying never affects your chances.</p>
-    </div>
-    <div class="steps reveal">
-      <p class="step">Take the free assessment simulation</p>
-      <p class="step">Get your detailed performance report</p>
-      <p class="step">Do well, and you could be put forward for a potential fast track with partner firms</p>
-    </div>
-  </div>
-</section>
-
 <!-- PRICING -->
-<section class="section" id="pricing">
+<section class="section" id="pricing" data-page="pricing">
   <div class="wrap">
     <div class="head reveal">
       <p class="eyebrow">Pricing for students</p>
@@ -941,8 +987,24 @@ footer{border-top:1px solid var(--line);margin-top:112px}
   </div>
 </section>
 
+<!-- FAST TRACK -->
+<section class="section band" data-page="pricing">
+  <div class="wrap split">
+    <div class="head reveal" style="margin-bottom:0">
+      <p class="eyebrow">The fast track</p>
+      <h2 class="h2">Do well, and you could be fast‑tracked.</h2>
+      <p class="lede">We’re building a fast track with partner firms. If you do well in our free assessment, there’s a chance you’ll be put forward to them for a potential fast track. It’s an opportunity, not a guarantee: everyone sits the same assessment, and paying never affects your chances.</p>
+    </div>
+    <div class="steps reveal">
+      <p class="step">Take the free assessment simulation</p>
+      <p class="step">Get your detailed performance report</p>
+      <p class="step">Do well, and you could be put forward for a potential fast track with partner firms</p>
+    </div>
+  </div>
+</section>
+
 <!-- EMPLOYERS -->
-<section class="section light" id="employers">
+<section class="section light" id="employers" data-page="employers">
   <div class="wrap">
     <div class="head reveal">
       <p class="eyebrow">For firms and universities</p>
@@ -963,7 +1025,7 @@ footer{border-top:1px solid var(--line);margin-top:112px}
 </section>
 
 <!-- FAQ -->
-<section class="section" id="faq">
+<section class="section" id="faq" data-page="faq">
   <div class="wrap">
     <div class="head center reveal">
       <p class="eyebrow">FAQ</p>
@@ -979,6 +1041,12 @@ footer{border-top:1px solid var(--line);margin-top:112px}
     </div>
   </div>
 </section>
+
+<nav class="next-strip" id="next-strip" aria-label="Keep exploring">
+  <div class="wrap">
+    <a class="next-card reveal" id="next-link" href="#demo"><span class="next-k">Next</span><b id="next-name">Try it</b><span class="next-d" id="next-desc"></span><span class="next-go" aria-hidden="true">→</span></a>
+  </div>
+</nav>
 
 <!-- WAITLIST -->
 <section id="waitlist">
@@ -1905,6 +1973,80 @@ footer{border-top:1px solid var(--line);margin-top:112px}
       sub.disabled=false; sub.firstChild.textContent='Join the waitlist ';
     });
   });
+})();
+</script>
+<script>
+/* Pages: each menu item shows its own short page. The waitlist form sits at
+   the bottom of every page, so "Join the waitlist" scrolls to it in place. */
+(function(){
+  var pages=['home','how','demo','pricing','employers','faq'];
+  var names={home:'Home',how:'How it works',demo:'Try it',pricing:'Pricing',employers:'For firms',faq:'FAQ'};
+  var desc={home:'Back to the start.',how:'The full week, day by day, and the report you get.',demo:'Reply to Sam and get scored in a couple of minutes.',
+    pricing:'Free to start, plus the fast track with partner firms.',employers:'What Praxis does for firms and universities.',faq:'Launch dates, ChatGPT, time needed and more.'};
+  var titles={home:'Praxis | AI job simulations for finance',how:'How it works · Praxis',demo:'Try it · Praxis',pricing:'Pricing · Praxis',
+    employers:'For firms and universities · Praxis',faq:'FAQ · Praxis'};
+  var secs=[].slice.call(document.querySelectorAll('main > [data-page]'));
+  var links=[].slice.call(document.querySelectorAll('a[href^="#"]'));
+  var strip=document.getElementById('next-strip'), nextLink=document.getElementById('next-link');
+  var form=document.getElementById('waitlist-form'), typeSel=form&&form.type, typeTouched=false;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cur=null, pos={}, viaLink=false;
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
+  if(typeSel)typeSel.addEventListener('change',function(){typeTouched=true});
+
+  function pageFor(h){h=(h||'').replace(/^#/,'');if(!h||h==='top')return 'home';return pages.indexOf(h)>-1?h:null}
+  function jump(y){window.scrollTo({top:y,behavior:'instant'});requestAnimationFrame(function(){window.scrollTo({top:y,behavior:'instant'})})}
+  function show(p){
+    if(cur)pos[cur]=window.scrollY;
+    cur=p;
+    secs.forEach(function(sec){sec.classList.toggle('off',sec.getAttribute('data-page').split(' ').indexOf(p)<0)});
+    var nx=pages[(pages.indexOf(p)+1)%pages.length];
+    strip.classList.toggle('off',p==='home');
+    nextLink.setAttribute('href',nx==='home'?'#top':'#'+nx);
+    document.getElementById('next-name').textContent=nx==='home'?'Back to home':names[nx];
+    document.getElementById('next-desc').textContent=desc[nx];
+    links.forEach(function(a){
+      if(a.closest('.next-strip,.teaser-more,.try-banner'))return;
+      var h=a.getAttribute('href');
+      if(p!=='home'&&pageFor(h)===p&&h!=='#top')a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+    });
+    document.title=titles[p];
+    // Employers and universities see the form already set to them
+    if(typeSel&&!typeTouched)typeSel.value=p==='employers'?'Employer':'Student';
+    // Reveal anything already on screen on the new page
+    requestAnimationFrame(function(){secs.concat([strip]).forEach(function(sec){
+      if(sec.classList.contains('off'))return;
+      sec.querySelectorAll('.reveal').forEach(function(el){if(el.getBoundingClientRect().top<window.innerHeight)el.classList.add('in')});
+    })});
+  }
+  function toWaitlist(){
+    var w=document.getElementById('waitlist');
+    w.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+    var email=form&&form.querySelector('input[type=email]');
+    if(email&&!form.hidden)setTimeout(function(){email.focus({preventScroll:true})},reduce?0:600);
+  }
+  function route(){
+    var h=location.hash.replace(/^#/,'');
+    if(h==='waitlist'){if(!cur)show('home');toWaitlist();return}
+    var p=pageFor(location.hash); if(!p)return;
+    var fromLink=viaLink; viaLink=false;
+    if(p!==cur)show(p);
+    jump(fromLink?0:(pos[p]||0));   // back and forward return you to where you were
+  }
+
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href^="#"]'); if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;
+    var h=a.getAttribute('href');
+    if(h==='#waitlist'){e.preventDefault();toWaitlist();return}
+    var p=pageFor(h); if(!p||h==='#main')return;
+    if((pageFor(location.hash)||'home')===p&&p===cur){e.preventDefault();jump(0);return} // already here: back to top
+    viaLink=true;
+  });
+  window.addEventListener('hashchange',route);
+
+  var first=location.hash.replace(/^#/,'');
+  if(first==='waitlist'){show('home');setTimeout(toWaitlist,300)}
+  else{show(pageFor(location.hash)||'home');jump(0)}
 })();
 </script>
 </body>
