@@ -826,6 +826,44 @@ html.menu-open{overflow:hidden}
 /* Page change */
 @media (prefers-reduced-motion:no-preference){main > .page-in{animation:pageIn .45s cubic-bezier(.2,.7,.2,1)}}
 @keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* ---- Hover motion (cards and buttons) ---- */
+.cl-card{display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:transform .3s cubic-bezier(.2,.7,.2,1),opacity .28s,box-shadow .3s}
+.cl-card > span{display:block}
+.cl-card .cl-k,.cl-card .cl-q{display:block}
+.cl-foot{display:flex!important;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.cl-hint{font-size:12.5px;color:#6B6B68;white-space:nowrap}
+.cl-card:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.cl-card.out{transform:translate(80px,-12px) rotate(8deg);opacity:0;transition:transform .28s ease-in,opacity .28s ease-in}
+.cl-card.in{transform:translate(11px,11px) rotate(.7deg);transition:none}
+.cl-stack::before,.cl-stack::after{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.btn-primary,.btn-share{transition:background-color .25s,color .25s,box-shadow .25s,transform .15s}
+.btn-primary:hover,.btn-share:hover{box-shadow:0 10px 26px -10px rgba(224,164,58,.7)}
+.btn:active{transform:translateY(1px) scale(.97)}
+.card,.path,.plan,.tile,.day,.try-banner{transition:translate .3s cubic-bezier(.2,.7,.2,1),border-color .25s,box-shadow .3s,background-color .25s}
+.card-ico{transition:transform .3s cubic-bezier(.2,.7,.2,1),background-color .25s}
+.day::after,.step::before,.faq summary,.faq summary::after,.teaser-more a{transition:transform .25s,background-color .25s,color .25s,border-color .25s}
+.grid-3 .card{background-image:radial-gradient(420px circle at var(--mx,-999px) var(--my,-999px),rgba(224,164,58,.14),transparent 60%)}
+@media (hover:hover){
+  .card:hover,.path:hover,.plan:hover,.tile:hover{translate:0 -4px}
+  .card:hover{border-color:var(--accent);box-shadow:0 24px 48px -28px rgba(224,164,58,.45)}
+  .card:hover .card-ico{transform:translateX(4px) rotate(-6deg);background:rgba(224,164,58,.22)}
+  .plan:hover{box-shadow:0 26px 50px -30px rgba(224,164,58,.5)}
+  .tile:hover{box-shadow:0 22px 40px -26px rgba(10,10,10,.35)}
+  .path-student:hover{box-shadow:0 26px 50px -30px rgba(224,164,58,.55)}
+  .path-firm:hover{background:#FBF1DA;border-color:#EBD3A0;box-shadow:0 22px 40px -26px rgba(10,10,10,.3)}
+  .teaser-more a:hover{transform:translateX(3px)}
+  .day:hover{translate:0 -3px}
+  .day:hover::after{background:var(--accent);transform:scale(1.35)}
+  .day:hover h3{color:var(--accent)}
+  .step:hover::before{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+  .faq summary:hover{color:var(--accent)}
+  .faq summary:hover::after{transform:rotate(90deg)}
+  .faq details[open] summary:hover::after{transform:rotate(45deg)}
+  .same:hover .cl-stack::before{transform:translate(32px,28px) rotate(4deg)}
+  .same:hover .cl-stack::after{transform:translate(17px,15px) rotate(2deg)}
+  .cl-card:hover{box-shadow:0 30px 50px -28px rgba(0,0,0,.45)}
+}
+.day h3{transition:color .25s}
 </style>
 </head>
 <body>
@@ -946,12 +984,12 @@ html.menu-open{overflow:hidden}
       <div class="stat"><p class="stat-num" data-count="92" data-suffix="%">92%</p><p>of employers suspected or confirmed students using AI in selection</p></div>
       <p class="source">Source: <a href="https://ise.org.uk/" rel="noopener" target="_blank">Institute of Student Employers</a>, Student Recruitment Surveys 2025 and 2026.</p>
       <div class="same">
-        <div class="cl-stack" aria-hidden="true">
-          <div class="cl-card">
-            <p class="cl-k">Cover letter</p>
-            <p class="cl-q">“I am passionate about finance and thrive in fast-paced environments…”</p>
-            <span class="cl-tag">Sounds like every other one</span>
-          </div>
+        <div class="cl-stack">
+          <button type="button" class="cl-card" id="cl-card" aria-label="Show another example application">
+            <span class="cl-k" id="cl-k">Cover letter</span>
+            <span class="cl-q" id="cl-q">“I am passionate about finance and thrive in fast-paced environments…”</span>
+            <span class="cl-foot"><span class="cl-tag" id="cl-tag">Sounds like every other one</span><span class="cl-hint">Click for another <span aria-hidden="true">↻</span></span></span>
+          </button>
         </div>
         <div class="same-copy">
           <h3 class="h3">Every application reads the same.</h3>
@@ -2425,6 +2463,36 @@ html.menu-open{overflow:hidden}
     items.forEach(function(d){var t=d.textContent.toLowerCase(), hit=words.every(function(w){return t.indexOf(w)>-1});d.hidden=!hit;if(hit)n++});
     empty.hidden=n>0; empty.querySelector('span').textContent=q.value.trim();
   });
+})();
+</script>
+<script>
+/* Cover-letter card: click to deal another near-identical example; soft gold glow that follows the cursor on cards */
+(function(){
+  var card=document.getElementById('cl-card');
+  if(card){
+    var ex=[
+      ['Cover letter','“I am passionate about finance and thrive in fast-paced environments…”','Sounds like every other one'],
+      ['Why this firm?','“Your firm’s commitment to excellence and innovation truly resonates with me…”','Could be any firm'],
+      ['Your strengths','“I am a highly motivated team player with strong attention to detail…”','Could be anyone'],
+      ['Tell us about a challenge','“During a fast-paced group project, I leveraged my leadership skills to deliver results…”','Heard it before'],
+      ['Why finance?','“I have always been fascinated by financial markets and the global economy…”','Sounds like every other one'],
+      ['Closing line','“I would welcome the opportunity to contribute to your dynamic team…”','Could be anyone']
+    ], i=0, busy=false;
+    var k=document.getElementById('cl-k'), q=document.getElementById('cl-q'), g=document.getElementById('cl-tag');
+    card.addEventListener('click',function(){
+      if(busy)return; busy=true; i=(i+1)%ex.length;
+      function swap(){k.textContent=ex[i][0];q.textContent=ex[i][1];g.textContent=ex[i][2]}
+      if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){swap();busy=false;return}
+      card.classList.add('out');
+      setTimeout(function(){swap();card.classList.remove('out');card.classList.add('in');void card.offsetWidth;card.classList.remove('in');busy=false},280);
+    });
+  }
+  if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+    document.addEventListener('pointermove',function(e){
+      var c=e.target.closest&&e.target.closest('.grid-3 .card'); if(!c)return;
+      var r=c.getBoundingClientRect(); c.style.setProperty('--mx',(e.clientX-r.left)+'px'); c.style.setProperty('--my',(e.clientY-r.top)+'px');
+    },{passive:true});
+  }
 })();
 </script>
 </body>
