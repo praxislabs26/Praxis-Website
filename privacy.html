@@ -12,11 +12,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<script>(function(){var t;try{t=localStorage.getItem('praxis-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#FAF8F4':'#0A0A0A'})()</script>
 <style>
-:root{--bg:#0A0A0A;--surface:#121212;--line:#252525;--text:#F5F5F2;--muted:#B5B5B0;--subtle:#8E8E89;--accent:#E0A43A;--accent-2:#F2C26A;--display:'Space Grotesk',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif}
+:root{--bg:#0A0A0A;--surface:#121212;--line:#252525;--text:#F5F5F2;--muted:#B5B5B0;--subtle:#8E8E89;--accent:#E0A43A;--accent-2:#F2C26A;--display:'Space Grotesk',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif;--strong:#D6D6D1;--line-2:#3A3A38;--accent-fg:var(--accent);color-scheme:dark}
+html[data-theme="light"]{--bg:#FAF8F4;--surface:#FFFFFF;--line:#E7E2D7;--line-2:#D2CCBF;--text:#141412;--muted:#4D4D48;--subtle:#6F6F68;--strong:#2A2A27;--accent-fg:#995E00;--accent-2:#B87512;color-scheme:light}
+html[data-theme="light"] .brand img{filter:invert(1)}
+a{color:var(--accent-fg)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
-a{color:var(--accent)}a:hover{color:var(--accent-2)}
+a:hover{color:var(--accent-2)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 .wrap{max-width:760px;margin:0 auto;padding:0 24px}
 header{border-bottom:1px solid var(--line)}
@@ -27,7 +31,7 @@ header{border-bottom:1px solid var(--line)}
 .brand-div{width:1.5px;height:26px;background:currentColor;opacity:.9}
 .back{font-size:14px;color:var(--muted);text-decoration:none}.back:hover{color:var(--text)}
 main{padding:64px 0 96px}
-.eyebrow{font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-fg)}
 h1{font-family:var(--display);font-size:clamp(36px,6vw,52px);line-height:1.05;letter-spacing:-.025em;margin:14px 0 12px}
 .updated{color:var(--subtle);font-size:14px;margin:0 0 36px}
 .summary{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-bottom:40px}
@@ -35,12 +39,12 @@ h1{font-family:var(--display);font-size:clamp(36px,6vw,52px);line-height:1.05;le
 .summary ul{margin:0;padding-left:20px;color:var(--muted)}
 .summary li{margin:4px 0}
 h2{font-family:var(--display);font-size:22px;letter-spacing:-.01em;margin:40px 0 10px}
-p,li{color:#D6D6D1}
+p,li{color:var(--strong)}
 ul{padding-left:22px}
 table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
 th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
-th{font-family:var(--display);font-weight:600;color:var(--text);border-bottom-color:#3A3A38}
-td{color:#D6D6D1}
+th{font-family:var(--display);font-weight:600;color:var(--text);border-bottom-color:var(--line-2)}
+td{color:var(--strong)}
 @media (max-width:640px){
   table,thead,tbody,tr,th,td{display:block}
   thead{display:none}
@@ -59,7 +63,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:13px;color
       <path d="M4.6 20h4.6M30.8 20h4.6" stroke="currentColor" stroke-width="2.1"/>
       <path d="M20 5.2l3.9 13.4h-7.8z" fill="currentColor"/>
       <path d="M16.5 21.6L20 34.6l3.5-13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
-      <circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="20" cy="20" r="1.15" fill="#0A0A0A"/>
+      <circle cx="20" cy="20" r="2.7" fill="currentColor"/><circle cx="20" cy="20" r="1.15" fill="#0A0A0A" style="fill:var(--bg)"/>
     </svg><span class="brand-div"></span><img src="assets/praxis-wordmark-white.png" alt="Praxis" width="90" height="18"></a>
     <a class="back" href="./">← Back to site</a>
   </div>

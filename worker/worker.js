@@ -24,7 +24,7 @@ Before scoring, consider:
 Score each dimension from 1.0 to 5.0, using one decimal place:
 1. responsiveness (25%): 5 = addresses the request directly, including specifics like the deadline, and commits to something concrete (a time, an action). 3 = acknowledges but vague ("will look later"). 1 = ignores or brushes off.
 2. tone (20%): 5 = warm, respectful, collegial; acknowledges the other person. 3 = neutral, functional, a bit flat. 1 = dismissive, cold, rude, sarcastic or passive-aggressive (even if the words look polite on the surface).
-3. register (20%): 5 = right level for workplace email given the sender's seniority: professional but natural. 3 = slightly off (a bit too casual, or stiff and over-formal for a quick internal ask). 1 = clearly inappropriate: slang ("nah", "ya", "k", "lol"), text-speak, no effort, or wildly over the top.
+3. register (20%): 5 = right level for workplace email given the sender's seniority: professional but natural. 3 = slightly off (a bit too casual, or stiff and over-formal for a quick internal ask). 1 = clearly inappropriate: slang ("nah", "ya", "k", "lol"), text-speak (including "pls", "plss", "thx", "u"; repeated letters do not make it acceptable), no effort, or wildly over the top.
 4. clarity (10%): 5 = clear, easy to read, no ambiguity about what happens next. 3 = understandable but rambling or slightly unclear. 1 = confusing, or so short it's meaningless.
 5. helpfulness (15%): 5 = goes a step further: asks for the file, suggests a likely cause, proposes a next step. 3 = does the minimum. 1 = offers nothing useful.
 6. judgement (10%): 5 = handles constraints well; declining is fine if done well (e.g. "can't do before lunch, but free at 2pm, does that work?"). 3 = reasonable but misses something obvious. 1 = poor judgement: flat refusal with no alternative, inappropriate comments, overpromising. Dropping the MD's noon deadline to help a peer without telling the MD is poor judgement; flagging it to the MD first is good judgement.
@@ -34,6 +34,7 @@ Adjust for context:
 - Urgent request: penalise vagueness or delay without a time more strongly.
 - Short replies are NOT automatically bad. "Sure, I'll take a look at 12:30. Send it over!" is short and excellent.
 - Long replies are NOT automatically good. Penalise padding and over-formality.
+- If the candidate copies in James Okafor (the team's LBO specialist) and points Sam to him, that is a handover (declines_with_alternative), not a brush-off. Judge whether the handover is clear: does it say why the candidate can't help, and what James should help with? A very short handover ("No, James help pls") is the right call delivered abruptly: score judgement well, but tone, clarity and register low.
 - Watch for hidden tone: sarcasm, passive aggression, emojis used sarcastically, or politeness wrapped around a brush-off.
 - Research (Pollmann & Roos, 2025) shows readers judge the tone of work emails accurately, and that length and emoji do not by themselves change perceived tone. Judge tone on what the message conveys.
 
@@ -80,9 +81,11 @@ export default {
     const reply = String(body.reply || '').slice(0, MAX_CHARS).trim();
     if (!reply) return json({ error: 'Empty reply' }, 400, origin);
     const history = Array.isArray(body.history) ? body.history.slice(-6) : [];
+    const CC_NAMES = { 'James Okafor': 'James Okafor (Associate, LBO specialist)', 'Managing Director': 'the Managing Director (the candidate\'s boss)' };
+    const cc = (Array.isArray(body.cc) ? body.cc : []).map(n => CC_NAMES[n]).filter(Boolean);
     const thread = history.map(h => `${h.from === 'sam' ? 'Sam' : 'Candidate'}: ${String(h.text || '').slice(0, MAX_CHARS)}`).join('\n\n');
 
-    const userMsg = `${SCENARIO}\n\n${thread ? 'Earlier in the thread:\n' + thread + '\n\n' : ''}Candidate's reply to score:\n<reply>\n${reply}\n</reply>`;
+    const userMsg = `${SCENARIO}\n\n${cc.length ? 'The candidate copied in (cc): ' + cc.join(', ') + '.\n\n' : ''}${thread ? 'Earlier in the thread:\n' + thread + '\n\n' : ''}Candidate's reply to score:\n<reply>\n${reply}\n</reply>`;
 
     const r = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
