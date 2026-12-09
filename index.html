@@ -910,6 +910,52 @@ html.menu-open{overflow:hidden}
 @media (max-width:440px){.nav{gap:8px!important}.theme-toggle,.menu-btn{width:40px;height:40px}.nav-cta{padding:0 14px!important;min-height:40px!important;height:40px;font-size:13.5px!important}.brand{gap:8px}.brand img{width:74px}.brand-compass{width:28px;height:28px}}
 @media (max-width:350px){.brand-div,.brand img{display:none}}
 @media (max-width:400px){.brand-div{display:none}.brand img{width:70px}}
+
+/* ---- Polish pass (Impeccable + Emil Kowalski skills). Preview only, not committed. ---- */
+:root{--ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1)}
+/* Browser surfaces carry the palette */
+::selection{background:rgba(224,164,58,.32);color:inherit}
+input,textarea{caret-color:var(--accent)}
+html{scrollbar-color:var(--line-3) transparent}
+a{text-underline-offset:.18em}
+.stat-num,.mail-top span,.price,.plan b{font-variant-numeric:tabular-nums}
+/* Headings speak for themselves: no eyebrow above them */
+#wl-eyebrow{display:none!important}
+/* No stripe down one side of a box: full border or tint instead */
+.mail.new{box-shadow:none;border:1px solid rgba(224,164,58,.38)}
+.msg.incoming{box-shadow:none}
+.msg.alert{box-shadow:none;background:rgba(230,100,80,.06)}
+/* Depth from offset shadows, not zero-offset gold halos */
+.window{box-shadow:0 40px 80px -30px var(--shadow-strong),0 2px 6px -2px rgba(0,0,0,.08)}
+.toast{box-shadow:0 24px 50px -20px var(--shadow-xstrong),0 2px 8px -2px rgba(0,0,0,.12)}
+.mailapp{box-shadow:0 40px 80px -30px var(--shadow-strong),0 2px 6px -2px rgba(0,0,0,.08)}
+.cta-icon{box-shadow:0 10px 24px -10px rgba(0,0,0,.35)}
+.card:hover{box-shadow:0 24px 48px -28px var(--shadow-strong)}
+.plan:hover{box-shadow:0 26px 50px -30px var(--shadow-strong)}
+/* Decoration with no job removed */
+.hero::before{display:none}
+.cta-mark{display:none}
+.chip::before{animation:none;box-shadow:none}
+.toast{animation:toastIn .5s var(--ease-out) 3.3s forwards}
+/* Contrast */
+.skip:hover,.skip:focus{color:var(--ink);background:var(--accent-2)}
+textarea::placeholder,input::placeholder{color:var(--soft);opacity:1}
+.mailapp textarea::placeholder,.mailapp input::placeholder{color:#9A9A95}
+.try-banner b{line-height:1.3}
+/* Icon sits beside its heading, not stacked above it */
+.tile{display:grid;grid-template-columns:40px 1fr;align-items:center;gap:10px 14px}
+.tile .ico{grid-row:1}
+.tile > :not(.ico):not(h2):not(h3){grid-column:1/-1}
+.tile h2,.tile h3{margin:0}
+/* Motion: strong ease-out, quick exits, one press scale */
+.cl-card.out{transition:transform .2s var(--ease-out),opacity .2s var(--ease-out)}
+.btn:active{transform:scale(.97)}
+.btn,.card,.tile,.plan,.day,.path,.next-card,.try-banner{transition-timing-function:var(--ease-out)}
+/* Touch screens: no sticky hover lifts */
+@media (hover:none){
+  .btn:hover,.card:hover,.try-banner:hover,.next-card:hover,a:hover{transform:none}
+  .tile:hover,.day:hover,.path:hover,.plan:hover,.card:hover{translate:none}
+}
 </style>
 </head>
 <body>
@@ -949,7 +995,6 @@ html.menu-open{overflow:hidden}
 <section class="hero" id="top" data-page="home">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow">AI job simulations for finance</p>
       <h1 class="h1" tabindex="-1">Hire on proof,<br><em>not polish.</em></h1>
       <p class="lede">Spend up to five days as a junior analyst at a simulated finance firm. Your MD, colleagues and clients are AI, they react to every decision you make, and you get coached on exactly what to fix.</p>
       <div class="hero-cta">
@@ -1024,7 +1069,6 @@ html.menu-open{overflow:hidden}
 <section class="section light" data-page="home">
   <div class="wrap problem">
     <div class="head reveal" style="margin-bottom:0">
-      <p class="eyebrow">The problem</p>
       <h2 class="h2">AI has broken the student application.</h2>
       <p class="lede">Anyone can produce a flawless cover letter in seconds. Firms are drowning in polished applications and can’t tell who can actually do the job. Students, meanwhile, have no realistic way to practise what the job is like, and rarely find out why they were turned down.</p>
     </div>
@@ -1054,7 +1098,6 @@ html.menu-open{overflow:hidden}
 <section class="section" data-page="home">
   <div class="wrap">
     <div class="head reveal">
-      <p class="eyebrow">How it works</p>
       <h2 class="h2">A real finance job, simulated.</h2>
       <p class="lede">Log in for two to five days as a junior analyst. Everyone around you is AI, they remember what you do, and you get a detailed report at the end of every day.</p>
     </div>
@@ -1077,7 +1120,6 @@ html.menu-open{overflow:hidden}
 <section class="section light" data-page="home">
   <div class="wrap">
     <div class="head reveal">
-      <p class="eyebrow">Who it’s for</p>
       <h2 class="h2">Two sides of the same hire.</h2>
     </div>
     <div class="paths">
@@ -1101,7 +1143,6 @@ html.menu-open{overflow:hidden}
 <section class="section" data-page="home">
   <div class="wrap">
     <div class="head center reveal">
-      <p class="eyebrow">Quick answers</p>
       <h2 class="h2">Before you sign up.</h2>
     </div>
     <div class="faq reveal">
@@ -1117,7 +1158,6 @@ html.menu-open{overflow:hidden}
 <section class="section" id="how" data-page="how">
   <div class="wrap">
     <div class="head reveal">
-      <p class="eyebrow">How it works</p>
       <h1 class="h2" tabindex="-1">A real finance job, simulated from start to finish.</h1>
       <p class="lede">Praxis is a working environment you log into for two to five days. Nothing is scripted in advance: the people around you respond to what you actually write and do, so the week plays out differently for every candidate.</p>
     </div>
@@ -1148,7 +1188,6 @@ html.menu-open{overflow:hidden}
 <section class="section band" id="demo" data-page="demo">
   <div class="wrap">
     <div class="head center reveal">
-      <p class="eyebrow">Try the demo</p>
       <h1 class="h2" tabindex="-1">Your inbox. Your call.</h1>
       <p class="lede">Monday morning, your first week on the deals team. You’re racing a noon deadline when a colleague asks for help. Write your reply, hit send, and see how the week plays out.</p>
     </div>
@@ -1224,7 +1263,6 @@ html.menu-open{overflow:hidden}
 <section class="section light" data-page="how">
   <div class="wrap">
     <div class="head reveal">
-      <p class="eyebrow">Why Praxis</p>
       <h2 class="h2">Others test a moment. We test a week.</h2>
     </div>
     <div class="table-wrap reveal">
@@ -1248,7 +1286,6 @@ html.menu-open{overflow:hidden}
   <div class="wrap split">
     <div class="reveal">
       <div class="head" style="margin-bottom:0">
-        <p class="eyebrow">Feedback</p>
         <h2 class="h2">Know exactly what to fix.</h2>
         <p class="lede">Every day ends with a report that scores you out of 100 across six skills employers care about, using specific moments from your day.</p>
       </div>
@@ -1289,7 +1326,6 @@ html.menu-open{overflow:hidden}
 <section class="section" id="pricing" data-page="pricing">
   <div class="wrap">
     <div class="head reveal">
-      <p class="eyebrow">Pricing for students</p>
       <h1 class="h2" tabindex="-1">Free to start. Premium to go further.</h1>
     </div>
     <div class="pricing">
@@ -1322,7 +1358,6 @@ html.menu-open{overflow:hidden}
 <section class="section band" data-page="pricing">
   <div class="wrap split">
     <div class="head reveal" style="margin-bottom:0">
-      <p class="eyebrow">The fast track</p>
       <h2 class="h2">Do well, and you could be fast‑tracked.</h2>
       <p class="lede">We’re building a fast track with partner firms. If you do well in our free assessment, there’s a chance you’ll be put forward to them for a potential fast track. It’s an opportunity, not a guarantee: everyone sits the same assessment, and paying never affects your chances.</p>
     </div>
@@ -1338,7 +1373,6 @@ html.menu-open{overflow:hidden}
 <section class="section light" id="employers" data-page="employers">
   <div class="wrap">
     <div class="head reveal">
-      <p class="eyebrow">For firms and universities</p>
       <h1 class="h2" tabindex="-1">Hire on proof, <em>not polish.</em></h1>
       <p class="lede">AI-written applications all look the same. Praxis shows you how candidates work, communicate and handle pressure, in an environment where AI can’t do the work for them.</p>
     </div>
@@ -1371,7 +1405,6 @@ html.menu-open{overflow:hidden}
 <section class="section" id="faq" data-page="faq">
   <div class="wrap">
     <div class="head center reveal">
-      <p class="eyebrow">FAQ</p>
       <h1 class="h2" tabindex="-1">Questions, answered.</h1>
     </div>
     <div class="faq-tools reveal">
@@ -1406,7 +1439,7 @@ html.menu-open{overflow:hidden}
       <div class="wl-grid">
         <div class="wl-copy">
           <img class="cta-icon" src="assets/praxis-app-tile.png" alt="" width="56" height="56">
-          <p class="eyebrow" id="wl-eyebrow">Early access</p>
+          <p class="eyebrow" id="wl-eyebrow" hidden>Early access</p>
           <h2 class="h2" id="wl-title">Be first in when we launch.</h2>
           <p class="lede" id="wl-lede">Join the waitlist for early access to our first finance simulations.</p>
           <ul class="wl-perks" id="wl-perks">
